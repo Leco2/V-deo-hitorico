@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animatic Three.js (Pré-visualização / Câmera Compartilhada) — 30s</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1e2730; font-family: "Consolas", monospace; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    .hud {
+      position: fixed; top: 16px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      color: #ff9c42; font-size: 13px; font-weight: 700;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+    }
+    .bottom {
+      position: fixed; bottom: 16px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      color: #e6ecf2; font-size: 12px; background: rgba(12,16,22,0.7);
+      padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(255,156,66,0.4);
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <span>ANIMATIC THREE.JS • PRÉ-VISUALIZAÇÃO (CÂMERA + TEMPO + ESCALA)</span>
+    <span id="camInfo">LENTE: 35 mm | POS: (0, 1.15, 36.0)</span>
+  </div>
+  <div class="bottom">
+    <span id="beatInfo">0–4 s • MAR VAZIO • BALSA NO CENTRO • CÂMERA PARADA</span>
+    <span id="timeInfo">00.00s / 30.00s</span>
+  </div>
+
+  <script type="module">
+    /**
+     * Consulta o estilo.md antes de criar.
+     * Papel deste arquivo (fiel ao método BARO):
+     * - Rascunho leve em blocos laranja/cinza para validar câmera, escala (40 m vs 3,5 m) e ritmo em segundos.
+     * - Fonte única da verdade para câmera: window.getCameraState(t) exportado para camera.json e lido pelo Blender Cycles!
+     */
+    import * as THREE from 'three';
+
+    const params = new URLSearchParams(window.location.search);
+    const DURATION = Number(params.get('duration') || 30);
+    const IS_RENDER_MODE = params.get('render') === '1';
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const smootherstep = (e0, e1, x) => {
+      const t = clamp01((x - e0) / (e1 - e0));
+      return t * t * t * (t * (t * 6 - 15) + 10);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    // Fonte ÚNICA da câmera + tempos — usada tanto no Three.js quanto exportada para o Blender Cycles!
+    // Sistema Three.js (Y-up): X=direita, Y=altura (mar=0), Z=profundidade (câmera em +Z olhando -Z)
+    // Conversão exata para Blender (Z-up): blender = [x, -z, y]
+    const RAFT_Z = 14.5;
+    const CREATURE_Z = -19.0;
+
+    window.getCameraState = function getCameraState(t) {
+      const time = Math.max(0, Math.min(DURATION, t));
+      const riseProgress = smootherstep(4.0, 10.0, time);
+      const advanceProgress = smootherstep(10.0, 18.0, time);
+
+      if (time < 18.0) {
+        // 0–4s: parada na altura da água (y=1.15m, z=36.0m)
+        // 4–10s: parada na posição, tilt suave acompanhando a subida de 13m da criatura
+        // 10–18s: avança EXATAMENTE 12,0 metros (z: 36.0 -> 24.0)
+        const pos = [
+          advanceProgress * 1.4,
+          1.15 + advanceProgress * 1.35,
+          36.0 - advanceProgress * 12.0,
+        ];
+        const target = [
+          0.0,
+          1.25 + riseProgress * 5.2 - advanceProgress * 0.4,
+          lerp(0.0, CREATURE_Z + 11.0, advanceProgress),
+        ];
+        const fovVertDeg = 37.8; // equivalente a lente 35mm em sensor 36x20.25mm (16:9)
+        const focalMm = 35.0;
+        const shot = time < 4.0 ? 'shot_01_empty_sea' : time < 10.0 ? 'shot_02_emergence_13m' : 'shot_03_water_curtain_advance_12m';
+        return {
+          t: Number(time.toFixed(4)),
+          shot,
+          cut: false,
+          pos_three: pos.map((v) => Number(v.toFixed(4))),
+          target_three: target.map((v) => Number(v.toFixed(4))),
+          pos_blender: [Number(pos[0].toFixed(4)), Number((-pos[2]).toFixed(4)), Number(pos[1].toFixed(4))],
+          target_blender: [Number(target[0].toFixed(4)), Number((-target[2]).toFixed(4)), Number(target[1].toFixed(4))],
+          fov_deg: fovVertDeg,
+          focal_mm: focalMm,
+          roll_deg: 0.0,
+          creature_rise_m: Number((riseProgress * 13.0).toFixed(4)),
+          camera_advance_m: Number((advanceProgress * 12.0).toFixed(4)),
+          eye_open: Number((0.12 + 0.35 * smootherstep(9.0, 14.0, time)).toFixed(4)),
+          eye_yaw_deg: 0.0,
+          eye_pitch_deg: -3.0,
+          pupil_scale: 1.0,
+        };
+      } else {
+        // 18–30s: CORTE SECO para o olho colossal (localizado na lateral-frontal da cabeça da criatura em 3D real!)
+        // No espaço do cenário do olho (centrado no olho em [0, 0, 0] no Blender):
+        const lt = time - 18.0; // 0..12s
+        const lidOpen = smootherstep(0.5, 3.6, lt);
+        const alertWiden = 0.08 * smootherstep(8.4, 9.6, lt);
+        const totalOpen = Math.min(1.0, lidOpen + alertWiden);
+
+        let yawDeg = 0;
+        let pitchDeg = -2;
+        if (lt < 3.4) {
+          yawDeg = lerp(0, -4, smootherstep(1.5, 3.4, lt));
+          pitchDeg = -2;
+        } else if (lt < 5.4) {
+          const p = smootherstep(3.4, 5.0, lt);
+          yawDeg = lerp(-4, -22, p);
+          pitchDeg = lerp(-2, 5, p);
+        } else if (lt < 7.4) {
+          const p = smootherstep(5.4, 7.0, lt);
+          yawDeg = lerp(-22, 20, p);
+          pitchDeg = lerp(5, 6, p);
+        } else if (lt < 8.7) {
+          const p = smootherstep(7.4, 8.6, lt);
+          yawDeg = lerp(20, -6, p);
+          pitchDeg = lerp(6, -10, p);
+        } else {
+          // 26.7–30s: encontra e trava na balsa!
+          const lock = smootherstep(8.7, 9.5, lt);
+          yawDeg = lerp(-6, 1, lock);
+          pitchDeg = lerp(-10, -12, lock);
+        }
+
+        const focusLock = smootherstep(8.7, 10.2, lt);
+        const pupilScale = lerp(1.05, 0.72, focusLock);
+
+        // Câmera tele 65mm (FOV vertical ~22.6° — estilo.md §5: 22°-28° para close-up) com micro push-in lento!
+        const push = smootherstep(0.0, 12.0, lt);
+        const eyeCamPos = [
+          Math.sin(lt * 0.35) * 0.05,
+          -0.05 + Math.cos(lt * 0.3) * 0.03,
+          8.6 - push * 1.15,
+        ];
+        const eyeCamTarget = [0.0, -0.05, 0.0];
+
+        return {
+          t: Number(time.toFixed(4)),
+          shot: 'shot_04_eye_closeup',
+          cut: Math.abs(lt) < 0.05,
+          pos_three: eyeCamPos.map((v) => Number(v.toFixed(4))),
+          target_three: eyeCamTarget,
+          pos_blender: [Number(eyeCamPos[0].toFixed(4)), Number((-eyeCamPos[2]).toFixed(4)), Number(eyeCamPos[1].toFixed(4))],
+          target_blender: [0.0, 0.0, -0.05],
+          fov_deg: 22.6,
+          focal_mm: 65.0,
+          roll_deg: 0.0,
+          creature_rise_m: 13.0,
+          camera_advance_m: 12.0,
+          eye_open: Number(totalOpen.toFixed(4)),
+          eye_yaw_deg: Number(yawDeg.toFixed(3)),
+          eye_pitch_deg: Number(pitchDeg.toFixed(3)),
+          pupil_scale: Number(pupilScale.toFixed(4)),
+        };
+      }
+    };
+
+    // Cena de blocking laranja/cinza (animatic puro, ultra leve)
+    const W = window.innerWidth, H = window.innerHeight;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H);
+    document.body.prepend(renderer.domElement);
+
+    const sceneA = new THREE.Scene();
+    sceneA.background = new THREE.Color('#273544');
+    sceneA.fog = new THREE.FogExp2('#273544', 0.008);
+    sceneA.add(new THREE.HemisphereLight('#b5c8dc', '#262b30', 1.1));
+    const dir = new THREE.DirectionalLight('#ffe1be', 1.8);
+    dir.position.set(45, 25, 45);
+    sceneA.add(dir);
+
+    const sea = new THREE.Mesh(
+      new THREE.PlaneGeometry(300, 300, 20, 20),
+      new THREE.MeshStandardMaterial({ color: '#1b3146', roughness: 0.6, wireframe: false })
+    );
+    sea.rotation.x = -Math.PI / 2;
+    sceneA.add(sea);
+    sceneA.add(new THREE.GridHelper(160, 32, '#4b627a', '#243446'));
+
+    // Bloco laranja: balsa (3,5 m x 2,4 m) + náufrago (1,75 m)
+    const raftBlock = new THREE.Group();
+    const orangeMat = new THREE.MeshStandardMaterial({ color: '#ff7b24', roughness: 0.5 });
+    const raftBase = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.35, 3.5), orangeMat);
+    raftBase.position.y = 0.18;
+    raftBlock.add(raftBase);
+    const personBlock = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.75, 0.45), new THREE.MeshStandardMaterial({ color: '#ffb84d' }));
+    personBlock.position.set(0.3, 1.1, 0.2);
+    raftBlock.add(personBlock);
+    raftBlock.position.set(0, 0, RAFT_Z);
+    sceneA.add(raftBlock);
+
+    // Bloco cinza/laranja: criatura 40m de largura x 13m altura de emersão
+    const creatureBlock = new THREE.Mesh(
+      new THREE.BoxGeometry(40.0, 13.0, 34.0),
+      new THREE.MeshStandardMaterial({ color: '#b4bcc4', roughness: 0.7 })
+    );
+    creatureBlock.position.set(0, -6.5, CREATURE_Z);
+    sceneA.add(creatureBlock);
+
+    // Cena B animatic (bloco do olho)
+    const sceneB = new THREE.Scene();
+    sceneB.background = new THREE.Color('#1d242c');
+    sceneB.add(new THREE.HemisphereLight('#d0dae4', '#222', 1.2));
+    const eyeWall = new THREE.Mesh(new THREE.BoxGeometry(14, 9, 1), new THREE.MeshStandardMaterial({ color: '#a8b0b8' }));
+    eyeWall.position.z = -1.2;
+    sceneB.add(eyeWall);
+    const eyeSphere = new THREE.Mesh(new THREE.SphereGeometry(1.5, 24, 24), orangeMat);
+    sceneB.add(eyeSphere);
+
+    const cam = new THREE.PerspectiveCamera(37.8, W / H, 0.1, 400);
+    const camInfo = document.getElementById('camInfo');
+    const beatInfo = document.getElementById('beatInfo');
+    const timeInfo = document.getElementById('timeInfo');
+
+    window.renderFrame = function renderFrame(t) {
+      const st = window.getCameraState(t);
+      cam.fov = st.fov_deg;
+      cam.updateProjectionMatrix();
+      cam.position.set(...st.pos_three);
+      cam.lookAt(...st.target_three);
+
+      camInfo.textContent = `LENTE: ${st.focal_mm}mm | POS: (${st.pos_three.join(', ')})`;
+      timeInfo.textContent = `${st.t.toFixed(2).padStart(5, '0')}s / ${DURATION.toFixed(2)}s`;
+
+      if (st.shot !== 'shot_04_eye_closeup') {
+        creatureBlock.position.y = -6.5 - (13.0 - st.creature_rise_m);
+        beatInfo.textContent = `${st.shot} | subida: ${st.creature_rise_m.toFixed(1)}m | avanço: ${st.camera_advance_m.toFixed(1)}m`;
+        renderer.render(sceneA, cam);
+      } else {
+        eyeSphere.rotation.y = THREE.MathUtils.degToRad(st.eye_yaw_deg);
+        eyeSphere.rotation.x = THREE.MathUtils.degToRad(-st.eye_pitch_deg);
+        beatInfo.textContent = `${st.shot} | open: ${(st.eye_open * 100).toFixed(0)}% | yaw: ${st.eye_yaw_deg}° | pitch: ${st.eye_pitch_deg}°`;
+        renderer.render(sceneB, cam);
+      }
+    };
+
+    window.renderFrame(0);
+    window.READY = true;
+    if (!IS_RENDER_MODE) {
+      const start = performance.now();
+      const tick = (now) => {
+        window.renderFrame(((now - start) / 1000) % DURATION);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

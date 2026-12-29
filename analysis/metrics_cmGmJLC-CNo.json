@@ -1,0 +1,254 @@
+{
+  "id": "cmGmJLC-CNo",
+  "meta": {
+    "duration_s": 3317.933333,
+    "size_mb": 355.3,
+    "width": 1280,
+    "height": 720,
+    "fps": 30.0,
+    "codec": "h264"
+  },
+  "contact_sheet": "e:\\teste 2 d\\analysis\\frames\\cmGmJLC-CNo\\cmGmJLC-CNo_sheet_5x5.jpg",
+  "shots": {
+    "total_shots": 749,
+    "cuts_per_min": 13.54,
+    "mean_s": 4.43,
+    "median_s": 4.5,
+    "std_s": 1.82,
+    "p10_s": 2.0,
+    "p25_s": 3.0,
+    "p75_s": 5.75,
+    "p90_s": 6.75,
+    "min_s": 0.5,
+    "max_s": 12.25,
+    "buckets_pct": {
+      "<2s": 2.3,
+      "2-4s": 37.0,
+      "4-6s": 38.3,
+      "6-10s": 21.5,
+      ">10s": 0.9
+    },
+    "hard_cut_pct": 99.7,
+    "fade_black_pct": 0.3,
+    "by_act": {
+      "intro_0_25": {
+        "count": 192,
+        "mean_s": 4.34,
+        "median_s": 4.5,
+        "cpm": 13.9
+      },
+      "middle_25_75": {
+        "count": 372,
+        "mean_s": 4.45,
+        "median_s": 4.5,
+        "cpm": 13.5
+      },
+      "outro_75_100": {
+        "count": 185,
+        "mean_s": 4.48,
+        "median_s": 4.25,
+        "cpm": 13.4
+      }
+    }
+  },
+  "color": {
+    "palette_top8": [
+      {
+        "hex": "#412A20",
+        "rgb": [
+          65,
+          43,
+          33
+        ],
+        "pct": 19.7,
+        "hue_deg": 18,
+        "sat_pct": 51,
+        "val_pct": 25
+      },
+      {
+        "hex": "#1B0F0E",
+        "rgb": [
+          28,
+          16,
+          14
+        ],
+        "pct": 16.4,
+        "hue_deg": 4,
+        "sat_pct": 48,
+        "val_pct": 11
+      },
+      {
+        "hex": "#71482C",
+        "rgb": [
+          114,
+          72,
+          45
+        ],
+        "pct": 15.0,
+        "hue_deg": 24,
+        "sat_pct": 61,
+        "val_pct": 44
+      },
+      {
+        "hex": "#A0724D",
+        "rgb": [
+          161,
+          114,
+          77
+        ],
+        "pct": 13.8,
+        "hue_deg": 26,
+        "sat_pct": 52,
+        "val_pct": 63
+      },
+      {
+        "hex": "#E9E1D7",
+        "rgb": [
+          234,
+          226,
+          216
+        ],
+        "pct": 9.7,
+        "hue_deg": 34,
+        "sat_pct": 8,
+        "val_pct": 91
+      },
+      {
+        "hex": "#D5A372",
+        "rgb": [
+          213,
+          164,
+          115
+        ],
+        "pct": 9.4,
+        "hue_deg": 30,
+        "sat_pct": 47,
+        "val_pct": 84
+      },
+      {
+        "hex": "#535B69",
+        "rgb": [
+          83,
+          91,
+          105
+        ],
+        "pct": 8.6,
+        "hue_deg": 218,
+        "sat_pct": 21,
+        "val_pct": 41
+      },
+      {
+        "hex": "#919BA8",
+        "rgb": [
+          146,
+          155,
+          168
+        ],
+        "pct": 7.4,
+        "hue_deg": 214,
+        "sat_pct": 14,
+        "val_pct": 66
+      }
+    ],
+    "split_toning": {
+      "shadows": {
+        "hex": "#311F18",
+        "rgb": [
+          49,
+          31,
+          24
+        ],
+        "a_star": 7.0,
+        "b_star": 8.0
+      },
+      "midtones": {
+        "hex": "#896C57",
+        "rgb": [
+          138,
+          108,
+          88
+        ],
+        "a_star": 8.0,
+        "b_star": 16.0
+      },
+      "highlights": {
+        "hex": "#E4CEB4",
+        "rgb": [
+          228,
+          206,
+          181
+        ],
+        "a_star": 4.0,
+        "b_star": 16.0
+      }
+    },
+    "saturation_mean_pct": 46.8,
+    "saturation_median_pct": 45.8,
+    "saturation_p90_pct": 68.5,
+    "lab_a_mean": 8.67,
+    "lab_b_mean": 12.42,
+    "cct_kelvin_median": 3910,
+    "cct_kelvin_p25": 3029,
+    "cct_kelvin_p75": 5479,
+    "temperature_pct": {
+      "warm": 75.4,
+      "neutral": 10.1,
+      "cool": 14.5
+    },
+    "hue_sectors_pct": {
+      "Vermelho (0-30°)": 60.6,
+      "Laranja/Âmbar (30-60°)": 18.4,
+      "Amarelo/Ouro (60-90°)": 0.2,
+      "Verde-Amarelo (90-120°)": 0.0,
+      "Verde (120-150°)": 0.0,
+      "Ciano-Verde (150-180°)": 0.0,
+      "Ciano/Teal (180-210°)": 2.8,
+      "Azul (210-240°)": 14.8,
+      "Índigo (240-270°)": 1.1,
+      "Violeta (270-300°)": 0.5,
+      "Magenta (300-330°)": 0.4,
+      "Carmesim (330-360°)": 1.1
+    }
+  },
+  "lighting": {
+    "luma_mean_255": 98.4,
+    "luma_mean_pct": 38.6,
+    "luma_median_255": 96.2,
+    "contrast_rms_255": 55.3,
+    "dynamic_range_p95_p05": 166.3,
+    "key_distribution_pct": {
+      "low_key": 23.1,
+      "mid_key": 69.8,
+      "high_key": 7.1
+    },
+    "tonal_zones_pct": {
+      "deep_shadows_0_40": 20.9,
+      "dark_mids_40_95": 33.2,
+      "midtones_95_165": 28.6,
+      "bright_mids_165_220": 11.4,
+      "highlights_220_255": 6.0
+    },
+    "vignette_border_to_center": 0.867,
+    "vignette_falloff_pct": 13.3,
+    "top_to_bottom_luma_ratio": 1.352,
+    "lateral_asymmetry_pct": 14.3,
+    "haze_dark_channel_p25": 27.0
+  },
+  "camera": {
+    "motion_distribution_pct": {
+      "static": 47.4,
+      "push_in": 18.7,
+      "pull_out": 1.3,
+      "pan": 4.4,
+      "tilt": 2.3,
+      "compound_orbit_drone": 25.9
+    },
+    "moving_shots_pct": 52.6,
+    "pan_speed_median_pct_per_s": 2.39,
+    "pan_speed_p75_pct_per_s": 4.05,
+    "tilt_speed_median_pct_per_s": 2.31,
+    "zoom_in_median_pct_per_s": 4.88,
+    "zoom_out_median_pct_per_s": 3.66,
+    "roll_median_deg_per_s": 0.52
+  }
+}

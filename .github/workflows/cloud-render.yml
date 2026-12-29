@@ -1,0 +1,227 @@
+name: Cloud Blender Cycles Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Estágio (regra do vídeo: 1º still-low -> 2º video-low -> 3º final)"
+        required: true
+        type: choice
+        default: "still-low"
+        options:
+          - still-low
+          - video-low
+          - final
+          - final-1080p
+          - ficha-creature
+          - ficha-raft
+          - ficha-ocean
+      camera_json:
+        description: "Arquivo de câmera exportado pelo animatic Three.js"
+        required: true
+        default: "scenes/cena_criatura_30s/camera.json"
+      test_frames:
+        description: "Frames 1-based para modo still-low (ex: 48,168,240,336,684)"
+        required: false
+        default: "240,684"
+      chunks:
+        description: "Número de máquinas paralelas (para video-low / final)"
+        required: true
+        default: "10"
+      crf:
+        description: "Qualidade H.264 CRF (16-20)"
+        required: false
+        default: "17"
+
+env:
+  BLENDER_VERSION: "4.5.3"
+  BLENDER_URL: "https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz"
+
+jobs:
+  # ===========================================================================
+  # MODO 1: FOTO PARADA DE TESTE OU FICHA EM LUZ NEUTRA (1 máquina, barato!)
+  # ===========================================================================
+  render-still-or-ficha:
+    name: "Render rápido (${{ inputs.mode }})"
+    if: ${{ inputs.mode == 'still-low' || startsWith(inputs.mode, 'ficha-') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache e instalação do Blender headless + FFmpeg
+        uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+
+      - name: Baixar Blender se não estiver em cache
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -L "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Instalar bibliotecas gráficas mínimas para Cycles CPU
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
+
+      - name: Executar Blender Cycles (${{ inputs.mode }})
+        run: |
+          if [ "${{ inputs.mode }}" = "still-low" ]; then
+            /tmp/blender/blender --factory-startup -b -P blender/render_scene_cycles.py -- \
+              --camera "${{ inputs.camera_json }}" \
+              --out-dir output/still_test \
+              --quality still-low \
+              --frames "${{ inputs.test_frames }}"
+          else
+            ASSET="${{ inputs.mode }}"
+            ASSET="${ASSET#ficha-}"
+            /tmp/blender/blender --factory-startup -b -P blender/render_ficha.py -- \
+              --asset "$ASSET" \
+              --quality final \
+              --out "output/ficha-${ASSET}-cycles.png"
+          fi
+
+      - name: Publicar imagem de validação
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycles-${{ inputs.mode }}
+          path: output/
+          retention-days: 14
+
+  # ===========================================================================
+  # MODO 2 & 3: VÍDEO DIVIDIDO EM N MÁQUINAS NA NUVEM COM RETRY ISOLADO
+  # ===========================================================================
+  plan-chunks:
+    name: "1. Dividir cena em partes (camera.json)"
+    if: ${{ inputs.mode == 'video-low' || inputs.mode == 'final' || inputs.mode == 'final-1080p' }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      fps: ${{ steps.plan.outputs.fps }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        name: Calcular blocos exatos de frames (1-based)
+        run: |
+          python3 - <<'PY'
+          import json, os, math
+          cam = json.load(open("${{ inputs.camera_json }}"))
+          total = int(cam["total_frames"])
+          fps = int(cam["fps"])
+          n = max(1, min(total, int("${{ inputs.chunks }}")))
+          base, rem = divmod(total, n)
+          chunks, cur = [], 1
+          for i in range(n):
+              cnt = base + (1 if i < rem else 0)
+              s, e = cur, cur + cnt - 1
+              cur = e + 1
+              chunks.append({"index": i, "id": f"chunk_{i:03d}", "start": s, "end": e, "count": cnt})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"matrix={json.dumps(chunks)}\n")
+              out.write(f"total_frames={total}\n")
+              out.write(f"fps={fps}\n")
+          print(json.dumps(chunks, indent=2))
+          PY
+
+  render-chunk:
+    name: "2. Cycles ${{ matrix.chunk.id }} (frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }})"
+    needs: plan-chunks
+    runs-on: ubuntu-latest
+    strategy:
+      # Se uma máquina falhar, as demais concluem e preservam seus blocos.
+      # "Re-run failed jobs" refaz SOMENTE a máquina que falhou.
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.plan-chunks.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache do Blender headless
+        uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+
+      - name: Baixar Blender se não estiver em cache
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -L "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Instalar bibliotecas mínimas + FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
+
+      - name: Renderizar somente esta parte no Blender Cycles (até 3 tentativas)
+        run: |
+          mkdir -p chunks_out frames_part
+          for attempt in 1 2 3; do
+            echo "Tentativa $attempt/3 para ${{ matrix.chunk.id }} na máquina $(hostname)"
+            if /tmp/blender/blender --factory-startup -b -P blender/render_scene_cycles.py -- \
+              --camera "${{ inputs.camera_json }}" \
+              --out-dir frames_part \
+              --quality "${{ inputs.mode }}" \
+              --start-frame "${{ matrix.chunk.start }}" \
+              --end-frame "${{ matrix.chunk.end }}"; then
+              ffmpeg -y -loglevel error \
+                -framerate "${{ needs.plan-chunks.outputs.fps }}" \
+                -start_number "${{ matrix.chunk.start }}" \
+                -i "frames_part/frame_%06d.png" \
+                -frames:v "${{ matrix.chunk.count }}" \
+                -c:v libx264 -pix_fmt yuv420p -crf "${{ inputs.crf }}" -preset medium \
+                -g "${{ needs.plan-chunks.outputs.fps }}" \
+                -video_track_timescale "$(( ${{ needs.plan-chunks.outputs.fps }} * 1000 ))" \
+                -movflags +faststart \
+                "chunks_out/${{ matrix.chunk.id }}.mp4"
+              exit 0
+            fi
+            echo "Falha na tentativa $attempt de ${{ matrix.chunk.id }}."
+            sleep $((attempt * 4))
+          done
+          exit 1
+
+      - name: Salvar parte concluída
+        uses: actions/upload-artifact@v4
+        with:
+          name: cycles-${{ matrix.chunk.id }}
+          path: chunks_out/${{ matrix.chunk.id }}.mp4
+          retention-days: 7
+
+  merge-chunks:
+    name: "3. Validar e juntar partes no MP4 final"
+    needs: [plan-chunks, render-chunk]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Baixar todas as partes concluídas
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cycles-chunk_*
+          path: all_chunks
+          merge-multiple: true
+      - name: Validar contagem exata de frames e juntar sem perda
+        run: |
+          node scripts/merge-chunks.mjs \
+            --chunks-dir all_chunks \
+            --out "output/final-cycles-${{ inputs.mode }}.mp4" \
+            --expected-frames "${{ needs.plan-chunks.outputs.total_frames }}"
+      - name: Publicar filme final Cycles MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-cycles-${{ inputs.mode }}-mp4
+          path: "output/final-cycles-${{ inputs.mode }}.mp4"
+          retention-days: 14

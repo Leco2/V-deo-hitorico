@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha 3D da Criatura — 4 Ângulos + Luz Neutra (40 m)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #7e8287;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: #f4f6f8;
+    }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .cell {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cell-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .label {
+      background: rgba(24, 27, 31, 0.74);
+      padding: 5px 11px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .spec {
+      background: rgba(24, 27, 31, 0.56);
+      padding: 4px 9px;
+      border-radius: 4px;
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+      color: #e4e8ec;
+    }
+    .scale-bar {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(24, 27, 31, 0.62);
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-family: "Consolas", monospace;
+      font-size: 11px;
+    }
+    .bar-line {
+      width: 240px;
+      height: 2px;
+      background: #ffffff;
+      position: relative;
+    }
+    .bar-line::before, .bar-line::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 10px;
+      background: #ffffff;
+    }
+    .bar-line::before { left: 0; }
+    .bar-line::after { right: 0; }
+    .footer-banner {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(22, 25, 29, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="grid-overlay">
+    <div class="cell">
+      <div class="cell-header">
+        <div class="label">1. Frente (Orthographic)</div>
+        <div class="spec">Largura: 40,0 m • Balsa ref: 3,5 m</div>
+      </div>
+      <div class="scale-bar">
+        <div class="bar-line"></div>
+        <span>LARGURA DO CORPO = 40 METROS • LUZ NEUTRA 5500 K</span>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cell-header">
+        <div class="label">2. Lateral / Perfil</div>
+        <div class="spec">Emersão dorsal: 13,0 m • Olho: 2,8 m</div>
+      </div>
+      <div class="spec" style="align-self:flex-start;">Comprimento ~66 m • Pálpebras com dobras macro</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header">
+        <div class="label">3. Costas (Back)</div>
+        <div class="spec">Pele cinza clara #BCC2C7</div>
+      </div>
+      <div class="spec" style="align-self:flex-start;">Dobras grandes • Rugas médias • Poros pequenos</div>
+    </div>
+    <div class="cell">
+      <div class="cell-header">
+        <div class="label">4. Perspectiva 3/4 Superior</div>
+        <div class="spec">Lookdev Neutro • Key/Fill 1,7:1</div>
+      </div>
+      <div class="spec" style="align-self:flex-start;">Pronto para iluminação rasante de estilo.md</div>
+    </div>
+  </div>
+  <div class="footer-banner">FICHA TÉCNICA 3D • CRIATURA 40 M • LUZ NEUTRA 5500K</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { buildColossalCreature, buildSmallRaft } from '/src/lib/creature.js';
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true,
+    });
+    renderer.setPixelRatio(1);
+    renderer.setSize(W, H);
+    renderer.setScissorTest(true);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    document.body.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#7e8287');
+
+    // Rig de LUZ NEUTRA 5500K (zero color grading, máxima legibilidade de dobras/rugas/poros)
+    const hemi = new THREE.HemisphereLight('#f5f5f5', '#a0a0a0', 0.92);
+    scene.add(hemi);
+
+    const keyNeutral = new THREE.DirectionalLight('#ffffff', 1.65);
+    keyNeutral.position.set(38, 48, 36);
+    keyNeutral.castShadow = true;
+    keyNeutral.shadow.mapSize.set(2048, 2048);
+    keyNeutral.shadow.camera.left = -45;
+    keyNeutral.shadow.camera.right = 45;
+    keyNeutral.shadow.camera.top = 45;
+    keyNeutral.shadow.camera.bottom = -45;
+    keyNeutral.shadow.camera.near = 5;
+    keyNeutral.shadow.camera.far = 160;
+    scene.add(keyNeutral);
+
+    const fillNeutral = new THREE.DirectionalLight('#ffffff', 0.95);
+    fillNeutral.position.set(-42, 26, -30);
+    scene.add(fillNeutral);
+
+    const backNeutral = new THREE.DirectionalLight('#ffffff', 0.55);
+    backNeutral.position.set(0, 18, -55);
+    scene.add(backNeutral);
+
+    // Piso neutro de estúdio com grade métrica (1 quadrado = 5 metros)
+    const studioFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(240, 240),
+      new THREE.MeshStandardMaterial({ color: '#74787d', roughness: 0.92, metalness: 0.0 })
+    );
+    studioFloor.rotation.x = -Math.PI / 2;
+    studioFloor.position.y = -5.6;
+    studioFloor.receiveShadow = true;
+    scene.add(studioFloor);
+
+    const metricGrid = new THREE.GridHelper(120, 24, '#54585d', '#666a70');
+    metricGrid.position.y = -5.58;
+    scene.add(metricGrid);
+
+    // Criatura colossal de 40 metros de largura
+    const { group: creature } = buildColossalCreature({ wet: false, textureSize: 512 });
+    scene.add(creature);
+
+    // Balsa pequena de 3,5 m posicionada à frente para referência real de escala
+    const raftRef = buildSmallRaft();
+    raftRef.position.set(0, -5.55, 36.0);
+    scene.add(raftRef);
+
+    // 4 câmeras para os 4 ângulos simultâneos
+    const halfW = W / 2;
+    const halfH = H / 2;
+    const aspect = halfW / halfH;
+
+    function makeOrtho(frustumH) {
+      const fw = frustumH * aspect;
+      return new THREE.OrthographicCamera(-fw / 2, fw / 2, frustumH / 2, -frustumH / 2, 0.1, 300);
+    }
+
+    const camFront = makeOrtho(32);
+    camFront.position.set(0, 3.8, 85);
+    camFront.lookAt(0, 3.8, 0);
+
+    const camSide = makeOrtho(46);
+    camSide.position.set(85, 3.8, 0);
+    camSide.lookAt(0, 3.8, 0);
+
+    const camBack = makeOrtho(32);
+    camBack.position.set(0, 3.8, -85);
+    camBack.lookAt(0, 3.8, 0);
+
+    const cam34 = new THREE.PerspectiveCamera(35, aspect, 0.5, 400);
+    cam34.position.set(42, 24, 48);
+    cam34.lookAt(0, 3.0, 2);
+
+    const viewports = [
+      { cam: camFront, x: 0, y: halfH, w: halfW, h: halfH },      // Top-Left: Frente
+      { cam: camSide,  x: halfW, y: halfH, w: halfW, h: halfH },  // Top-Right: Lateral
+      { cam: camBack,  x: 0, y: 0, w: halfW, h: halfH },          // Bottom-Left: Costas
+      { cam: cam34,    x: halfW, y: 0, w: halfW, h: halfH },      // Bottom-Right: 3/4 Superior
+    ];
+
+    window.renderFrame = function renderFrame(t = 0) {
+      // Leve órbita apenas se usado em animação; t=0 mostra ângulo canônico
+      if (t > 0) {
+        const ang = 0.72 + t * 0.35;
+        cam34.position.set(Math.sin(ang) * 62, 24, Math.cos(ang) * 62);
+        cam34.lookAt(0, 3.0, 2);
+      }
+      for (const vp of viewports) {
+        renderer.setViewport(vp.x, vp.y, vp.w, vp.h);
+        renderer.setScissor(vp.x, vp.y, vp.w, vp.h);
+        renderer.render(scene, vp.cam);
+      }
+    };
+
+    window.renderFrame(0);
+    window.READY = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+analysis/videos/
+analysis/ref_tutorial/
+analysis/frames/*/sample_*.jpg
+output/
+fichas/*/.tmp_*/
+*.part.mp4
+.DS_Store
+Thumbs.db

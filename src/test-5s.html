@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste Three.js → MP4 (5s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #060913;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #f4f7ff;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    .hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 36px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 18, 36, 0.65);
+      border: 1px solid rgba(99, 210, 255, 0.35);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bfeaff;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38e8ff;
+      box-shadow: 0 0 12px #38e8ff;
+    }
+    .timecode {
+      font-family: "Consolas", "Cascadia Mono", monospace;
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(10, 18, 36, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2ecff;
+    }
+    .bottom-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+    }
+    .subtitle {
+      font-size: 14px;
+      color: rgba(210, 226, 255, 0.78);
+      margin-top: 2px;
+    }
+    .frame-label {
+      font-family: "Consolas", monospace;
+      font-size: 13px;
+      color: rgba(191, 234, 255, 0.85);
+    }
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38e8ff, #7b61ff, #ff9d3b);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <div class="top-bar">
+      <div class="badge"><span class="dot"></span>Three.js + FFmpeg MP4</div>
+      <div class="timecode" id="timecode">00:00.00 / 00:05.00</div>
+    </div>
+    <div class="bottom-bar">
+      <div class="title-row">
+        <div>
+          <div class="title">Teste de Renderização 3D</div>
+          <div class="subtitle">Pipeline determinístico frame-a-frame • 1280×720 • 30 FPS</div>
+        </div>
+        <div class="frame-label" id="frameLabel">FRAME 001 / 150</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const params = new URLSearchParams(window.location.search);
+    const DURATION = Number(params.get('duration') || 5);
+    const FPS = Number(params.get('fps') || 30);
+    const IS_RENDER_MODE = params.get('render') === '1';
+
+    // Gerador determinístico (LCG) — garante frames idênticos em toda renderização
+    function createRng(seed = 42) {
+      let s = seed >>> 0;
+      return () => {
+        s = (1664525 * s + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true,
+    });
+    renderer.setPixelRatio(1);
+    renderer.setSize(width, height);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    document.body.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#060913');
+    scene.fog = new THREE.FogExp2('#060913', 0.048);
+
+    const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 100);
+
+    // Iluminação de estúdio em 3 pontos
+    scene.add(new THREE.HemisphereLight('#78c6ff', '#160d24', 0.75));
+
+    const keyLight = new THREE.DirectionalLight('#ffcf8a', 2.8);
+    keyLight.position.set(5.5, 8.0, 5.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 25;
+    keyLight.shadow.camera.left = -6;
+    keyLight.shadow.camera.right = 6;
+    keyLight.shadow.camera.top = 6;
+    keyLight.shadow.camera.bottom = -6;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const cyanRim = new THREE.PointLight('#2ae8ff', 22, 18, 1.5);
+    cyanRim.position.set(-4.5, 2.5, -2.5);
+    scene.add(cyanRim);
+
+    const magentaRim = new THREE.PointLight('#b44cff', 18, 18, 1.5);
+    magentaRim.position.set(4.0, -0.5, -4.0);
+    scene.add(magentaRim);
+
+    // Piso escuro com grade luminosa
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(18, 64),
+      new THREE.MeshStandardMaterial({
+        color: '#0c1224',
+        roughness: 0.35,
+        metalness: 0.65,
+      })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -2.2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(28, 28, '#2898c8', '#152544');
+    grid.position.y = -2.19;
+    scene.add(grid);
+
+    // Peça central: TorusKnot metálico + anel orbital
+    const centerGroup = new THREE.Group();
+    scene.add(centerGroup);
+
+    const knotMat = new THREE.MeshStandardMaterial({
+      color: '#46d9ff',
+      roughness: 0.16,
+      metalness: 0.88,
+      emissive: '#0c2b4a',
+      emissiveIntensity: 0.55,
+    });
+    const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.15, 0.34, 220, 36, 2, 3), knotMat);
+    knot.castShadow = true;
+    knot.receiveShadow = true;
+    centerGroup.add(knot);
+
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(2.35, 0.035, 16, 128),
+      new THREE.MeshStandardMaterial({
+        color: '#ffaa44',
+        roughness: 0.2,
+        metalness: 0.9,
+        emissive: '#ff6e1a',
+        emissiveIntensity: 0.6,
+      })
+    );
+    outerRing.castShadow = true;
+    centerGroup.add(outerRing);
+
+    const innerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.95, 0.025, 16, 128),
+      new THREE.MeshStandardMaterial({
+        color: '#9b7aff',
+        roughness: 0.2,
+        metalness: 0.85,
+        emissive: '#5830d6',
+        emissiveIntensity: 0.55,
+      })
+    );
+    centerGroup.add(innerRing);
+
+    // Satélites cristalinos orbitando em sincronia
+    const satellites = [];
+    const satGeo = new THREE.OctahedronGeometry(0.24, 0);
+    const satColors = ['#38e8ff', '#ff9d3b', '#c16bff', '#4dffb8', '#ff5ea8', '#79a8ff'];
+    for (let i = 0; i < 6; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: satColors[i],
+        roughness: 0.18,
+        metalness: 0.72,
+        emissive: satColors[i],
+        emissiveIntensity: 0.28,
+      });
+      const mesh = new THREE.Mesh(satGeo, mat);
+      mesh.castShadow = true;
+      scene.add(mesh);
+      satellites.push({
+        mesh,
+        baseAngle: (i / 6) * Math.PI * 2,
+        radius: 3.1 + (i % 2) * 0.45,
+        heightOffset: (i % 2 === 0 ? 0.5 : -0.4),
+      });
+    }
+
+    // Campo de partículas determinístico
+    const rng = createRng(2026);
+    const particleCount = 420;
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+    const c1 = new THREE.Color('#38e8ff');
+    const c2 = new THREE.Color('#a470ff');
+    const c3 = new THREE.Color('#ffaa44');
+
+    for (let i = 0; i < particleCount; i++) {
+      const angle = rng() * Math.PI * 2;
+      const dist = 3.2 + rng() * 9.5;
+      positions[i * 3] = Math.cos(angle) * dist;
+      positions[i * 3 + 1] = (rng() - 0.35) * 6.5;
+      positions[i * 3 + 2] = Math.sin(angle) * dist;
+
+      const pick = rng();
+      const col = pick < 0.5 ? c1 : pick < 0.8 ? c2 : c3;
+      colors[i * 3] = col.r;
+      colors[i * 3 + 1] = col.g;
+      colors[i * 3 + 2] = col.b;
+    }
+
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    const particles = new THREE.Points(
+      particleGeo,
+      new THREE.PointsMaterial({
+        size: 0.075,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    scene.add(particles);
+
+    const timecodeEl = document.getElementById('timecode');
+    const frameLabelEl = document.getElementById('frameLabel');
+    const progressFillEl = document.getElementById('progressFill');
+
+    function formatTime(sec) {
+      const clamped = Math.max(0, sec);
+      const mins = Math.floor(clamped / 60);
+      const secs = Math.floor(clamped % 60);
+      const cs = Math.floor((clamped - Math.floor(clamped)) * 100);
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
+    }
+
+    window.renderFrame = function renderFrame(t, frameIndex, totalFrames) {
+      const progress = Math.min(1, Math.max(0, t / DURATION));
+      const loopAngle = progress * Math.PI * 2; // Loop perfeito de 5s
+
+      // Movimento suave do objeto central
+      knot.rotation.x = loopAngle * 1.0;
+      knot.rotation.y = loopAngle * 2.0;
+      knot.position.y = Math.sin(loopAngle * 2) * 0.22;
+
+      // Variação sutil de matiz no objeto central
+      const hue = (0.53 + Math.sin(loopAngle) * 0.08 + 1) % 1;
+      knotMat.color.setHSL(hue, 0.88, 0.6);
+
+      // Anéis girosscópicos
+      outerRing.rotation.x = Math.PI * 0.35 + loopAngle;
+      outerRing.rotation.y = loopAngle * 0.5;
+      innerRing.rotation.x = -Math.PI * 0.28 - loopAngle;
+      innerRing.rotation.z = loopAngle * 1.5;
+
+      // Satélites orbitais
+      for (let i = 0; i < satellites.length; i++) {
+        const s = satellites[i];
+        const a = s.baseAngle + loopAngle;
+        s.mesh.position.set(
+          Math.cos(a) * s.radius,
+          s.heightOffset + Math.sin(loopAngle * 2 + i) * 0.45,
+          Math.sin(a) * s.radius
+        );
+        s.mesh.rotation.x = loopAngle * 2 + i;
+        s.mesh.rotation.y = loopAngle * 3;
+      }
+
+      // Rotação suave das partículas e luzes
+      particles.rotation.y = loopAngle * 0.25;
+      cyanRim.position.x = Math.cos(loopAngle + Math.PI) * 5.0;
+      cyanRim.position.z = Math.sin(loopAngle + Math.PI) * 5.0;
+      magentaRim.position.x = Math.cos(loopAngle) * 4.8;
+      magentaRim.position.z = Math.sin(loopAngle) * 4.8;
+
+      // Órbita cinematográfica da câmera
+      const camRadius = 7.4 - Math.sin(progress * Math.PI) * 0.9;
+      const camAngle = -0.35 + loopAngle * 0.5;
+      camera.position.set(
+        Math.sin(camAngle) * camRadius,
+        1.55 + Math.sin(loopAngle) * 0.55,
+        Math.cos(camAngle) * camRadius
+      );
+      camera.lookAt(0, 0.05, 0);
+
+      // Atualiza HUD
+      const total = totalFrames || Math.round(DURATION * FPS);
+      const current = frameIndex !== undefined ? frameIndex + 1 : Math.min(total, Math.floor(t * FPS) + 1);
+      timecodeEl.textContent = `${formatTime(t)} / ${formatTime(DURATION)}`;
+      frameLabelEl.textContent = `FRAME ${String(current).padStart(3, '0')} / ${String(total).padStart(3, '0')}`;
+      progressFillEl.style.width = `${(progress * 100).toFixed(2)}%`;
+
+      renderer.render(scene, camera);
+    };
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    // Primeiro frame pronto
+    window.renderFrame(0, 0, Math.round(DURATION * FPS));
+    window.READY = true;
+
+    // Preview em tempo real quando aberto normalmente no navegador
+    if (!IS_RENDER_MODE) {
+      let start = performance.now();
+      function animate(now) {
+        const elapsed = ((now - start) / 1000) % DURATION;
+        window.renderFrame(elapsed);
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+  </script>
+</body>
+</html>

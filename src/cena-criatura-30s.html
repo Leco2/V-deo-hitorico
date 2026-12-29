@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cena 01 — Criatura 40m no Mar (30s) | estilo.md</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0f1b29;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    /* Vinheta calibrada em ~19% de queda radial nas bordas (estilo.md §4: alvo 16%-22%) */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(15, 27, 41, 0) 55%,
+        rgba(12, 16, 22, 0.24) 80%,
+        rgba(8, 10, 14, 0.48) 100%
+      );
+    }
+    .hud {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      color: rgba(222, 202, 179, 0.80);
+      font-family: "Consolas", monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+    .hud.hidden { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="vignette"></div>
+  <div class="hud" id="hud">
+    <span id="beatLabel">0–4 s • MAR VAZIO • BALSA NO CENTRO • CÂMERA PARADA</span>
+    <span id="timeLabel">00.00s / 30.00s</span>
+  </div>
+
+  <script type="module">
+    /**
+     * Consulta o estilo.md antes de criar.
+     * Parâmetros aplicados de estilo.md:
+     * - Temperatura Key: ~4076K (#F2CFA8) x Fill/Mar Frio (#4B627A / #0F1B29)
+     * - Exposição Low/Mid-Key: ACESFilmicToneMapping, exposure = 1.05
+     * - Luz rasante: elevação 21°, azimute 48°, Key:Fill ~ 3.8:1, Rim #DECAB3
+     * - FOV: 38° (aberto 0-18s) | 25° (close-up olho 18-30s) | Roll = 0°
+     * - Corte seco (Hard Cut) em t = 18.0s
+     */
+    import * as THREE from 'three';
+    import {
+      buildColossalCreature,
+      buildSmallRaft,
+      createCreatureSkinTextures,
+      createEyeIrisTexture,
+      createRng,
+      fbm2D,
+    } from '/src/lib/creature.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const DURATION = Number(params.get('duration') || 30);
+    const IS_RENDER_MODE = params.get('render') === '1';
+    const SHOW_HUD = params.get('hud') === '1' || !IS_RENDER_MODE;
+
+    const hudEl = document.getElementById('hud');
+    const beatLabelEl = document.getElementById('beatLabel');
+    const timeLabelEl = document.getElementById('timeLabel');
+    if (!SHOW_HUD) hudEl.classList.add('hidden');
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: true,
+    });
+    renderer.setPixelRatio(1);
+    renderer.setSize(W, H);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    document.body.prepend(renderer.domElement);
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const smoothstep = (e0, e1, x) => {
+      const t = clamp01((x - e0) / (e1 - e0));
+      return t * t * (3 - 2 * t);
+    };
+    const smootherstep = (e0, e1, x) => {
+      const t = clamp01((x - e0) / (e1 - e0));
+      return t * t * t * (t * (t * 6 - 15) + 10);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    // Sprite radial macio para spray, névoa e gotas (zero quadrados duros!)
+    function createSoftSpriteTexture(size = 128, coreHardness = 0.25) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const ctx = c.getContext('2d');
+      const r = size / 2;
+      const g = ctx.createRadialGradient(r, r, r * coreHardness * 0.2, r, r, r);
+      g.addColorStop(0.0, 'rgba(255, 255, 255, 0.95)');
+      g.addColorStop(coreHardness, 'rgba(236, 240, 245, 0.55)');
+      g.addColorStop(0.68, 'rgba(200, 212, 224, 0.16)');
+      g.addColorStop(1.0, 'rgba(200, 212, 224, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    const softMistTex = createSoftSpriteTexture(128, 0.28);
+    const softDropTex = createSoftSpriteTexture(64, 0.45);
+
+    // =========================================================================
+    // CENA A (0s - 18s): OCEANO + BALSA + EMERSÃO 13m + CORTINA D'ÁGUA + AVANÇO 12m
+    // =========================================================================
+    const oceanScene = new THREE.Scene();
+    oceanScene.background = new THREE.Color('#223446');
+    oceanScene.fog = new THREE.FogExp2('#243647', 0.0074);
+
+    const oceanCam = new THREE.PerspectiveCamera(38, W / H, 0.2, 420);
+
+    function buildSkyDome() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0.0, '#101d2c');
+      grad.addColorStop(0.32, '#2a4156');
+      grad.addColorStop(0.47, '#5c6c78');
+      grad.addColorStop(0.515, '#caa782'); // horizonte quente ~4076K (estilo.md)
+      grad.addColorStop(0.56, '#394b5c');
+      grad.addColorStop(1.0, '#0f1b29');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 256);
+
+      const sunX = 512 * 0.66;
+      const sunY = 256 * 0.455;
+      const sunG = ctx.createRadialGradient(sunX, sunY, 2, sunX, sunY, 92);
+      sunG.addColorStop(0.0, 'rgba(246, 224, 192, 0.88)');
+      sunG.addColorStop(0.30, 'rgba(222, 185, 140, 0.38)');
+      sunG.addColorStop(1.0, 'rgba(222, 185, 140, 0)');
+      ctx.fillStyle = sunG;
+      ctx.fillRect(0, 0, 512, 256);
+
+      const rng = createRng(3030);
+      for (let i = 0; i < 65; i++) {
+        const cx = rng() * 512;
+        const cy = 22 + rng() * 96;
+        const rx = 28 + rng() * 75;
+        const ry = 4 + rng() * 11;
+        const alpha = 0.045 + rng() * 0.10;
+        ctx.fillStyle = i % 3 === 0 ? `rgba(222, 198, 170, ${alpha})` : `rgba(22, 34, 48, ${alpha * 1.4})`;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.Mesh(
+        new THREE.SphereGeometry(290, 32, 20),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false })
+      );
+    }
+    oceanScene.add(buildSkyDome());
+
+    // Rig de luz de estilo.md (sol rasante 21°, azimute 48°, preenchimento azul-ardósia)
+    const oceanHemi = new THREE.HemisphereLight('#7a9ab8', '#1b2633', 0.86);
+    oceanScene.add(oceanHemi);
+
+    const sunKey = new THREE.DirectionalLight('#f2cfa8', 3.0);
+    const elev = THREE.MathUtils.degToRad(21);
+    const azim = THREE.MathUtils.degToRad(48);
+    sunKey.position.set(
+      Math.cos(elev) * Math.sin(azim) * 95,
+      Math.sin(elev) * 95,
+      Math.cos(elev) * Math.cos(azim) * 95
+    );
+    sunKey.castShadow = true;
+    sunKey.shadow.mapSize.set(2048, 2048);
+    sunKey.shadow.camera.left = -46;
+    sunKey.shadow.camera.right = 46;
+    sunKey.shadow.camera.top = 36;
+    sunKey.shadow.camera.bottom = -22;
+    sunKey.shadow.camera.near = 10;
+    sunKey.shadow.camera.far = 220;
+    sunKey.shadow.bias = -0.0006;
+    oceanScene.add(sunKey);
+
+    const rimLight = new THREE.DirectionalLight('#decab3', 1.4);
+    rimLight.position.set(-48, 24, -65);
+    oceanScene.add(rimLight);
+
+    // Posições métricas reais (zero sobreposição entre balsa e criatura!)
+    // Criatura em z = -19m (focinho vai até z ≈ +6m) | Balsa em z = +14.5m (~8,5m de mar aberto entre elas!)
+    const CREATURE_Z = -19.0;
+    const RAFT_Z = 14.5;
+
+    const oceanW = 260;
+    const oceanD = 240;
+    const segX = 132;
+    const segZ = 124;
+    const oceanGeo = new THREE.PlaneGeometry(oceanW, oceanD, segX, segZ);
+    oceanGeo.rotateX(-Math.PI / 2);
+
+    const oceanBasePos = new Float32Array(oceanGeo.attributes.position.array);
+    const oceanColors = new Float32Array((segX + 1) * (segZ + 1) * 3);
+    oceanGeo.setAttribute('color', new THREE.BufferAttribute(oceanColors, 3));
+
+    const oceanMat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.24,
+      metalness: 0.34,
+    });
+    const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+    oceanMesh.receiveShadow = true;
+    oceanScene.add(oceanMesh);
+
+    function evalOceanHeight(x, z, t, swellAmt) {
+      let h =
+        Math.sin(x * 0.13 + t * 1.15) * 0.24 +
+        Math.cos(z * 0.17 - t * 0.92) * 0.22 +
+        Math.sin((x * 0.27 - z * 0.22) + t * 1.65) * 0.12 +
+        Math.cos((x * 0.46 + z * 0.41) - t * 2.15) * 0.06;
+
+      if (swellAmt > 0.001) {
+        const dx = x / 22.0;
+        const dz = (z - CREATURE_Z) / 19.0;
+        const r2 = dx * dx + dz * dz;
+        const dome = Math.exp(-r2 * 1.05) * 4.1 * swellAmt;
+
+        const dist = Math.hypot(x * 0.85, z - CREATURE_Z);
+        const waveFront = Math.max(0, (t - 4.0) * 6.8);
+        const ringEnv = Math.exp(-Math.pow((dist - waveFront) / 8.5, 2));
+        const ringWave = Math.sin((dist - waveFront) * 0.52) * 0.92 * ringEnv * Math.min(1, swellAmt * 1.4);
+
+        const chop = Math.sin(x * 0.85 + t * 4.3) * Math.cos(z * 0.85 - t * 3.8) * 0.28 * Math.exp(-r2 * 0.7) * swellAmt;
+        h += dome + ringWave + chop;
+      }
+      return h;
+    }
+
+    const deepWaterCol = new THREE.Color('#1a3046');
+    const midWaterCol = new THREE.Color('#324f68');
+    const foamCol = new THREE.Color('#ddd4c7');
+
+    function updateOcean(t, swellAmt, splashAmt) {
+      const pos = oceanGeo.attributes.position;
+      const col = oceanGeo.attributes.color;
+      for (let i = 0; i < pos.count; i++) {
+        const bx = oceanBasePos[i * 3];
+        const bz = oceanBasePos[i * 3 + 2];
+        const y = evalOceanHeight(bx, bz, t, swellAmt);
+        pos.setY(i, y);
+
+        const dx = bx / 21.5;
+        const dz = (bz - CREATURE_Z) / 18.0;
+        const r = Math.hypot(dx, dz);
+        const collarFoam =
+          Math.exp(-Math.pow((r - 0.95) / 0.25, 2)) * (0.45 * swellAmt + 0.88 * splashAmt) +
+          Math.exp(-r * r * 1.4) * 0.52 * swellAmt;
+        const crestFoam = clamp01((y - 0.38) * 0.32) * 0.30;
+        const noiseFoam = 0.72 + 0.28 * Math.sin(bx * 1.2 + bz * 1.0 + t * 3.0);
+        const foam = clamp01((collarFoam + crestFoam) * noiseFoam);
+
+        const baseMix = clamp01((y + 0.55) / 2.0);
+        const cr = lerp(deepWaterCol.r, midWaterCol.r, baseMix);
+        const cg = lerp(deepWaterCol.g, midWaterCol.g, baseMix);
+        const cb = lerp(deepWaterCol.b, midWaterCol.b, baseMix);
+
+        col.setXYZ(
+          i,
+          lerp(cr, foamCol.r, foam),
+          lerp(cg, foamCol.g, foam),
+          lerp(cb, foamCol.b, foam)
+        );
+      }
+      pos.needsUpdate = true;
+      col.needsUpdate = true;
+      oceanGeo.computeVertexNormals();
+    }
+
+    // Balsa pequena centralizada em z = +14.5 m
+    const raft = buildSmallRaft();
+    raft.position.set(0, 0, RAFT_Z);
+    oceanScene.add(raft);
+
+    // Criatura colossal de 40 m de largura em z = -19 m (emerge 13 m!)
+    const { group: creature } = buildColossalCreature({ wet: true, textureSize: 512 });
+    creature.rotation.y = 0.34; // leve 3/4 mostrando envergadura de 40m + lateral da cabeça
+    creature.position.set(0, -13.0, CREATURE_Z);
+    oceanScene.add(creature);
+
+    // =========================================================================
+    // CORTINA D'ÁGUA ORGÂNICA (10s - 18s): lâminas com bordas suaves + gotas + spray
+    // =========================================================================
+    const curtainGroup = new THREE.Group();
+    oceanScene.add(curtainGroup);
+
+    function createWaterfallTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 256, 512);
+      const rng = createRng(5510);
+
+      // Filetes finos orgânicos com fade suave no topo, base e laterais (sem borda retangular dura!)
+      for (let i = 0; i < 210; i++) {
+        const x = 18 + rng() * 220;
+        const edgeFade = Math.sin(((x - 18) / 220) * Math.PI);
+        const w = 1.0 + rng() * 3.4;
+        const y0 = 20 + rng() * 140;
+        const h = 160 + rng() * 300;
+        const alpha = (0.14 + rng() * 0.34) * Math.pow(edgeFade, 0.7);
+        const grad = ctx.createLinearGradient(0, y0, 0, Math.min(512, y0 + h));
+        grad.addColorStop(0.0, 'rgba(230, 232, 235, 0)');
+        grad.addColorStop(0.22, `rgba(230, 232, 235, ${alpha})`);
+        grad.addColorStop(0.72, `rgba(195, 210, 222, ${alpha * 0.8})`);
+        grad.addColorStop(1.0, 'rgba(195, 210, 222, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y0, w, Math.min(512 - y0, h));
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    const waterfallTex = createWaterfallTexture();
+    const curtainMat = new THREE.MeshStandardMaterial({
+      map: waterfallTex,
+      color: '#dce4ec',
+      transparent: true,
+      opacity: 0.0,
+      roughness: 0.16,
+      metalness: 0.08,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+
+    // 24 cortinas abraçando os flancos e bordas reais da criatura de 40 m (nunca acima da silhueta!)
+    const curtainSheets = [];
+    const cRng = createRng(8844);
+    for (let i = 0; i < 24; i++) {
+      const u = i / 23;
+      const xPos = lerp(-17.8, 17.8, u) + (cRng() - 0.5) * 0.7;
+      const normX = Math.abs(xPos) / 20.0;
+      // Altura acompanha exatamente a curvatura da criatura (~8,8m centro, ~2,5m nas pontas das nadadeiras)
+      const topY = Math.max(1.8, 8.6 * Math.pow(Math.max(0.04, 1 - normX * normX * 0.88), 0.75));
+      const zFace = CREATURE_Z + 9.2 * Math.cos(normX * Math.PI * 0.45) + (cRng() - 0.5) * 2.5;
+
+      const sheetW = 2.4 + cRng() * 1.8;
+      const sheetH = topY + 0.6;
+      const geo = new THREE.PlaneGeometry(sheetW, sheetH, 4, 10);
+      const gPos = geo.attributes.position;
+      for (let k = 0; k < gPos.count; k++) {
+        const py = gPos.getY(k);
+        // Clamp evita NaN por arredondamento de ponto flutuante!
+        const fallFrac = clamp01(0.5 - py / sheetH);
+        gPos.setZ(k, Math.pow(fallFrac, 1.45) * 2.9);
+      }
+      geo.computeVertexNormals();
+
+      const mesh = new THREE.Mesh(geo, curtainMat);
+      mesh.position.set(xPos, topY * 0.5 - 0.3, zFace);
+      mesh.rotation.y = (xPos / 26.0) * 0.38;
+      curtainGroup.add(mesh);
+      curtainSheets.push({ mesh, baseY: topY * 0.5 - 0.3 });
+    }
+
+    // 2.400 gotas macias (com sprite circular!) caindo da criatura ao mar
+    const DROP_COUNT = 2400;
+    const dropPositions = new Float32Array(DROP_COUNT * 3);
+    const dropSeeds = [];
+    const dRng = createRng(9911);
+    for (let i = 0; i < DROP_COUNT; i++) {
+      const ang = dRng() * Math.PI * 2;
+      const radX = (0.20 + Math.pow(dRng(), 0.75) * 0.75) * 18.8;
+      const radZ = (0.20 + Math.pow(dRng(), 0.75) * 0.75) * 12.5;
+      const sx = Math.cos(ang) * radX;
+      const sz = CREATURE_Z + Math.sin(ang) * radZ;
+      const maxH = Math.max(1.5, 9.8 * (1 - Math.hypot(sx / 21, (sz - CREATURE_Z) / 15) * 0.62));
+      dropSeeds.push({
+        sx,
+        sz,
+        maxH,
+        speed: 5.8 + dRng() * 5.2,
+        offset: dRng(),
+        outX: Math.cos(ang) * (1.4 + dRng() * 2.6),
+        outZ: Math.sin(ang) * (1.4 + dRng() * 2.6),
+      });
+    }
+    const dropGeo = new THREE.BufferGeometry();
+    dropGeo.setAttribute('position', new THREE.BufferAttribute(dropPositions, 3));
+    const dropMat = new THREE.PointsMaterial({
+      map: softDropTex,
+      color: '#e2e9f0',
+      size: 0.42,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+    });
+    const waterDrops = new THREE.Points(dropGeo, dropMat);
+    oceanScene.add(waterDrops);
+
+    // Spray/névoa volumosa e macia na base da criatura (sprite radial macio!)
+    const MIST_COUNT = 420;
+    const mistPos = new Float32Array(MIST_COUNT * 3);
+    const mistSeeds = [];
+    const mRng = createRng(4412);
+    for (let i = 0; i < MIST_COUNT; i++) {
+      const a = mRng() * Math.PI * 2;
+      const rx = 12 + mRng() * 11;
+      const rz = 8 + mRng() * 9;
+      mistSeeds.push({
+        x: Math.cos(a) * rx,
+        z: CREATURE_Z + Math.sin(a) * rz,
+        h: 0.3 + mRng() * 3.4,
+        drift: 0.4 + mRng() * 0.7,
+        phase: mRng() * Math.PI * 2,
+      });
+    }
+    const mistGeo = new THREE.BufferGeometry();
+    mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
+    const mistMat = new THREE.PointsMaterial({
+      map: softMistTex,
+      color: '#cfd7df',
+      size: 4.8,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+    });
+    const mistPoints = new THREE.Points(mistGeo, mistMat);
+    oceanScene.add(mistPoints);
+
+    // =========================================================================
+    // CENA B (18s - 30s): CORTE SECO PARA O OLHO COLOSSAL (HERO CLOSE-UP)
+    // =========================================================================
+    const eyeScene = new THREE.Scene();
+    eyeScene.background = new THREE.Color('#131b24');
+    eyeScene.fog = new THREE.FogExp2('#131b24', 0.025);
+
+    const eyeCam = new THREE.PerspectiveCamera(25, W / H, 0.1, 100); // Tele 25° de estilo.md
+
+    const eyeHemi = new THREE.HemisphereLight('#6884a0', '#1a1512', 0.68);
+    eyeScene.add(eyeHemi);
+
+    const eyeKey = new THREE.DirectionalLight('#f2cfa8', 2.95);
+    eyeKey.position.set(11, 5.2, 8.8); // luz rasante ~21° revelando dobras grandes, rugas médias e poros pequenos
+    eyeKey.castShadow = true;
+    eyeKey.shadow.mapSize.set(2048, 2048);
+    eyeKey.shadow.camera.left = -8;
+    eyeKey.shadow.camera.right = 8;
+    eyeKey.shadow.camera.top = 8;
+    eyeKey.shadow.camera.bottom = -8;
+    eyeKey.shadow.bias = -0.0005;
+    eyeScene.add(eyeKey);
+
+    const eyeRim = new THREE.DirectionalLight('#decab3', 1.35);
+    eyeRim.position.set(-10, 5.5, 4);
+    eyeScene.add(eyeRim);
+
+    // Pele cinza clara 1024x1024 com acabamento acetinado natural (não plástico!)
+    const heroSkinMaps = createCreatureSkinTextures({ size: 1024, wet: false, repeatX: 3.2, repeatY: 3.2 });
+    const heroSkinMat = new THREE.MeshStandardMaterial({
+      map: heroSkinMaps.map,
+      bumpMap: heroSkinMaps.bumpMap,
+      bumpScale: 0.22,
+      roughnessMap: heroSkinMaps.roughnessMap,
+      roughness: 0.72, // cetim úmido orgânico — sem brilho plástico!
+      metalness: 0.03,
+    });
+
+    const eyeHeroGroup = new THREE.Group();
+    eyeScene.add(eyeHeroGroup);
+
+    // Parede orbital esculpida COM ABERTURA EM AMÊNDOA (as pálpebras se movem POR TRÁS das bordas — zero frestas!)
+    function buildOrbitalMaskWall() {
+      const shape = new THREE.Shape();
+      shape.moveTo(-9, -6);
+      shape.lineTo(9, -6);
+      shape.lineTo(9, 6);
+      shape.lineTo(-9, 6);
+      shape.closePath();
+
+      // Furo amendoado da abertura ocular (largura ~4.1m, altura ~2.7m)
+      const hole = new THREE.Path();
+      const segs = 64;
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const ca = Math.cos(a);
+        const sa = Math.sin(a);
+        const pinch = 1.0 - 0.18 * Math.pow(Math.abs(ca), 2.5);
+        const hx = ca * 2.05;
+        const hy = sa * 1.34 * pinch;
+        if (i === 0) hole.moveTo(hx, hy);
+        else hole.lineTo(hx, hy);
+      }
+      shape.holes.push(hole);
+
+      // Usa PlaneGeometry com deslocamento suave e recorte de vértices internos? Melhor: construir anel polar contínuo
+      // em coordenadas elípticas (0 = borda da órbita, 1 = borda externa da tela) -> malha 100% lisa e esculpida!
+      const uSegs = 96; // ângulo ao redor do olho
+      const vSegs = 40; // distância radial da borda do olho para fora
+      const geo = new THREE.BufferGeometry();
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let iv = 0; iv <= vSegs; iv++) {
+        const v = iv / vSegs; // 0 = borda interna da órbita, 1 = longe da órbita
+        const radScale = 1.0 + Math.pow(v, 1.35) * 4.4;
+        for (let iu = 0; iu <= uSegs; iu++) {
+          const u = iu / uSegs;
+          const a = u * Math.PI * 2;
+          const ca = Math.cos(a);
+          const sa = Math.sin(a);
+          const almondPinch = 1.0 - 0.22 * Math.pow(Math.abs(ca), 2.2) * (1.0 - smoothstep(0.0, 0.45, v));
+
+          const x = ca * 2.05 * radScale;
+          const y = sa * 1.38 * almondPinch * radScale;
+
+          // Curvatura natural da órbita: dobra para dentro na borda interna (v=0) cobrindo o canto das pálpebras!
+          const lipCurl = Math.sin(Math.min(1, v / 0.18) * Math.PI * 0.5);
+          const browSwelling = Math.exp(-Math.pow((v - 0.16) / 0.16, 2)) * (sa > 0 ? 0.78 : 0.52);
+          const outerCurve = -0.028 * (x * x + y * y);
+
+          // Nível 1: Dobras grandes concêntricas na arcada supraorbital e bochecha
+          const macroFolds = Math.sin(v * 20.0 + Math.sin(a * 2.0) * 0.7) * 0.16 * smoothstep(0.06, 0.22, v);
+
+          // Nível 2: Rugas médias radiais convergindo para o canto dos olhos
+          const radialWrinkles =
+            Math.sin(a * 28.0 + fbm2D(x * 0.65, y * 0.65, 3) * 2.8) *
+            0.048 *
+            Math.exp(-Math.pow((v - 0.20) / 0.22, 2));
+
+          const z = 0.72 + (lipCurl - 1.0) * 0.65 + browSwelling + outerCurve + macroFolds + radialWrinkles;
+
+          positions.push(x, y, z);
+          uvs.push(x * 0.14 + 0.5, y * 0.14 + 0.5);
+        }
+      }
+
+      for (let iv = 0; iv < vSegs; iv++) {
+        for (let iu = 0; iu < uSegs; iu++) {
+          const a = iv * (uSegs + 1) + iu;
+          const b = a + (uSegs + 1);
+          const c = b + 1;
+          const d = a + 1;
+          indices.push(a, b, d);
+          indices.push(b, c, d);
+        }
+      }
+
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+
+      const wallMat = heroSkinMat.clone();
+      wallMat.side = THREE.DoubleSide;
+      const mesh = new THREE.Mesh(geo, wallMat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    eyeHeroGroup.add(buildOrbitalMaskWall());
+
+    // Fundo escuro interno da órbita (garante zero vazamento de fundo nos cantos!)
+    const socketBack = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.5, 5.5),
+      new THREE.MeshBasicMaterial({ color: '#0a0d11' })
+    );
+    socketBack.position.set(0, 0, -2.2);
+    eyeHeroGroup.add(socketBack);
+
+    // Globo ocular colossal posicionado perfeitamente atrás da abertura orbital
+    const EYE_Z = -0.85;
+    const heroEyeballGroup = new THREE.Group();
+    heroEyeballGroup.position.set(0, 0, EYE_Z);
+    eyeHeroGroup.add(heroEyeballGroup);
+
+    const heroIrisTex = createEyeIrisTexture(1024);
+    const heroEyeMat = new THREE.MeshPhysicalMaterial({
+      map: heroIrisTex,
+      roughness: 0.04,
+      metalness: 0.02,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+      reflectivity: 1.0,
+    });
+    const heroEyeball = new THREE.Mesh(new THREE.SphereGeometry(1.92, 64, 48), heroEyeMat);
+    heroEyeball.rotation.y = -Math.PI / 2;
+    heroEyeballGroup.add(heroEyeball);
+
+    // Pupila dinâmica separada (contraí quando encontra a balsa!)
+    const dynamicPupil = new THREE.Mesh(
+      new THREE.CircleGeometry(0.39, 48),
+      new THREE.MeshBasicMaterial({ color: '#030406', depthWrite: false })
+    );
+    dynamicPupil.position.set(0, 0, 1.926);
+    heroEyeballGroup.add(dynamicPupil);
+
+    // Reflexo úmido da córnea com silhueta e lanterna dourada da pequena balsa!
+    function createCornealRaftReflectionTex() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 512, 512);
+
+      // Horizonte suave refletido na córnea
+      const skyGrad = ctx.createLinearGradient(0, 95, 0, 330);
+      skyGrad.addColorStop(0.0, 'rgba(130, 165, 198, 0.24)');
+      skyGrad.addColorStop(0.55, 'rgba(232, 200, 158, 0.36)');
+      skyGrad.addColorStop(0.60, 'rgba(20, 36, 52, 0.08)');
+      skyGrad.addColorStop(1.0, 'rgba(20, 36, 52, 0)');
+      ctx.fillStyle = skyGrad;
+      ctx.beginPath();
+      ctx.arc(256, 256, 232, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brilho especular solar lateral-superior
+      const spec = ctx.createRadialGradient(340, 168, 4, 340, 168, 56);
+      spec.addColorStop(0, 'rgba(255, 244, 224, 0.90)');
+      spec.addColorStop(0.38, 'rgba(242, 207, 168, 0.32)');
+      spec.addColorStop(1, 'rgba(242, 207, 168, 0)');
+      ctx.fillStyle = spec;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Reflexo claro da pequena balsa + vela + lanterna quente na superfície da córnea
+      ctx.save();
+      ctx.translate(256, 276);
+      ctx.fillStyle = 'rgba(218, 196, 168, 0.85)';
+      ctx.fillRect(-38, 8, 76, 8);
+      ctx.beginPath();
+      ctx.moveTo(4, 8);
+      ctx.lineTo(4, -36);
+      ctx.lineTo(28, -4);
+      ctx.closePath();
+      ctx.fill();
+
+      const lant = ctx.createRadialGradient(-22, 0, 1, -22, 0, 26);
+      lant.addColorStop(0, 'rgba(255, 238, 185, 1.0)');
+      lant.addColorStop(0.35, 'rgba(255, 188, 96, 0.78)');
+      lant.addColorStop(1, 'rgba(255, 188, 96, 0)');
+      ctx.fillStyle = lant;
+      ctx.beginPath();
+      ctx.arc(-22, 0, 26, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const reflectionPlaneMat = new THREE.MeshBasicMaterial({
+      map: createCornealRaftReflectionTex(),
+      transparent: true,
+      opacity: 0.25,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const cornealReflection = new THREE.Mesh(
+      new THREE.SphereGeometry(1.98, 40, 32, -Math.PI * 0.36, Math.PI * 0.72, Math.PI * 0.22, Math.PI * 0.56),
+      reflectionPlaneMat
+    );
+    cornealReflection.rotation.y = Math.PI / 2;
+    cornealReflection.position.set(0, 0, EYE_Z);
+    eyeHeroGroup.add(cornealReflection);
+
+    // Pálpebras largas (enchem totalmente por trás da moldura orbital — ZERO bordas/frestas visíveis!)
+    function buildFullEyelid(isUpper) {
+      const thetaStart = isUpper ? 0.0 : Math.PI * 0.49;
+      const thetaLen = Math.PI * 0.51;
+      const geo = new THREE.SphereGeometry(2.14, 56, 32, 0, Math.PI * 2, thetaStart, thetaLen);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i);
+        const vy = pos.getY(i);
+        const vz = pos.getZ(i);
+        const crease = Math.sin(vy * 6.0) * 0.08 + Math.cos(vx * 7.5) * 0.02;
+        const nLen = Math.hypot(vx, vy, vz) + 1e-5;
+        pos.setXYZ(
+          i,
+          vx * 1.18 + (vx / nLen) * crease,
+          vy + (vy / nLen) * crease,
+          vz + (vz / nLen) * crease
+        );
+      }
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, heroSkinMat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    const upperLidPivot = new THREE.Group();
+    upperLidPivot.position.set(0, 0, EYE_Z);
+    upperLidPivot.add(buildFullEyelid(true));
+    eyeHeroGroup.add(upperLidPivot);
+
+    const lowerLidPivot = new THREE.Group();
+    lowerLidPivot.position.set(0, 0, EYE_Z);
+    lowerLidPivot.add(buildFullEyelid(false));
+    eyeHeroGroup.add(lowerLidPivot);
+
+    // =========================================================================
+    // MOTOR DETERMINÍSTICO FRAME A FRAME: window.renderFrame(t)
+    // =========================================================================
+    window.renderFrame = function renderFrame(t) {
+      const time = Math.max(0, Math.min(DURATION, t));
+      timeLabelEl.textContent = `${time.toFixed(2).padStart(5, '0')}s / ${DURATION.toFixed(2)}s`;
+
+      if (time < 18.0) {
+        // BLOCOS 1, 2 e 3 (0 a 18s)
+        const riseProgress = smootherstep(4.0, 10.0, time);
+        const swellRise = smoothstep(3.8, 7.6, time);
+        const swellSettle = 1.0 - 0.62 * smoothstep(9.6, 16.8, time);
+        const swellAmt = swellRise * swellSettle;
+
+        const curtainIn = smoothstep(8.8, 10.8, time);
+        const curtainOut = 1.0 - 0.45 * smoothstep(14.8, 18.0, time);
+        const curtainAmt = curtainIn * curtainOut;
+
+        updateOcean(time, swellAmt, curtainAmt);
+
+        // Criatura se ergue EXATAMENTE 13,0 m entre 4s e 10s
+        const breath = time > 10.0 ? Math.sin((time - 10.0) * 1.1) * 0.16 : 0;
+        creature.position.y = -13.0 + riseProgress * 13.0 + breath;
+        creature.rotation.z = Math.sin(riseProgress * Math.PI) * 0.03;
+        creature.userData.setEyes(0.12 + 0.38 * smoothstep(9.2, 14.5, time), 0.04, -0.05);
+
+        // Balsa no centro reagindo fisicamente às ondas
+        const raftWaveY = evalOceanHeight(0, RAFT_Z, time, swellAmt);
+        const raftWaveAhead = evalOceanHeight(0, RAFT_Z - 1.4, time, swellAmt);
+        const raftWaveSide = evalOceanHeight(1.2, RAFT_Z, time, swellAmt);
+        raft.position.y = raftWaveY - 0.03;
+        raft.rotation.x = Math.atan2(raftWaveY - raftWaveAhead, 1.4) * 0.7;
+        raft.rotation.z = Math.atan2(raftWaveY - raftWaveSide, 1.2) * 0.62;
+
+        // Cortina d'água + gotas + spray macio
+        curtainMat.opacity = curtainAmt * 0.68;
+        waterfallTex.offset.y = (time * 1.4) % 1;
+        curtainGroup.visible = curtainAmt > 0.01;
+        for (const cs of curtainSheets) {
+          cs.mesh.position.y = cs.baseY - (1.0 - riseProgress) * 9.0;
+        }
+
+        dropMat.opacity = curtainAmt * 0.80;
+        waterDrops.visible = curtainAmt > 0.01;
+        if (waterDrops.visible) {
+          const dArr = dropGeo.attributes.position.array;
+          for (let i = 0; i < DROP_COUNT; i++) {
+            const s = dropSeeds[i];
+            const cycle = (s.offset + time * (s.speed / Math.max(s.maxH, 2.0))) % 1;
+            const y = Math.max(-0.2, s.maxH * (1 - cycle * cycle) - (1 - riseProgress) * 8.0);
+            dArr[i * 3] = s.sx + s.outX * cycle;
+            dArr[i * 3 + 1] = y;
+            dArr[i * 3 + 2] = s.sz + s.outZ * cycle;
+          }
+          dropGeo.attributes.position.needsUpdate = true;
+        }
+
+        mistMat.opacity = clamp01(swellAmt * 0.30 + curtainAmt * 0.42);
+        mistPoints.visible = mistMat.opacity > 0.01;
+        if (mistPoints.visible) {
+          const mArr = mistGeo.attributes.position.array;
+          for (let i = 0; i < MIST_COUNT; i++) {
+            const ms = mistSeeds[i];
+            mArr[i * 3] = ms.x + Math.sin(time * ms.drift + ms.phase) * 1.5;
+            mArr[i * 3 + 1] = ms.h * (0.35 + 0.65 * curtainAmt) + Math.sin(time * 1.2 + ms.phase) * 0.4;
+            mArr[i * 3 + 2] = ms.z + Math.cos(time * ms.drift + ms.phase) * 1.2;
+          }
+          mistGeo.attributes.position.needsUpdate = true;
+        }
+
+        // CÂMERA:
+        // 0-4s: completamente parada em (0, 1.15, 36.0)
+        // 4-10s: parada na posição, tilt vertical suave acompanhando os 13 m de emersão
+        // 10-18s: avança EXATAMENTE 12,0 metros (z: 36.0 -> 24.0!)
+        const advanceProgress = smootherstep(10.0, 18.0, time);
+        const camZ = 36.0 - advanceProgress * 12.0; // EXATOS 12,0 m de avanço!
+        const camY = 1.15 + advanceProgress * 1.45;
+        const camX = advanceProgress * 1.6;
+        oceanCam.position.set(camX, camY, camZ);
+
+        const lookY = 1.35 + riseProgress * 4.5 - advanceProgress * 0.5;
+        const lookZ = lerp(0.0, CREATURE_Z + 12.0, advanceProgress);
+        oceanCam.lookAt(0, lookY, lookZ);
+        oceanCam.rotation.z = 0; // roll = 0°
+
+        if (time < 4.0) {
+          beatLabelEl.textContent = '0–4 s • MAR VAZIO • BALSA NO CENTRO • CÂMERA PARADA NA ALTURA DA ÁGUA';
+        } else if (time < 10.0) {
+          beatLabelEl.textContent = `4–10 s • ÁGUA SOBE • CRIATURA (40 m) SE ERGUE ${(riseProgress * 13.0).toFixed(1)} m / 13,0 m`;
+        } else {
+          beatLabelEl.textContent = `10–18 s • ÁGUA CAI EM CORTINA • CÂMERA AVANÇA ${(advanceProgress * 12.0).toFixed(1)} m / 12,0 m`;
+        }
+
+        renderer.render(oceanScene, oceanCam);
+      } else {
+        // BLOCO 4 (18 a 30s): CORTE SECO PARA O OLHO (ABRE -> PROCURA -> ENCONTRA A BALSA)
+        const lt = time - 18.0; // 0..12s
+
+        const lidOpen = smootherstep(0.5, 3.6, lt);
+        const alertWiden = 0.08 * smoothstep(8.4, 9.6, lt);
+        const totalOpen = Math.min(1.05, lidOpen + alertWiden);
+
+        upperLidPivot.rotation.x = -0.06 - totalOpen * 0.88;
+        lowerLidPivot.rotation.x = 0.08 + totalOpen * 0.58;
+
+        let yaw = 0;
+        let pitch = 0;
+        if (lt < 3.4) {
+          yaw = lerp(0.0, -0.06, smoothstep(1.5, 3.4, lt));
+          pitch = -0.03;
+        } else if (lt < 5.4) {
+          const p = smootherstep(3.4, 5.0, lt);
+          yaw = lerp(-0.06, -0.42, p);
+          pitch = lerp(-0.03, 0.08, p);
+        } else if (lt < 7.4) {
+          const p = smootherstep(5.4, 7.0, lt);
+          yaw = lerp(-0.42, 0.38, p);
+          pitch = lerp(0.08, 0.10, p);
+        } else if (lt < 8.7) {
+          const p = smootherstep(7.4, 8.6, lt);
+          yaw = lerp(0.38, -0.10, p);
+          pitch = lerp(0.10, -0.15, p);
+        } else {
+          // 26.7s -> 30s: ENCONTRA A BALSA e trava o olhar!
+          const lock = smootherstep(8.7, 9.5, lt);
+          yaw = lerp(-0.10, 0.01, lock);
+          pitch = lerp(-0.15, -0.18, lock);
+        }
+
+        heroEyeballGroup.rotation.y = yaw;
+        heroEyeballGroup.rotation.x = -pitch;
+
+        const focusLock = smootherstep(8.7, 10.2, lt);
+        const pupilScale = lerp(1.08, 0.72, focusLock);
+        dynamicPupil.scale.set(pupilScale, pupilScale * 0.94, 1);
+
+        reflectionPlaneMat.opacity = (0.24 + 0.68 * focusLock) * smoothstep(0.9, 2.8, lt);
+
+        const camPush = smootherstep(0.0, 12.0, lt);
+        eyeCam.position.set(
+          Math.sin(lt * 0.4) * 0.04,
+          -0.06 + Math.cos(lt * 0.35) * 0.03,
+          10.2 - camPush * 1.45
+        );
+        eyeCam.lookAt(0, -0.05, -0.4);
+        eyeCam.rotation.z = 0;
+
+        if (lt < 3.5) {
+          beatLabelEl.textContent = '18–30 s • CORTE PARA O OLHO • PÁLPEBRA ABRE';
+        } else if (lt < 8.7) {
+          beatLabelEl.textContent = '18–30 s • CORTE PARA O OLHO • PROCURA NO MAR';
+        } else {
+          beatLabelEl.textContent = '18–30 s • CORTE PARA O OLHO • ENCONTRA A BALSA (FOCO TRAVADO)';
+        }
+
+        renderer.render(eyeScene, eyeCam);
+      }
+    };
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      oceanCam.aspect = w / h;
+      oceanCam.updateProjectionMatrix();
+      eyeCam.aspect = w / h;
+      eyeCam.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    window.renderFrame(0);
+    window.READY = true;
+
+    if (!IS_RENDER_MODE) {
+      const tStart = performance.now();
+      function loop(now) {
+        const elapsed = ((now - tStart) / 1000) % DURATION;
+        window.renderFrame(elapsed);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "versao": "1.0.0",
+  "atualizado_em": "2026-12-29",
+  "regra_obrigatoria": "Sempre mostrar as opções ao usuário, perguntar qual estilo usar, aguardar escolha explícita e consultar o estilo.md do estilo escolhido antes de criar qualquer cena.",
+  "estilos": [
+    {
+      "id": "documentario-epico-historico",
+      "nome": "Documentário Épico Histórico (History / Civilizações Antigas)",
+      "estilo_md": "banco_referencias/estilos/documentario-epico-historico/estilo.md",
+      "estilo_raiz": "estilo.md",
+      "origem": [
+        "https://youtu.be/p16jrOQSq3A",
+        "https://youtu.be/oepc-ZoBlWo",
+        "https://youtu.be/cmGmJLC-CNo"
+      ],
+      "amostra": "3 documentários (137 min, 32.883 quadros, 1.891 planos)",
+      "resumo": {
+        "paleta": "Bipolar Quente Terracota/Ocre (#261B16, #856B56, #DECAB3 — 80,3%) × Azul-Ardósia Frio (#4B627A, #0F1B29 — 14,2%)",
+        "temperatura": "~4.076 K (74% planos quentes, saturação média 48,4%)",
+        "luz": "Low/Mid-Key (33,5% luma média), sol rasante 18°–28°, Key:Fill ~3,8:1, vinheta 16%–22%, neblina atmosférica",
+        "camera": "53% em movimento lento (Push-in 4,15%/s, razão In/Out 7,4:1) × 47% estática, FOV 36°–40° / 24°–28°, roll 0°",
+        "ritmo": "Corte seco (92,8%), mediana 4,17 s (média 4,42 s, 13,8 cortes/min; revelações épicas 8–12 s)"
+      },
+      "tags": ["documentario", "historico", "epico", "cinematografico", "oceano", "monumental"]
+    },
+    {
+      "id": "estudio-neutro-lookdev",
+      "nome": "Estúdio Neutro Lookdev (Fichas Técnicas / Turnaround 4 Ângulos)",
+      "estilo_md": "banco_referencias/estilos/estudio-neutro-lookdev/estilo.md",
+      "origem": [
+        "fichas/criatura/ficha-criatura.md"
+      ],
+      "amostra": "Preset técnico padrão para validação de modelos, criaturas, personagens e artefatos",
+      "resumo": {
+        "paleta": "Neutra acromática (#7E8287 fundo cyclorama, fidelidade pura de albedo)",
+        "temperatura": "5.500 K puro (#FFFFFF, saturação de luz 0%)",
+        "luz": "Softbox difusa uniforme, Key:Fill suave 1,7:1, sem vinheta nem neblina",
+        "camera": "4 câmeras simultâneas (Frente/Lateral/Costas ortográficas + Perspectiva 3/4 35°)",
+        "ritmo": "Quadros estáticos de referência ou turntable lento 360° em 8–12 s"
+      },
+      "tags": ["ficha", "turnaround", "lookdev", "luz-neutra", "referencia-3d"]
+    }
+  ]
+}

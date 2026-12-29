@@ -1,0 +1,19 @@
+{
+  "name": "threejs-mp4-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ambiente pronto para criar animações em Three.js e exportar em MP4 com FFmpeg",
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "render": "node scripts/render.mjs",
+    "render:test": "node scripts/render.mjs --scene src/test-5s.html --out output/teste-5s.mp4 --duration 5 --fps 30 --width 1280 --height 720",
+    "render:plan": "node scripts/plan-chunks.mjs",
+    "render:cloud": "node scripts/cloud-orchestrator.mjs",
+    "render:merge": "node scripts/merge-chunks.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0",
+    "three": "^0.174.0"
+  }
+}
