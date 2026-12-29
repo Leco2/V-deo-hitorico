@@ -43,13 +43,15 @@ def _new_mat(name):
     return mat, nt, bsdf, out
 
 
-def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_level=0.16, variant_age="young", char_key="sango"):
+def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_level=0.10, variant_age="young", char_key="sango"):
     """
-    Shader Cycles REALISTA anti-plástico para pele negra africana de Ọ̀yọ́:
-    - Usa 100% textura fotográfica 2K enriquecida com ESCARIFICAÇÕES TRIBAIS ÀBÀJÀ DE Ọ̀YỌ́ (`{char_key}_skin_oyo_diff.png` + `_bump.png`)
-      e barba curta guerreira + Normal Map fotográfico de poros/rugas (`skin_male_african_middleage_NRM.png`)!
-    - ZERO verniz plástico (`Coat Weight = 0.0`, `Specular IOR Level = 0.24`, `Roughness` seca natural `0.58–0.82`)
-    - Poeira laterítica vermelha nos relevos e poros finos secos!
+    Shader Cycles VFX HIPER-REALISTA para pele negra africana de Ọ̀yọ́ (ZERO boneco / ZERO plástico!):
+    - Albedo 4K fotográfico projetado pixel-a-pixel (`{char_key}_skin_oyo_diff.png`) com poros reais,
+      lábios detalhados, sobrancelhas naturais e escarificações Àbàjà curadas na cor real da pele!
+    - Subsurface Scattering físico `RANDOM_WALK_SKIN` (translucidez quente em narinas, orelhas e lábios)
+    - Roughness fisiológico Zona-T 4K (`{char_key}_skin_oyo_rough.png`): leve brilho vivo natural na ponte do nariz,
+      testa, maçãs e lábios x bochechas/mandíbula foscas!
+    - Micro-relevo 4K (`{char_key}_skin_oyo_bump.png`): poros reais + sulcos dérmicos Àbàjà + vincos labiais!
     """
     mat, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -57,9 +59,9 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
     custom_dir = _PROJECT_ROOT / "assets_3d" / "textures_custom"
     custom_diff = custom_dir / f"{char_key}_skin_oyo_diff.png"
     custom_bump = custom_dir / f"{char_key}_skin_oyo_bump.png"
+    custom_rough = custom_dir / f"{char_key}_skin_oyo_rough.png"
     mid_diff = _SKINS_ROOT / "skins02" / "skins" / "mindfront_skin_male_african_middleage" / "skin_male_african_middleage.png"
     mid_nrm = _SKINS_ROOT / "skins02" / "skins" / "mindfront_skin_male_african_middleage" / "skin_male_african_middleage_NRM.png"
-    mid_spec = _SKINS_ROOT / "skins02" / "skins" / "mindfront_skin_male_african_middleage" / "skin_male_african_middleage_SPEC.png"
 
     diff_path = custom_diff if custom_diff.exists() else mid_diff
     use_photo_skin = diff_path.exists()
@@ -69,10 +71,10 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
         t_diff.image = _load_skin_image(diff_path, "sRGB")
         nt.links.new(tc.outputs["UV"], t_diff.inputs["Vector"])
 
-        # Melanina profunda quente e rica (zero tom lavado!)
+        # Preserva a melanina fotográfica fiel do retrato cross-polarized (sem lavar nem escurecer demais!)
         hsv = nt.nodes.new("ShaderNodeHueSaturation")
-        hsv.inputs["Saturation"].default_value = 1.04
-        hsv.inputs["Value"].default_value = 0.78
+        hsv.inputs["Saturation"].default_value = 1.02
+        hsv.inputs["Value"].default_value = 0.94
         nt.links.new(t_diff.outputs["Color"], hsv.inputs["Color"])
         base_col_sock = hsv.outputs["Color"]
     else:
@@ -86,69 +88,76 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
         nt.links.new(tone_n.outputs["Fac"], tone_ramp.inputs["Fac"])
         base_col_sock = tone_ramp.outputs["Color"]
 
-    # Poeira fina laterítica + AO nas dobras anatômicas (pescoço, axilas, olhos, boca)
+    # Poeira fina laterítica bem sutil (concentrada no corpo sem sujar os poros do rosto) + AO anatômico!
     dust_n = nt.nodes.new("ShaderNodeTexNoise")
-    dust_n.inputs["Scale"].default_value = 8.5
+    dust_n.inputs["Scale"].default_value = 9.0
     dust_n.inputs["Detail"].default_value = 7.0
     nt.links.new(tc.outputs["Object"], dust_n.inputs["Vector"])
 
     dust_fac = nt.nodes.new("ShaderNodeMath")
     dust_fac.operation = "MULTIPLY"
-    dust_fac.inputs[1].default_value = dust_level
+    dust_fac.inputs[1].default_value = dust_level * 0.45
     nt.links.new(dust_n.outputs["Fac"], dust_fac.inputs[0])
 
     col_mix = nt.nodes.new("ShaderNodeMix")
     col_mix.data_type = "RGBA"
     nt.links.new(dust_fac.outputs["Value"], col_mix.inputs["Factor"])
     nt.links.new(base_col_sock, col_mix.inputs[6])
-    col_mix.inputs[7].default_value = (0.22, 0.082, 0.042, 1.0)
+    col_mix.inputs[7].default_value = (0.20, 0.075, 0.038, 1.0)
 
     ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
     ao.samples = 8
-    ao.inputs["Distance"].default_value = 0.14
+    ao.inputs["Distance"].default_value = 0.09
     col_ao = nt.nodes.new("ShaderNodeMix")
     col_ao.data_type = "RGBA"
     col_ao.blend_type = "MULTIPLY"
-    col_ao.inputs["Factor"].default_value = 0.55
+    col_ao.inputs["Factor"].default_value = 0.48
     nt.links.new(col_mix.outputs[2], col_ao.inputs[6])
     nt.links.new(ao.outputs["AO"], col_ao.inputs[7])
     nt.links.new(col_ao.outputs[2], bsdf.inputs["Base Color"])
 
-    # ZERO brilho de plástico/boneco! Pele humana seca de savana com micro-SSS natural:
-    set_input(bsdf, "Subsurface Weight", 0.08)
-    set_input(bsdf, "Subsurface Scale", 0.006)
-    set_input(bsdf, "Subsurface Radius", (0.65, 0.20, 0.08))
-    set_input(bsdf, "Specular IOR Level", 0.24)
-    set_input(bsdf, "Coat Weight", 0.0)
+    # Subsurface Scattering físico REAL de pele humana (Random Walk Skin)!
+    try:
+        bsdf.subsurface_method = "RANDOM_WALK_SKIN"
+    except Exception:
+        pass
+    set_input(bsdf, "Subsurface Weight", 0.14)
+    set_input(bsdf, "Subsurface Scale", 0.008)
+    set_input(bsdf, "Subsurface Radius", (0.78, 0.24, 0.09))
+    set_input(bsdf, "Specular IOR Level", 0.36)
 
-    # Roughness seca orgânica (0.58 a 0.84) — mata 100% os reflexos brancos de plástico!
-    if use_photo_skin and mid_spec.exists():
-        t_sp = nt.nodes.new("ShaderNodeTexImage")
-        t_sp.image = _load_skin_image(mid_spec, "Non-Color")
-        nt.links.new(tc.outputs["UV"], t_sp.inputs["Vector"])
+    # Roughness fisiológico Zona-T 4K + micro-oleosidade viva APENAS na Zona-T (Coat 0.0 -> 0.11)!
+    if custom_rough.exists():
+        t_rg = nt.nodes.new("ShaderNodeTexImage")
+        t_rg.image = _load_skin_image(custom_rough, "Non-Color")
+        nt.links.new(tc.outputs["UV"], t_rg.inputs["Vector"])
+        nt.links.new(t_rg.outputs["Color"], bsdf.inputs["Roughness"])
 
-        r_map = nt.nodes.new("ShaderNodeMapRange")
-        r_map.clamp = True
-        r_map.inputs["From Min"].default_value = 0.05
-        r_map.inputs["From Max"].default_value = 0.85
-        r_map.inputs["To Min"].default_value = 0.82
-        r_map.inputs["To Max"].default_value = 0.56
-        nt.links.new(t_sp.outputs["Color"], r_map.inputs["Value"])
-        nt.links.new(r_map.outputs["Result"], bsdf.inputs["Roughness"])
+        coat_map = nt.nodes.new("ShaderNodeMapRange")
+        coat_map.clamp = True
+        coat_map.inputs["From Min"].default_value = 0.40
+        coat_map.inputs["From Max"].default_value = 0.62
+        coat_map.inputs["To Min"].default_value = 0.12
+        coat_map.inputs["To Max"].default_value = 0.0
+        nt.links.new(t_rg.outputs["Color"], coat_map.inputs["Value"])
+        if "Coat Weight" in bsdf.inputs:
+            nt.links.new(coat_map.outputs["Result"], bsdf.inputs["Coat Weight"])
+        set_input(bsdf, "Coat Roughness", 0.30)
     else:
-        set_input(bsdf, "Roughness", 0.72)
+        set_input(bsdf, "Roughness", 0.68)
+        set_input(bsdf, "Coat Weight", 0.0)
 
-    # Cadeia de relevo em 3 escalas:
-    # 1) Normal Map fotográfico real de rugas e dobras faciais
-    # 2) Bump fundo das CICATRIZES TRIBAIS ÀBÀJÀ DE Ọ̀YỌ́ + barba (`_skin_oyo_bump.png`)
-    # 3) Micro-poros finos de pele real!
+    # Cadeia de relevo VFX em 3 escalas:
+    # 1) Normal Map base do corpo em baixa força (0.35 para não borrar os poros 4K do rosto!)
+    # 2) Micro-relevo 4K fotográfico real de poros, rugas, vincos labiais e cicatrizes Àbàjà curadas!
+    # 3) Micro-grão dermal sub-milimétrico para close extremo!
     cur_norm = None
     if use_photo_skin and mid_nrm.exists():
         t_nrm = nt.nodes.new("ShaderNodeTexImage")
         t_nrm.image = _load_skin_image(mid_nrm, "Non-Color")
         nt.links.new(tc.outputs["UV"], t_nrm.inputs["Vector"])
         nm = nt.nodes.new("ShaderNodeNormalMap")
-        nm.inputs["Strength"].default_value = 1.25
+        nm.inputs["Strength"].default_value = 0.35
         nt.links.new(t_nrm.outputs["Color"], nm.inputs["Color"])
         cur_norm = nm.outputs["Normal"]
 
@@ -157,8 +166,8 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
         t_sc.image = _load_skin_image(custom_bump, "Non-Color")
         nt.links.new(tc.outputs["UV"], t_sc.inputs["Vector"])
         b_scar = nt.nodes.new("ShaderNodeBump")
-        b_scar.inputs["Strength"].default_value = 0.95
-        b_scar.inputs["Distance"].default_value = 0.0045
+        b_scar.inputs["Strength"].default_value = 0.85
+        b_scar.inputs["Distance"].default_value = 0.0028
         nt.links.new(t_sc.outputs["Color"], b_scar.inputs["Height"])
         if cur_norm is not None:
             nt.links.new(cur_norm, b_scar.inputs["Normal"])
@@ -166,12 +175,12 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
 
     pores = nt.nodes.new("ShaderNodeTexVoronoi")
     pores.feature = "F1"
-    pores.inputs["Scale"].default_value = 640.0
+    pores.inputs["Scale"].default_value = 820.0
     nt.links.new(tc.outputs["Object"], pores.inputs["Vector"])
 
     b_pore = nt.nodes.new("ShaderNodeBump")
-    b_pore.inputs["Strength"].default_value = 0.11
-    b_pore.inputs["Distance"].default_value = 0.0006
+    b_pore.inputs["Strength"].default_value = 0.09
+    b_pore.inputs["Distance"].default_value = 0.0005
     nt.links.new(pores.outputs["Distance"], b_pore.inputs["Height"])
     if cur_norm is not None:
         nt.links.new(cur_norm, b_pore.inputs["Normal"])

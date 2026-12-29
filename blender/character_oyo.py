@@ -623,6 +623,112 @@ def _load_mhclo_facial_proxy(name, mhclo_path: Path, png_path: Path, bl_verts, a
     return obj
 
 
+def _load_mhclo_eyes_highpoly(name, mhclo_path: Path, png_path: Path, bl_verts, arm_obj):
+    """
+    Carrega os globos oculares high-poly oficiais do MakeHuman (`high-poly.mhclo` + `brown_eye.png`)
+    com íris fibrosa castanha, capilares sutis na esclera, sombra AO natural das pálpebras e
+    córnea física brilhante (IOR 1.38) — elimina 100% o olhar de boneco!
+    """
+    if not mhclo_path.exists() or not png_path.exists():
+        return None
+    obj_path = mhclo_path.parent / mhclo_path.with_suffix(".obj").name
+    if not obj_path.exists():
+        return None
+
+    uvs, faces, face_uvs = [], [], []
+    with open(obj_path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            if line.startswith("vt "):
+                p = line.split()
+                uvs.append((float(p[1]), float(p[2])))
+            elif line.startswith("f "):
+                toks = line.split()[1:]
+                fv, fvt = [], []
+                for tok in toks:
+                    parts = tok.split("/")
+                    fv.append(int(parts[0]) - 1)
+                    fvt.append(int(parts[1]) - 1 if len(parts) > 1 and parts[1] else 0)
+                faces.append(tuple(fv))
+                face_uvs.append(tuple(fvt))
+
+    xs_scale = ys_scale = zs_scale = 0.1
+    fitted_verts = []
+    in_verts = False
+    with open(mhclo_path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            p = s.split()
+            if p[0] == "x_scale" and len(p) >= 4:
+                xs_scale = abs(bl_verts[int(p[1])].x - bl_verts[int(p[2])].x) / max(1e-5, float(p[3]))
+            elif p[0] == "y_scale" and len(p) >= 4:
+                ys_scale = abs(bl_verts[int(p[1])].z - bl_verts[int(p[2])].z) / max(1e-5, float(p[3]))
+            elif p[0] == "z_scale" and len(p) >= 4:
+                zs_scale = abs(bl_verts[int(p[1])].y - bl_verts[int(p[2])].y) / max(1e-5, float(p[3]))
+            elif p[0] == "verts":
+                in_verts = True
+            elif in_verts:
+                if len(p) >= 9:
+                    v0, v1, v2 = int(p[0]), int(p[1]), int(p[2])
+                    w0, w1, w2 = float(p[3]), float(p[4]), float(p[5])
+                    ox, oy, oz = float(p[6]), float(p[7]), float(p[8])
+                    base_pt = bl_verts[v0] * w0 + bl_verts[v1] * w1 + bl_verts[v2] * w2
+                    fitted_verts.append(base_pt + Vector((ox * xs_scale, -oz * zs_scale, oy * ys_scale)))
+                elif len(p) == 1:
+                    fitted_verts.append(bl_verts[int(p[0])].copy())
+
+    if not fitted_verts or not faces:
+        return None
+    mesh = bpy.data.meshes.new(f"{name}_Mesh")
+    mesh.from_pydata([tuple(v) for v in fitted_verts], [], faces)
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    for poly, fuv in zip(mesh.polygons, face_uvs):
+        for li, ui in zip(poly.loop_indices, fuv):
+            if 0 <= ui < len(uvs):
+                uv_layer.data[li].uv = uvs[ui]
+    mesh.update()
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+
+    mat, nt, bsdf, _ = _new_mat(f"{name}_Mat")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ti = nt.nodes.new("ShaderNodeTexImage")
+    ti.image = _load_image(png_path, "sRGB")
+    nt.links.new(tc.outputs["UV"], ti.inputs["Vector"])
+
+    # Esclera natural levemente aquecida (jamais branco radioativo!) + sombra AO da pálpebra superior!
+    hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    hsv.inputs["Saturation"].default_value = 1.12
+    hsv.inputs["Value"].default_value = 0.72
+    nt.links.new(ti.outputs["Color"], hsv.inputs["Color"])
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 8
+    ao.inputs["Distance"].default_value = 0.016
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    mx.blend_type = "MULTIPLY"
+    mx.inputs["Factor"].default_value = 0.68
+    nt.links.new(hsv.outputs["Color"], mx.inputs[6])
+    nt.links.new(ao.outputs["AO"], mx.inputs[7])
+    nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
+
+    set_input(bsdf, "Roughness", 0.05)
+    set_input(bsdf, "Specular IOR Level", 0.65)
+    set_input(bsdf, "Coat Weight", 1.0)
+    set_input(bsdf, "Coat Roughness", 0.012)
+    set_input(bsdf, "Coat IOR", 1.38)
+    set_input(bsdf, "Subsurface Weight", 0.08)
+    set_input(bsdf, "Subsurface Scale", 0.004)
+    obj.data.materials.append(mat)
+    _attach_to_bone_rest(obj, arm_obj, "head", (0, 0, 0))
+    return obj
+
+
 def _create_body_and_rig(name_prefix, bl_verts, uvs, body_faces, body_face_uvs, skin_mat):
     vg_map = json.loads((MPFB_DATA / "mesh_metadata" / "basemesh_vertex_groups.json").read_text(encoding="utf-8"))
     rig_def = json.loads((MPFB_DATA / "rigs" / "standard" / "rig.game_engine.json").read_text(encoding="utf-8"))
@@ -701,39 +807,38 @@ def _create_body_and_rig(name_prefix, bl_verts, uvs, body_faces, body_face_uvs, 
 
     sub = body_obj.modifiers.new("Subsurf", "SUBSURF")
     sub.levels = 1
-    sub.render_levels = 1
+    sub.render_levels = 2
 
-    # Olhos anatômicos em joint-l-eye e joint-r-eye
-    eye_mat = make_human_eye_material(f"{name_prefix}_EyeMat")
-    for jname, ename in (("joint-l-eye", "Eye_L"), ("joint-r-eye", "Eye_R")):
-        ec = _joint_center(bl_verts, vg_map, jname)
-        if ec is None:
-            continue
-        bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=0.0128)
-        em = bpy.data.meshes.new(f"{name_prefix}_{ename}")
-        bm.to_mesh(em)
-        bm.free()
-        eobj = bpy.data.objects.new(f"{name_prefix}_{ename}", em)
-        bpy.context.scene.collection.objects.link(eobj)
-        eobj.data.materials.append(eye_mat)
-        for p in eobj.data.polygons:
-            p.use_smooth = True
-        _attach_to_bone_rest(eobj, arm_obj, "head", ec)
-
-    # Sobrancelhas e cílios reais CC0 (MakeHuman system assets — zero cara de boneco!)
+    # OLHOS HIGH-POLY OFICIAIS MAKEHUMAN (`high-poly.mhclo` + `brown_eye.png` com íris fibrosa, capilares,
+    # sombra AO da pálpebra superior e verniz físico de córnea úmida — ZERO cara de olho de boneco!)
     mh_sys = PROJECT_ROOT / "assets_3d" / "mpfb2_skins" / "makehuman_system_assets"
-    _load_mhclo_facial_proxy(
-        f"{name_prefix}_Eyebrows",
-        mh_sys / "eyebrows" / "eyebrow003" / "eyebrow003.mhclo",
-        mh_sys / "eyebrows" / "eyebrow003" / "eyebrow003.png",
-        bl_verts, arm_obj, tint=(0.06, 0.045, 0.038),
-    )
+    eye_mhclo = mh_sys / "eyes" / "high-poly" / "high-poly.mhclo"
+    eye_png = mh_sys / "eyes" / "materials" / "brown_eye.png"
+    eye_obj = _load_mhclo_eyes_highpoly(f"{name_prefix}_EyesHighPoly", eye_mhclo, eye_png, bl_verts, arm_obj)
+    if eye_obj is None:
+        eye_mat = make_human_eye_material(f"{name_prefix}_EyeMat")
+        for jname, ename in (("joint-l-eye", "Eye_L"), ("joint-r-eye", "Eye_R")):
+            ec = _joint_center(bl_verts, vg_map, jname)
+            if ec is None:
+                continue
+            bm = bmesh.new()
+            bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=0.0128)
+            em = bpy.data.meshes.new(f"{name_prefix}_{ename}")
+            bm.to_mesh(em)
+            bm.free()
+            eobj = bpy.data.objects.new(f"{name_prefix}_{ename}", em)
+            bpy.context.scene.collection.objects.link(eobj)
+            eobj.data.materials.append(eye_mat)
+            for p in eobj.data.polygons:
+                p.use_smooth = True
+            _attach_to_bone_rest(eobj, arm_obj, "head", ec)
+
+    # Cílios reais CC0 (removidas as sobrancelhas 2D de cartão pois agora o rosto 4K tem sobrancelhas fotográficas reais!)
     _load_mhclo_facial_proxy(
         f"{name_prefix}_Eyelashes",
         mh_sys / "eyelashes" / "eyelashes02" / "eyelashes02.mhclo",
         mh_sys / "eyelashes" / "eyelashes02" / "eyelashes02.png",
-        bl_verts, arm_obj, tint=(0.03, 0.025, 0.022),
+        bl_verts, arm_obj, tint=(0.022, 0.018, 0.015),
     )
 
     return arm_obj, body_obj, vg_map
@@ -1109,95 +1214,294 @@ def _build_fitted_sleeve_or_pants(name, body_obj, z_min, z_max, inflate_m, mat, 
     return gobj
 
 
-def _build_skull_braids(name_prefix, bl_verts, body_obj, arm_obj, hair_mat):
+def _build_twisted_braid_tube(bm, pts, r_start=0.0082, r_end=0.0052, segs=8, twists=16.0):
+    """Adiciona uma trança 3D longa real de 3 pontas entrelaçadas (perfil trilobado helicoidal) ao BMesh!"""
+    if len(pts) < 3:
+        return
+    rings = []
+    n_pts = len(pts)
+    prev_t = (pts[1] - pts[0]).normalized()
+    up_ref = Vector((0.0, 0.0, 1.0)) if abs(prev_t.z) < 0.85 else Vector((1.0, 0.0, 0.0))
+    cur_n = prev_t.cross(up_ref).normalized()
+    for i, p in enumerate(pts):
+        f = i / max(1, n_pts - 1)
+        if i == 0:
+            tang = (pts[1] - pts[0]).normalized()
+        elif i == n_pts - 1:
+            tang = (pts[-1] - pts[-2]).normalized()
+        else:
+            tang = (pts[i + 1] - pts[i - 1]).normalized()
+        if tang.length < 1e-6:
+            tang = prev_t
+        # Transporte paralelo do frame (evita torções súbitas!)
+        cur_n = (cur_n - tang * cur_n.dot(tang))
+        if cur_n.length < 1e-5:
+            cur_n = tang.cross(Vector((0.0, 1.0, 0.0)) if abs(tang.y) < 0.8 else Vector((1.0, 0.0, 0.0)))
+        cur_n.normalize()
+        cur_b = tang.cross(cur_n).normalized()
+        prev_t = tang
+
+        r0 = r_start * (1.0 - f) + r_end * f
+        if i == n_pts - 1:
+            r0 *= 0.45  # ponta afinada amarrada
+        ring = []
+        for si in range(segs):
+            ang = (si / segs) * math.pi * 2.0
+            # Perfil helicoidal de 3 fios trançados reais!
+            lobe = 1.0 + 0.19 * math.sin(3.0 * ang + f * twists * math.pi * 2.0)
+            rad = r0 * lobe
+            pos = p + (cur_n * math.cos(ang) + cur_b * math.sin(ang)) * rad
+            ring.append(bm.verts.new(pos))
+        rings.append(ring)
+
+    for i in range(len(rings) - 1):
+        for si in range(segs):
+            sn = (si + 1) % segs
+            bm.faces.new((rings[i][si], rings[i][sn], rings[i + 1][sn], rings[i + 1][si]))
+
+
+def _build_sango_long_yoruba_braids(name_prefix, bl_verts, body_obj, arm_obj, hair_mat, coral_mat, brass_mat):
     """
-    Constrói cabelo afro 3D REAL (55.000 fios crespos com kink CURL no Cycles!) + tranças Ṣùkú
-    coladas ao crânio com linha frontal suave (ZERO borda serrilhada nem capacete plástico!).
+    CABELO TRANÇADO LONGO SAGRADO DE ALÁÀFIN ṢÀNGÓ (Ìrun dídì / Adóṣù Ṣàngó — NUNCA CORTADO!):
+    - ZERO capacete/peruca flutuante na testa!
+    - 44 tranças 3D longas de 3 fios entrelaçados (50–62 cm!) nascendo direto na linha natural
+      da testa e têmporas, acompanhando o crânio (nagô/cornrow) e caindo LONGAS sobre os ombros,
+      peito lateral e costas (z=1,84 -> z=1,24 m)!
+    - 16 contas/anéis reais de coral vermelho e latão envelhecido enfeitando as pontas das tranças!
     """
     bpy.context.view_layer.update()
     max_z = max(v.z for v in bl_verts[:13380])
-    head_verts = [v for v in bl_verts[:13380] if v.z > max_z - 0.14]
+    head_verts = [v for v in bl_verts[:13380] if v.z > max_z - 0.15]
     cx = sum(v.x for v in head_verts) / len(head_verts)
     cy = sum(v.y for v in head_verts) / len(head_verts)
     cz = max_z - 0.088
     rx = max(abs(v.x - cx) for v in head_verts)
     ry = max(abs(v.y - cy) for v in head_verts)
 
-    # Calota craniana suave e arredondada projetada exatamente na cabeça real (borda limpa acima da testa e orelhas!)
+    # 1. Base discreta de couro cabeludo APENAS no topo/coroa posterior (ZERO degrau na testa ou têmpora!)
     bm_cap = bmesh.new()
     bmesh.ops.create_uvsphere(bm_cap, u_segments=40, v_segments=24, radius=1.0)
     del_v = []
     for v in bm_cap.verts:
-        # Linha natural do cabelo: mais alta na testa (-Y), descendo suave nas têmporas e nuca (+Y)
         front_fac = max(0.0, -v.co.y)
         side_fac = abs(v.co.x)
-        cut_z = 0.06 + 0.34 * front_fac + 0.16 * side_fac
+        cut_z = 0.08 + 0.68 * front_fac + 0.36 * side_fac
         if v.co.z < cut_z:
             del_v.append(v)
     bmesh.ops.delete(bm_cap, geom=del_v, context="VERTS")
     for v in bm_cap.verts:
-        probe = Vector((cx + v.co.x * (rx * 1.35), cy + v.co.y * (ry * 1.35) + 0.008, cz + v.co.z * 0.15))
+        probe = Vector((cx + v.co.x * (rx * 1.35), cy + v.co.y * (ry * 1.35) + 0.014, cz + v.co.z * 0.15))
         ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(probe)
         if ok and hit_nrm.length > 1e-4:
-            v.co = hit_pt + hit_nrm.normalized() * 0.0032
-        else:
-            v.co = Vector((cx + v.co.x * rx, cy + v.co.y * ry + 0.008, cz + v.co.z * 0.092))
+            v.co = hit_pt + hit_nrm.normalized() * 0.0018
     bm_cap.normal_update()
-
-    cap_mesh = bpy.data.meshes.new(f"{name_prefix}_HairCapMesh")
-    bm_cap.to_mesh(cap_mesh)
+    cap_m = bpy.data.meshes.new(f"{name_prefix}_ScalpBaseMesh")
+    bm_cap.to_mesh(cap_m)
     bm_cap.free()
-    for p in cap_mesh.polygons:
+    for p in cap_m.polygons:
         p.use_smooth = True
+    cap_obj = bpy.data.objects.new(f"{name_prefix}_ScalpBase", cap_m)
+    bpy.context.scene.collection.objects.link(cap_obj)
+    cap_obj.data.materials.append(hair_mat)
+    _attach_to_bone_rest(cap_obj, arm_obj, "head", (0, 0, 0))
 
-    cobj = bpy.data.objects.new(f"{name_prefix}_HairCap", cap_mesh)
-    bpy.context.scene.collection.objects.link(cobj)
-    cobj.data.materials.append(hair_mat)
-    sub = cobj.modifiers.new("Subsurf", "SUBSURF")
-    sub.levels = 1
-    sub.render_levels = 1
+    bm_braids = bmesh.new()
+    bm_beads_red = bmesh.new()
+    bm_beads_brass = bmesh.new()
 
-    # CABELO AFRO CRESPO 3D REAL NO CYCLES (~58.000 fios enrolados!)
-    ps = _add_cycles_fur(
-        cobj, hair_length=0.015, count=2400, child_count=24, clump=0.35, rough=0.008,
-        root_r=0.00072, align_dir=(0.0, 0.25, 0.25)
-    )
-    st = ps.settings
-    st.kink = "CURL"
-    st.kink_amplitude = 0.0024
-    st.kink_frequency = 4.2
-    _attach_to_bone_rest(cobj, arm_obj, "head", (0, 0, 0))
+    def project_out(pt, offset):
+        ok, hp, hn, _ = body_obj.closest_point_on_mesh(pt)
+        if ok and hn.length > 1e-4:
+            if (pt - hp).dot(hn.normalized()) < offset:
+                return hp + hn.normalized() * offset
+        return pt
 
-    # 9 fileiras sutis de tranças Ṣùkú integradas ao cabelo crespo (do alto da testa até a nuca)
-    for row in range(-4, 5):
-        curve = bpy.data.curves.new(f"{name_prefix}_Braid_{row}", type="CURVE")
-        curve.dimensions = "3D"
-        curve.bevel_depth = 0.0052
-        curve.bevel_resolution = 4
-        curve.use_fill_caps = True
-        sp = curve.splines.new("NURBS")
-        sp.points.add(8)
-        for pi in range(9):
-            ft = pi / 8.0
-            theta = 1.08 + ft * 1.82
-            ang_x = row * 0.16 * (1.0 - 0.55 * max(0.0, (ft - 0.5) / 0.5))
+    def add_bead_at(pt, is_brass=False):
+        tbm = bm_beads_brass if is_brass else bm_beads_red
+        ret = bmesh.ops.create_icosphere(tbm, subdivisions=2, radius=0.0088)
+        bmesh.ops.translate(tbm, vec=pt, verts=ret["verts"])
+
+    def _smooth_pts(pts_in, passes=2):
+        pts_o = [p.copy() for p in pts_in]
+        for _ in range(passes):
+            nxt = [pts_o[0]]
+            for idx in range(1, len(pts_o) - 1):
+                nxt.append(pts_o[idx - 1] * 0.25 + pts_o[idx] * 0.50 + pts_o[idx + 1] * 0.25)
+            nxt.append(pts_o[-1])
+            pts_o = nxt
+        return pts_o
+
+    # 2A. 12 TRANÇAS LONGAS FRONTAIS/LATERAIS (56 segmentos suaves para espiral de 3 fios sem facetas!)
+    for side in (-1.0, 1.0):
+        for k in range(6):
+            kf = k / 5.0
+            pts = []
+            for i in range(14):
+                t = i / 13.0
+                theta = (0.76 + 0.16 * kf) + t * (1.18 + 0.24 * kf)
+                lat_x = side * (0.42 + 0.52 * kf) * (0.65 + 0.45 * math.sin(t * math.pi * 0.65))
+                probe = Vector((
+                    cx + math.sin(lat_x) * 0.16,
+                    cy - math.cos(theta) * 0.17 + 0.015 * kf,
+                    cz + math.sin(theta) * 0.16,
+                ))
+                ok, hp, hn, _ = body_obj.closest_point_on_mesh(probe)
+                p = (hp + hn.normalized() * 0.0064) if (ok and hn.length > 1e-4) else probe
+                pts.append(p)
+
+            p_start = pts[-1].copy()
+            forward_y = (-0.068 + 0.055 * kf) if k < 3 else (0.015 + 0.045 * (kf - 0.5))
+            spread_x = side * (0.114 + 0.044 * kf + 0.010 * math.sin(k * 2.1))
+            drop_len = 0.35 + 0.07 * (k % 3)
+            for j in range(1, 45):
+                s = j / 44.0
+                wave_x = math.sin(s * math.pi * 2.0 + k * 1.4) * 0.009 * s
+                wave_y = math.cos(s * math.pi * 1.6 + k * 0.9) * 0.007 * s
+                px = p_start.x * (1.0 - s ** 0.72) + (spread_x + wave_x) * (s ** 0.72)
+                py = p_start.y * (1.0 - s ** 0.85) + (cy + forward_y + wave_y) * (s ** 0.85)
+                pz = p_start.z - drop_len * (s ** 1.04)
+                clr = 0.036 if (side > 0 and pz < 1.56) else 0.018
+                p = project_out(Vector((px, py, pz)), clr)
+                pts.append(p)
+
+            pts = _smooth_pts(pts, passes=3)
+            _build_twisted_braid_tube(bm_braids, pts, r_start=0.0074, r_end=0.0048, segs=10, twists=15.0)
+            if k in (0, 2, 4):
+                add_bead_at(pts[-10], is_brass=(k == 2))
+                add_bead_at(pts[-4], is_brass=(k != 2))
+
+    # 2B. 18 TRANÇAS LONGAS DO TOPO DA TESTA E COROA CAINDO PELAS COSTAS (suaves, 52 segmentos!)
+    for row in range(-8, 10):
+        rf = row / 9.0
+        pts = []
+        for i in range(16):
+            t = i / 15.0
+            theta = 0.72 + 0.12 * abs(rf) + t * (2.18 - 0.10 * abs(rf))
+            ang_x = rf * 1.15 * (1.0 - 0.28 * t)
             probe = Vector((
-                cx + math.sin(ang_x) * 0.16 * math.sin(theta * 0.85 + 0.2),
+                cx + math.sin(ang_x) * 0.16 * math.sin(theta * 0.80 + 0.25),
                 cy - math.cos(theta) * 0.18,
-                cz + math.sin(theta) * 0.18,
+                cz + math.sin(theta) * 0.17,
             ))
-            ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(probe)
-            if ok and hit_nrm.length > 1e-4:
-                pos = hit_pt + hit_nrm.normalized() * 0.0055
-            else:
-                pos = probe
-            sp.points[pi].co = (pos.x, pos.y, pos.z, 1.0)
-            sp.points[pi].radius = 0.62 if pi in (0, 8) else 0.92
-        sp.use_endpoint_u = True
-        bobj = bpy.data.objects.new(f"{name_prefix}_Braid_{row}", curve)
-        bpy.context.scene.collection.objects.link(bobj)
-        bobj.data.materials.append(hair_mat)
-        _attach_to_bone_rest(bobj, arm_obj, "head", (0, 0, 0))
+            ok, hp, hn, _ = body_obj.closest_point_on_mesh(probe)
+            p = (hp + hn.normalized() * 0.0068) if (ok and hn.length > 1e-4) else probe
+            pts.append(p)
+
+        p_nape = pts[-1].copy()
+        drop_back = 0.36 + 0.10 * (1.0 - abs(rf) * 0.65) + 0.025 * math.sin(row * 1.7)
+        target_x = rf * 0.155
+        for j in range(1, 39):
+            s = j / 38.0
+            wx = math.sin(s * math.pi * 1.8 + row * 0.9) * 0.010 * s
+            px = p_nape.x * (1.0 - s * 0.65) + (target_x + wx) * (s * 0.65)
+            py = p_nape.y + 0.048 * math.sin(s * math.pi * 0.65) + 0.026 * s
+            pz = p_nape.z - drop_back * (s ** 1.04)
+            p = project_out(Vector((px, py, pz)), 0.028)
+            pts.append(p)
+
+        pts = _smooth_pts(pts, passes=3)
+        _build_twisted_braid_tube(bm_braids, pts, r_start=0.0076, r_end=0.0050, segs=10, twists=16.0)
+        if row in (-5, -1, 3, 7):
+            add_bead_at(pts[-6], is_brass=(row in (-1, 7)))
+
+    # 2C. 14 TRANÇAS EXTRA DA NUCA INFERIOR (volume denso e suave atrás da cabeça!)
+    for row in range(-7, 7):
+        rf = (row + 0.5) / 7.0
+        pts = []
+        ang_nape = rf * 0.95
+        probe0 = Vector((cx + math.sin(ang_nape) * 0.13, cy + 0.16, cz - 0.03))
+        ok, hp, hn, _ = body_obj.closest_point_on_mesh(probe0)
+        p0 = (hp + hn.normalized() * 0.008) if (ok and hn.length > 1e-4) else probe0
+        pts.append(p0)
+        drop_n = 0.30 + 0.08 * (1.0 - abs(rf) * 0.5)
+        for j in range(1, 32):
+            s = j / 31.0
+            px = p0.x + rf * 0.055 * s + math.sin(s * 4.5 + row) * 0.008 * s
+            py = p0.y + 0.035 * s + 0.015 * math.sin(s * math.pi)
+            pz = p0.z - drop_n * s
+            p = project_out(Vector((px, py, pz)), 0.022)
+            pts.append(p)
+        pts = _smooth_pts(pts, passes=2)
+        _build_twisted_braid_tube(bm_braids, pts, r_start=0.0074, r_end=0.0046, segs=9, twists=13.0)
+
+    bmesh.ops.recalc_face_normals(bm_braids, faces=bm_braids.faces)
+    braid_mesh = bpy.data.meshes.new(f"{name_prefix}_LongBraidsMesh")
+    bm_braids.to_mesh(braid_mesh)
+    bm_braids.free()
+    for p in braid_mesh.polygons:
+        p.use_smooth = True
+    braid_obj = bpy.data.objects.new(f"{name_prefix}_LongBraids", braid_mesh)
+    bpy.context.scene.collection.objects.link(braid_obj)
+    braid_obj.data.materials.append(hair_mat)
+    # Transfere pesos do corpo/cabeça/ombros para as tranças longas acompanharem os movimentos!
+    _bind_mesh_to_body_rig(braid_obj, body_obj, thickness=0.0, subdivide=0)
+
+    for sfx, bm_b, mat_b in (("Red", bm_beads_red, coral_mat), ("Brass", bm_beads_brass, brass_mat)):
+        if len(bm_b.verts) == 0:
+            bm_b.free()
+            continue
+        bm_mesh = bpy.data.meshes.new(f"{name_prefix}_HairBeads{sfx}Mesh")
+        bm_b.to_mesh(bm_mesh)
+        bm_b.free()
+        for p in bm_mesh.polygons:
+            p.use_smooth = True
+        bo = bpy.data.objects.new(f"{name_prefix}_HairBeads{sfx}", bm_mesh)
+        bpy.context.scene.collection.objects.link(bo)
+        bo.data.materials.append(mat_b)
+        _bind_mesh_to_body_rig(bo, body_obj, thickness=0.0, subdivide=0)
+
+
+def _add_facial_stubble_3d(body_obj, bl_verts, hair_mat, density=2200, hair_len=0.0038):
+    """Adiciona barba curta / bigode 3D REAL (fios finos 3-4 mm no Cycles) direto na mandíbula e queixo da malha!"""
+    head_top = max(v.z for v in bl_verts[:13380])
+    # Encontra a ponta do nariz para referência vertical exata
+    hm = [v for v in bl_verts[:13380] if v.z > head_top - 0.22 and abs(v.x) < 0.025]
+    nose_z = min(hm, key=lambda v: v.y).z if hm else (head_top - 0.145)
+    mouth_z = nose_z - 0.036
+    chin_z = nose_z - 0.092
+
+    vg = body_obj.vertex_groups.new(name="FacialStubble3D")
+    ids_w = []
+    for idx in range(13380):
+        v = bl_verts[idx]
+        if v.y > -0.055 or v.z > nose_z - 0.008 or v.z < chin_z - 0.012:
+            continue
+        # Bigode acima do lábio superior
+        is_mustache = (mouth_z + 0.008 <= v.z <= nose_z - 0.010) and (abs(v.x) < 0.032) and (v.y < -0.125)
+        # Queixo e linha da mandíbula (excluindo os lábios!)
+        is_chin_jaw = (chin_z - 0.008 <= v.z <= mouth_z - 0.016) and (abs(v.x) < 0.068) and (v.y < -0.075)
+        # Barba lateral fina descendo das costeletas até o maxilar
+        is_jawline = (mouth_z - 0.022 <= v.z <= nose_z - 0.020) and (0.042 <= abs(v.x) <= 0.074) and (v.y < -0.068)
+        if is_mustache:
+            ids_w.append((idx, 0.85))
+        elif is_chin_jaw:
+            ids_w.append((idx, 1.0))
+        elif is_jawline:
+            ids_w.append((idx, 0.65))
+    for idx, w in ids_w:
+        vg.add([idx], w, "REPLACE")
+    if not ids_w:
+        return
+
+    # Adiciona slot de material de cabelo preto ao Body apenas para os pelos da barba (índice 1)
+    hair_slot_idx = len(body_obj.data.materials) + 1
+    body_obj.data.materials.append(hair_mat)
+
+    ps = _add_cycles_fur(
+        body_obj,
+        hair_length=hair_len,
+        count=density,
+        child_count=3,
+        clump=0.15,
+        rough=0.0025,
+        root_r=0.00028,
+        align_dir=(0.0, 0.0, -1.0),
+        density_vg="FacialStubble3D",
+    )
+    ps.settings.material = hair_slot_idx
+    ps.settings.kink = "CURL"
+    ps.settings.kink_amplitude = 0.0008
+    ps.settings.kink_frequency = 3.5
 
 
 def _build_warrior_turban(name_prefix, bl_verts, arm_obj, cloth_mat, indigo_mat):
@@ -1348,9 +1652,38 @@ def build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle"):
         ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", 0.72),
         ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.45),
         ("macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions.target.gz", 0.55),
+        # Anatomia facial nobre Yorùbá + boca firmemente fechada + olhar intenso + assimetria orgânica real!
+        ("head/head-square.target.gz", 0.28),
+        ("head/head-age-incr.target.gz", 0.16),
+        ("cheek/l-cheek-bones-incr.target.gz", 0.42),
+        ("cheek/r-cheek-bones-incr.target.gz", 0.42),
+        ("cheek/l-cheek-inner-decr.target.gz", 0.24),
+        ("cheek/r-cheek-inner-decr.target.gz", 0.24),
+        ("chin/chin-width-incr.target.gz", 0.28),
+        ("chin/chin-bones-incr.target.gz", 0.26),
+        ("nose/nose-nostrils-width-incr.target.gz", 0.30),
+        ("nose/nose-width2-incr.target.gz", 0.22),
+        ("mouth/mouth-lowerlip-volume-incr.target.gz", 0.22),
+        ("mouth/mouth-upperlip-volume-incr.target.gz", 0.18),
+        ("mouth/mouth-lowerlip-middle-up.target.gz", 0.28),
+        ("mouth/mouth-upperlip-middle-down.target.gz", 0.20),
+        ("mouth/mouth-laugh-lines-out.target.gz", 0.18),
+        ("eyes/l-eye-bag-incr.target.gz", 0.20),
+        ("eyes/r-eye-bag-incr.target.gz", 0.20),
+        ("eyebrows/eyebrows-trans-down.target.gz", 0.22),
+        ("expression/units/african/mouth-compression.target.gz", 0.22),
+        ("expression/units/african/eye-left-slit.target.gz", 0.06),
+        ("expression/units/african/eye-right-slit.target.gz", 0.06),
+        ("expression/units/african/eyebrows-left-down.target.gz", 0.18),
+        ("expression/units/african/eyebrows-right-down.target.gz", 0.18),
+        ("asym/asym-jaw-1-l.target.gz", 0.22),
+        ("asym/asym-eye-2-r.target.gz", 0.18),
+        ("asym/asym-mouth-1-l.target.gz", 0.16),
+        ("asym/asym-nose-1-r.target.gz", 0.14),
+        ("asym/asym-cheek-1-l.target.gz", 0.18),
     ]
     bl_verts, uvs, body_faces, body_face_uvs = _load_mpfb_base_and_morph(targets, target_height_m=1.84)
-    skin_mat = make_african_skin_material("SangoAfricanSkinCycles", sweat_level=0.15, dust_level=0.12, char_key="sango")
+    skin_mat = make_african_skin_material("SangoAfricanSkinCycles", sweat_level=0.15, dust_level=0.08, char_key="sango")
     arm_obj, body_obj, vg_map = _create_body_and_rig("Sango", bl_verts, uvs, body_faces, body_face_uvs, skin_mat)
 
     aso_mat = make_aso_oke_material("SangoAsoOke")
@@ -1392,8 +1725,9 @@ def build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle"):
     # 4. Colares reais de contas Ìlẹ̀kẹ̀ projetados por RAY-CAST abaixo do queixo (100% fora do corpo!)
     _build_ileke_necklaces("Sango", bl_verts, body_obj, arm_obj, coral_mat, white_mat)
 
-    # 5. Tranças reais Yorùbá (Ṣùkú) coladas exatamente ao crânio
-    _build_skull_braids("Sango", bl_verts, body_obj, arm_obj, hair_mat)
+    # 5. CABELO TRANÇADO LONGO SAGRADO DE ṢÀNGÓ (44 tranças 3D longas caindo pelos ombros e costas!) + barba 3D curta!
+    _build_sango_long_yoruba_braids("Sango", bl_verts, body_obj, arm_obj, hair_mat, coral_mat, brass_mat)
+    _add_facial_stubble_3d(body_obj, bl_verts, hair_mat, density=1800, hair_len=0.0032)
 
     # 6. Sandálias de couro real
     for side, fname in (("l", "foot_l"), ("r", "foot_r")):
@@ -1461,10 +1795,40 @@ def build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrio
         ("macrodetails/african-male-young.target.gz", 1.0),
         ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", mus),
         ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.30 + (variant % 3) * 0.15),
+        # Rosto guerreiro mais velho, marcado e distinto de Ṣàngó + boca fechada firme + assimetria orgânica!
+        ("head/head-rectangular.target.gz", 0.34),
+        ("head/head-age-incr.target.gz", 0.44),
+        ("cheek/l-cheek-bones-incr.target.gz", 0.48),
+        ("cheek/r-cheek-bones-incr.target.gz", 0.48),
+        ("cheek/l-cheek-inner-decr.target.gz", 0.34),
+        ("cheek/r-cheek-inner-decr.target.gz", 0.34),
+        ("chin/chin-width-incr.target.gz", 0.38),
+        ("chin/chin-jaw-drop-incr.target.gz", 0.24),
+        ("nose/nose-nostrils-width-incr.target.gz", 0.38),
+        ("nose/nose-width2-incr.target.gz", 0.30),
+        ("nose/nose-hump-incr.target.gz", 0.25),
+        ("mouth/mouth-lowerlip-middle-up.target.gz", 0.30),
+        ("mouth/mouth-upperlip-middle-down.target.gz", 0.22),
+        ("mouth/mouth-laugh-lines-out.target.gz", 0.36),
+        ("eyes/l-eye-bag-incr.target.gz", 0.38),
+        ("eyes/r-eye-bag-incr.target.gz", 0.38),
+        ("eyebrows/eyebrows-trans-down.target.gz", 0.35),
+        ("expression/units/african/mouth-compression.target.gz", 0.26),
+        ("expression/units/african/eye-left-slit.target.gz", 0.10),
+        ("expression/units/african/eye-right-slit.target.gz", 0.10),
+        ("expression/units/african/eyebrows-left-down.target.gz", 0.28),
+        ("expression/units/african/eyebrows-right-down.target.gz", 0.28),
+        ("asym/asym-jaw-1-l.target.gz", -0.25),
+        ("asym/asym-eye-2-r.target.gz", -0.20),
+        ("asym/asym-mouth-1-l.target.gz", -0.18),
+        ("asym/asym-nose-1-r.target.gz", -0.22),
+        ("asym/asym-brown-1-r.target.gz", 0.26),
     ]
     bl_verts, uvs, body_faces, body_face_uvs = _load_mpfb_base_and_morph(targets, target_height_m=h_m)
-    skin_mat = make_african_skin_material(f"EsoSkin_{variant}", sweat_level=0.20, dust_level=0.24, char_key="eso")
+    skin_mat = make_african_skin_material(f"EsoSkin_{variant}", sweat_level=0.20, dust_level=0.14, char_key="eso")
     arm_obj, body_obj, vg_map = _create_body_and_rig(f"EsoWarrior_{variant}", bl_verts, uvs, body_faces, body_face_uvs, skin_mat)
+    hair_mat_eso = make_dark_hair_material(f"EsoBeardHair_{variant}")
+    _add_facial_stubble_3d(body_obj, bl_verts, hair_mat_eso, density=2600, hair_len=0.0046)
 
     lifidi_mat = make_quilted_lifidi_material(f"EsoLifidi_{variant}")
     fur_hide_mat = make_animal_pelt_material(f"EsoSavannahHideFur_{variant}", "savannah_hide_fur.png")
