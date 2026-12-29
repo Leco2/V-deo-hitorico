@@ -16,14 +16,22 @@ on:
           - ficha-creature
           - ficha-raft
           - ficha-ocean
+      render_script:
+        description: "Script Blender Cycles da cena a renderizar"
+        required: true
+        type: choice
+        default: "blender/render_cena01_oyo.py"
+        options:
+          - blender/render_cena01_oyo.py
+          - blender/render_scene_cycles.py
       camera_json:
         description: "Arquivo de câmera exportado pelo animatic Three.js"
         required: true
-        default: "scenes/cena_criatura_30s/camera.json"
+        default: "scenes/cena01_oyo_ile/camera.json"
       test_frames:
-        description: "Frames 1-based para modo still-low (ex: 48,168,240,336,684)"
+        description: "Frames 1-based para modo still-low (ex: 60,204,372)"
         required: false
-        default: "240,684"
+        default: "60,204,372"
       chunks:
         description: "Número de máquinas paralelas (para video-low / final)"
         required: true
@@ -71,7 +79,7 @@ jobs:
       - name: Executar Blender Cycles (${{ inputs.mode }})
         run: |
           if [ "${{ inputs.mode }}" = "still-low" ]; then
-            /tmp/blender/blender --factory-startup -b -P blender/render_scene_cycles.py -- \
+            /tmp/blender/blender --factory-startup -b -P "${{ inputs.render_script }}" -- \
               --camera "${{ inputs.camera_json }}" \
               --out-dir output/still_test \
               --quality still-low \
@@ -166,7 +174,7 @@ jobs:
           mkdir -p chunks_out frames_part
           for attempt in 1 2 3; do
             echo "Tentativa $attempt/3 para ${{ matrix.chunk.id }} na máquina $(hostname)"
-            if /tmp/blender/blender --factory-startup -b -P blender/render_scene_cycles.py -- \
+            if /tmp/blender/blender --factory-startup -b -P "${{ inputs.render_script }}" -- \
               --camera "${{ inputs.camera_json }}" \
               --out-dir frames_part \
               --quality "${{ inputs.mode }}" \

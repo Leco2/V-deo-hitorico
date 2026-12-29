@@ -70,60 +70,60 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.55, dust_
     col_mix.inputs[7].default_value = (0.24, 0.085, 0.045, 1.0)  # poeira laterita vermelha
     nt.links.new(col_mix.outputs[2], bsdf.inputs["Base Color"])
 
-    # Subsurface Scattering quente (dá vida sob sol rasante sem acinzentar!)
-    set_input(bsdf, "Subsurface Weight", 0.16)
-    set_input(bsdf, "Subsurface Scale", 0.022)
-    set_input(bsdf, "Subsurface Radius", (0.85, 0.28, 0.12))
-    set_input(bsdf, "Specular IOR Level", 0.56)
+    # Subsurface Scattering quente e contido (realismo de pele negra sem borracha/plástico!)
+    set_input(bsdf, "Subsurface Weight", 0.10)
+    set_input(bsdf, "Subsurface Scale", 0.008)
+    set_input(bsdf, "Subsurface Radius", (0.72, 0.22, 0.09))
+    set_input(bsdf, "Specular IOR Level", 0.38)
 
-    # Variação de oleosidade/suor (pele negra bem fotografada tem brilho especular natural nos relevos!)
+    # Oleosidade/suor sutil e realista (acabamento acetinado natural — zero verniz/plástico!)
     oil_n = nt.nodes.new("ShaderNodeTexNoise")
-    oil_n.inputs["Scale"].default_value = 6.0
-    oil_n.inputs["Detail"].default_value = 4.0
+    oil_n.inputs["Scale"].default_value = 5.5
+    oil_n.inputs["Detail"].default_value = 5.0
     nt.links.new(tc.outputs["Object"], oil_n.inputs["Vector"])
 
     rough_map = nt.nodes.new("ShaderNodeMapRange")
     rough_map.clamp = True
     rough_map.inputs["From Min"].default_value = 0.28
     rough_map.inputs["From Max"].default_value = 0.72
-    rough_map.inputs["To Min"].default_value = 0.30
-    rough_map.inputs["To Max"].default_value = 0.56
+    rough_map.inputs["To Min"].default_value = 0.46
+    rough_map.inputs["To Max"].default_value = 0.62
     nt.links.new(oil_n.outputs["Fac"], rough_map.inputs["Value"])
     nt.links.new(rough_map.outputs["Result"], bsdf.inputs["Roughness"])
 
     coat_map = nt.nodes.new("ShaderNodeMapRange")
     coat_map.clamp = True
-    coat_map.inputs["From Min"].default_value = 0.35
-    coat_map.inputs["From Max"].default_value = 0.75
-    coat_map.inputs["To Min"].default_value = 0.12 * sweat_level
-    coat_map.inputs["To Max"].default_value = 0.72 * sweat_level
+    coat_map.inputs["From Min"].default_value = 0.40
+    coat_map.inputs["From Max"].default_value = 0.78
+    coat_map.inputs["To Min"].default_value = 0.02 * sweat_level
+    coat_map.inputs["To Max"].default_value = 0.16 * sweat_level
     nt.links.new(oil_n.outputs["Fac"], coat_map.inputs["Value"])
     if bsdf.inputs.get("Coat Weight") is not None:
         nt.links.new(coat_map.outputs["Result"], bsdf.inputs["Coat Weight"])
-        set_input(bsdf, "Coat Roughness", 0.18)
+        set_input(bsdf, "Coat Roughness", 0.36)
 
-    # Poros pequenos + rugas médias
+    # Micro-poros finíssimos + grão sutil da derme (sem efeito "casca de laranja"!)
     pores = nt.nodes.new("ShaderNodeTexVoronoi")
     pores.feature = "F1"
-    pores.inputs["Scale"].default_value = 180.0
+    pores.inputs["Scale"].default_value = 520.0
     nt.links.new(tc.outputs["Object"], pores.inputs["Vector"])
 
-    wrinkles = nt.nodes.new("ShaderNodeTexNoise")
-    wrinkles.inputs["Scale"].default_value = 24.0
-    wrinkles.inputs["Detail"].default_value = 8.0
-    nt.links.new(tc.outputs["Object"], wrinkles.inputs["Vector"])
+    micro_skin = nt.nodes.new("ShaderNodeTexNoise")
+    micro_skin.inputs["Scale"].default_value = 95.0
+    micro_skin.inputs["Detail"].default_value = 6.0
+    nt.links.new(tc.outputs["Object"], micro_skin.inputs["Vector"])
 
     b_pore = nt.nodes.new("ShaderNodeBump")
-    b_pore.inputs["Strength"].default_value = 0.22
-    b_pore.inputs["Distance"].default_value = 0.0025
+    b_pore.inputs["Strength"].default_value = 0.065
+    b_pore.inputs["Distance"].default_value = 0.0005
     nt.links.new(pores.outputs["Distance"], b_pore.inputs["Height"])
 
-    b_wrink = nt.nodes.new("ShaderNodeBump")
-    b_wrink.inputs["Strength"].default_value = 0.32
-    b_wrink.inputs["Distance"].default_value = 0.008
-    nt.links.new(wrinkles.outputs["Fac"], b_wrink.inputs["Height"])
-    nt.links.new(b_pore.outputs["Normal"], b_wrink.inputs["Normal"])
-    nt.links.new(b_wrink.outputs["Normal"], bsdf.inputs["Normal"])
+    b_micro = nt.nodes.new("ShaderNodeBump")
+    b_micro.inputs["Strength"].default_value = 0.045
+    b_micro.inputs["Distance"].default_value = 0.0012
+    nt.links.new(micro_skin.outputs["Fac"], b_micro.inputs["Height"])
+    nt.links.new(b_pore.outputs["Normal"], b_micro.inputs["Normal"])
+    nt.links.new(b_micro.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
@@ -347,7 +347,7 @@ def make_carved_iroko_wood_material(name="CarvedIrokoWoodCycles", polished_patin
 
 
 def make_granite_hill_material(name="OldOyoGraniteCycles"):
-    """Afloramentos de granito pré-cambriano de Old Oyo (Òkè Ajaka) com poeira vermelha nas fendas."""
+    """Domos de granito pré-cambriano (inselbergs de Old Oyo / Òkè Ajaka): manchas orgânicas sem listras."""
     mat, nt, bsdf, out = _new_mat(name)
     try:
         mat.displacement_method = "BOTH"
@@ -355,37 +355,81 @@ def make_granite_hill_material(name="OldOyoGraniteCycles"):
         pass
     tc = nt.nodes.new("ShaderNodeTexCoord")
 
-    macro = nt.nodes.new("ShaderNodeTexVoronoi")
-    macro.feature = "DISTANCE_TO_EDGE"
-    macro.inputs["Scale"].default_value = 0.45
-    nt.links.new(tc.outputs["Object"], macro.inputs["Vector"])
+    # Ruído mineral em 3 escalas (macro manchas de água/líquen escuro + meso rocha + micro grão)
+    macro_n = nt.nodes.new("ShaderNodeTexNoise")
+    macro_n.inputs["Scale"].default_value = 0.16
+    macro_n.inputs["Detail"].default_value = 8.0
+    macro_n.inputs["Roughness"].default_value = 0.62
+    macro_n.inputs["Distortion"].default_value = 0.65
+    nt.links.new(tc.outputs["Object"], macro_n.inputs["Vector"])
+
+    # Escorrimento vertical escuro típico de inselbergs africanos (chuva tropical no granito!)
+    streak_mp = nt.nodes.new("ShaderNodeMapping")
+    streak_mp.inputs["Scale"].default_value = (1.6, 1.6, 0.22)
+    nt.links.new(tc.outputs["Object"], streak_mp.inputs["Vector"])
+
+    streaks = nt.nodes.new("ShaderNodeTexNoise")
+    streaks.inputs["Scale"].default_value = 0.55
+    streaks.inputs["Detail"].default_value = 8.0
+    streaks.inputs["Roughness"].default_value = 0.68
+    nt.links.new(streak_mp.outputs["Vector"], streaks.inputs["Vector"])
 
     meso = nt.nodes.new("ShaderNodeTexNoise")
-    meso.inputs["Scale"].default_value = 2.4
-    meso.inputs["Detail"].default_value = 10.0
-    meso.inputs["Roughness"].default_value = 0.72
+    meso.inputs["Scale"].default_value = 1.45
+    meso.inputs["Detail"].default_value = 12.0
+    meso.inputs["Roughness"].default_value = 0.78
     nt.links.new(tc.outputs["Object"], meso.inputs["Vector"])
 
+    fine = nt.nodes.new("ShaderNodeTexNoise")
+    fine.inputs["Scale"].default_value = 18.0
+    fine.inputs["Detail"].default_value = 10.0
+    fine.inputs["Roughness"].default_value = 0.82
+    nt.links.new(tc.outputs["Object"], fine.inputs["Vector"])
+
+    col_mix = nt.nodes.new("ShaderNodeMath")
+    col_mix.operation = "MULTIPLY_ADD"
+    col_mix.inputs[1].default_value = 0.48
+    nt.links.new(streaks.outputs["Fac"], col_mix.inputs[0])
+    nt.links.new(macro_n.outputs["Fac"], col_mix.inputs[2])
+
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.25
-    ramp.color_ramp.elements[0].color = (0.09, 0.085, 0.082, 1.0)
-    e1 = ramp.color_ramp.elements.new(0.55)
-    e1.color = (0.19, 0.175, 0.16, 1.0)
-    ramp.color_ramp.elements[2].position = 0.85
-    ramp.color_ramp.elements[2].color = (0.28, 0.23, 0.18, 1.0)  # granito empoeirado de laterita
-    nt.links.new(meso.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    set_input(bsdf, "Roughness", 0.84)
+    ramp.color_ramp.elements[0].position = 0.30
+    ramp.color_ramp.elements[0].color = (0.048, 0.044, 0.040, 1.0)  # granito úmido/escuro de escorrimento
+    e1 = ramp.color_ramp.elements.new(0.62)
+    e1.color = (0.125, 0.112, 0.098, 1.0)  # cinza-terroso pré-cambriano
+    ramp.color_ramp.elements[2].position = 0.94
+    ramp.color_ramp.elements[2].color = (0.215, 0.158, 0.115, 1.0)  # poeira ocre/laterita nos topos
+    nt.links.new(col_mix.outputs["Value"], ramp.inputs["Fac"])
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 8
+    ao.inputs["Distance"].default_value = 4.0
+
+    mix_ao = nt.nodes.new("ShaderNodeMix")
+    mix_ao.data_type = "RGBA"
+    mix_ao.blend_type = "MULTIPLY"
+    mix_ao.inputs["Factor"].default_value = 0.72
+    nt.links.new(ramp.outputs["Color"], mix_ao.inputs[6])
+    nt.links.new(ao.outputs["AO"], mix_ao.inputs[7])
+    nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+    set_input(bsdf, "Roughness", 0.89)
 
     b1 = nt.nodes.new("ShaderNodeBump")
-    b1.inputs["Strength"].default_value = 0.85
-    b1.inputs["Distance"].default_value = 0.14
-    nt.links.new(meso.outputs["Fac"], b1.inputs["Height"])
-    nt.links.new(b1.outputs["Normal"], bsdf.inputs["Normal"])
+    b1.inputs["Strength"].default_value = 0.50
+    b1.inputs["Distance"].default_value = 0.06
+    nt.links.new(fine.outputs["Fac"], b1.inputs["Height"])
+
+    b2 = nt.nodes.new("ShaderNodeBump")
+    b2.inputs["Strength"].default_value = 0.62
+    b2.inputs["Distance"].default_value = 0.22
+    nt.links.new(meso.outputs["Fac"], b2.inputs["Height"])
+    nt.links.new(b1.outputs["Normal"], b2.inputs["Normal"])
+    nt.links.new(b2.outputs["Normal"], bsdf.inputs["Normal"])
 
     disp = nt.nodes.new("ShaderNodeDisplacement")
-    disp.inputs["Scale"].default_value = 0.45
-    nt.links.new(macro.outputs["Distance"], disp.inputs["Height"])
+    disp.inputs["Midlevel"].default_value = 0.5
+    disp.inputs["Scale"].default_value = 0.30
+    nt.links.new(macro_n.outputs["Fac"], disp.inputs["Height"])
     nt.links.new(disp.outputs["Displacement"], out.inputs["Displacement"])
     return mat
 
@@ -423,31 +467,131 @@ def make_savannah_earth_material(name="SavannahLateriteEarth"):
 
 
 def make_thatch_or_grass_material(name="SavannahGrassThatch", dry=True):
+    """Capim seco/oliva da savana ou palha — fibras verticais naturais (ZERO listras zebra horizontais!)."""
     mat, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    w = nt.nodes.new("ShaderNodeTexWave")
-    w.inputs["Scale"].default_value = 14.0
-    w.inputs["Distortion"].default_value = 4.0
-    nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
+
+    # Estica o ruído verticalmente (fibras longitudinais de folha/capim!)
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (6.0, 6.0, 0.55)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+
+    n_macro = nt.nodes.new("ShaderNodeTexNoise")
+    n_macro.inputs["Scale"].default_value = 0.85
+    n_macro.inputs["Detail"].default_value = 6.0
+    n_macro.inputs["Roughness"].default_value = 0.65
+    nt.links.new(tc.outputs["Object"], n_macro.inputs["Vector"])
+
+    n_fiber = nt.nodes.new("ShaderNodeTexNoise")
+    n_fiber.inputs["Scale"].default_value = 18.0
+    n_fiber.inputs["Detail"].default_value = 8.0
+    n_fiber.inputs["Roughness"].default_value = 0.72
+    nt.links.new(mp.outputs["Vector"], n_fiber.inputs["Vector"])
+
+    mix_f = nt.nodes.new("ShaderNodeMath")
+    mix_f.operation = "MULTIPLY_ADD"
+    mix_f.inputs[1].default_value = 0.45
+    nt.links.new(n_fiber.outputs["Fac"], mix_f.inputs[0])
+    nt.links.new(n_macro.outputs["Fac"], mix_f.inputs[2])
 
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     if dry:
-        # Palha seca / savana ocre-terroso (nunca verde neon! — estilo.md < 1% verde puro)
-        ramp.color_ramp.elements[0].color = (0.14, 0.105, 0.048, 1.0)
-        ramp.color_ramp.elements[1].color = (0.36, 0.275, 0.135, 1.0)
+        # Palha/capim alto seco da savana de Old Oyo (ocre-palha-âmbar, < 1% verde puro — estilo.md)
+        ramp.color_ramp.elements[0].position = 0.30
+        ramp.color_ramp.elements[0].color = (0.115, 0.082, 0.036, 1.0)
+        e1 = ramp.color_ramp.elements.new(0.65)
+        e1.color = (0.245, 0.180, 0.078, 1.0)
+        ramp.color_ramp.elements[2].position = 0.95
+        ramp.color_ramp.elements[2].color = (0.37, 0.275, 0.130, 1.0)
     else:
-        ramp.color_ramp.elements[0].color = (0.11, 0.105, 0.045, 1.0)
-        ramp.color_ramp.elements[1].color = (0.25, 0.22, 0.095, 1.0)
-    nt.links.new(w.outputs["Fac"], ramp.inputs["Fac"])
+        # Folhagem seca de acácia da savana (oliva-acinzentado queimado de sol — nunca verde saturado!)
+        ramp.color_ramp.elements[0].position = 0.28
+        ramp.color_ramp.elements[0].color = (0.055, 0.062, 0.028, 1.0)
+        e1 = ramp.color_ramp.elements.new(0.65)
+        e1.color = (0.115, 0.118, 0.052, 1.0)
+        ramp.color_ramp.elements[2].position = 0.95
+        ramp.color_ramp.elements[2].color = (0.195, 0.175, 0.082, 1.0)
+    nt.links.new(mix_f.outputs["Value"], ramp.inputs["Fac"])
     nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    set_input(bsdf, "Roughness", 0.88)
-    set_input(bsdf, "Subsurface Weight", 0.18)
+    set_input(bsdf, "Roughness", 0.86)
+    set_input(bsdf, "Subsurface Weight", 0.22)
+    set_input(bsdf, "Subsurface Scale", 0.015)
 
     b = nt.nodes.new("ShaderNodeBump")
-    b.inputs["Strength"].default_value = 0.85
-    b.inputs["Distance"].default_value = 0.04
-    nt.links.new(w.outputs["Fac"], b.inputs["Height"])
+    b.inputs["Strength"].default_value = 0.38
+    b.inputs["Distance"].default_value = 0.012
+    nt.links.new(n_fiber.outputs["Fac"], b.inputs["Height"])
     nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def make_gnarled_root_bark_material(name="GnarledRootBarkCycles"):
+    """Casca retorcida de raízes gigantes de figueira/baobá tomadas por poeira laterítica vermelha."""
+    mat, nt, bsdf, out = _new_mat(name)
+    try:
+        mat.displacement_method = "BOTH"
+    except Exception:
+        pass
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (4.5, 4.5, 1.2)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+
+    bark = nt.nodes.new("ShaderNodeTexNoise")
+    bark.inputs["Scale"].default_value = 3.8
+    bark.inputs["Detail"].default_value = 12.0
+    bark.inputs["Roughness"].default_value = 0.78
+    bark.inputs["Distortion"].default_value = 1.6
+    nt.links.new(mp.outputs["Vector"], bark.inputs["Vector"])
+
+    crevice = nt.nodes.new("ShaderNodeTexVoronoi")
+    crevice.feature = "DISTANCE_TO_EDGE"
+    crevice.inputs["Scale"].default_value = 4.2
+    nt.links.new(mp.outputs["Vector"], crevice.inputs["Vector"])
+
+    # Mistura casca marrom-acinzentada seca + poeira vermelha laterítica entranhada nas fendas!
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.22
+    ramp.color_ramp.elements[0].color = (0.048, 0.028, 0.018, 1.0)  # casca escura nas ranhuras
+    e1 = ramp.color_ramp.elements.new(0.55)
+    e1.color = (0.145, 0.095, 0.062, 1.0)  # madeira/casca envelhecida
+    ramp.color_ramp.elements[2].position = 0.84
+    ramp.color_ramp.elements[2].color = (0.24, 0.115, 0.062, 1.0)  # poeira vermelha laterítica
+    nt.links.new(bark.outputs["Fac"], ramp.inputs["Fac"])
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 8
+    ao.inputs["Distance"].default_value = 0.45
+
+    mix_ao = nt.nodes.new("ShaderNodeMix")
+    mix_ao.data_type = "RGBA"
+    mix_ao.blend_type = "MULTIPLY"
+    mix_ao.inputs["Factor"].default_value = 0.82
+    nt.links.new(ramp.outputs["Color"], mix_ao.inputs[6])
+    nt.links.new(ao.outputs["AO"], mix_ao.inputs[7])
+    nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+
+    set_input(bsdf, "Roughness", 0.90)
+    set_input(bsdf, "Specular IOR Level", 0.25)
+
+    b1 = nt.nodes.new("ShaderNodeBump")
+    b1.inputs["Strength"].default_value = 0.85
+    b1.inputs["Distance"].default_value = 0.025
+    nt.links.new(bark.outputs["Fac"], b1.inputs["Height"])
+
+    b2 = nt.nodes.new("ShaderNodeBump")
+    b2.inputs["Strength"].default_value = 0.55
+    b2.inputs["Distance"].default_value = 0.018
+    nt.links.new(crevice.outputs["Distance"], b2.inputs["Height"])
+    nt.links.new(b1.outputs["Normal"], b2.inputs["Normal"])
+    nt.links.new(b2.outputs["Normal"], bsdf.inputs["Normal"])
+
+    disp = nt.nodes.new("ShaderNodeDisplacement")
+    disp.inputs["Midlevel"].default_value = 0.5
+    disp.inputs["Scale"].default_value = 0.045
+    nt.links.new(bark.outputs["Fac"], disp.inputs["Height"])
+    nt.links.new(disp.outputs["Displacement"], out.inputs["Displacement"])
     return mat
 
 

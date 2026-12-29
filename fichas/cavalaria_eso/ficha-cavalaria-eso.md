@@ -5,8 +5,10 @@
 
 ---
 
-## 1. Prancha de Referência (4 Ângulos + Luz Neutra 5.500 K)
-- **Prancha 4 Ângulos (Frente montado `2,35 m`, Perfil `2,6 m`, Costas, Bem de Perto):** [ficha-cavalaria-eso-4-angulos.png](./ficha-cavalaria-eso-4-angulos.png)
+## 1. Pranchas de Referência e Ativo 3D (4 Ângulos + Luz Neutra 5.500 K)
+- **Prancha Conceitual 4 Ângulos (Cavalaria Montada `2,35 m`):** [ficha-cavalaria-eso-4-angulos.png](./ficha-cavalaria-eso-4-angulos.png)
+- **Prancha 3D Real em Cycles — Soldado / Guerreiro *Ẹṣọ́* (4 Ângulos + Rig 53 Ossos):** [ficha-soldado-eso-cycles.png](./ficha-soldado-eso-cycles.png)
+- **Ativo 3D Reutilizável (`.blend` parametrizável por `variant` para tropas sem clones):** [soldado_eso_oyo.blend](../../assets_3d/soldado_eso_oyo.blend) (`blender/character_oyo.py → build_eso_soldier(variant=0..4)`)
 
 ---
 

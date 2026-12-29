@@ -4,6 +4,8 @@ analysis/ref_tutorial/
 analysis/frames/*/sample_*.jpg
 output/
 fichas/*/.tmp_*/
+assets_3d/mpfb2/
+blender/__pycache__/
 *.part.mp4
 .DS_Store
 Thumbs.db

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animatic Three.js — Cena 01: As Ruínas de Ọ̀yọ́-Ilé (18s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #261b16; font-family: "Consolas", monospace; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    .hud {
+      position: fixed; top: 14px; left: 18px; right: 18px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      color: #f2cfa8; font-size: 13px; font-weight: 700; text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+    }
+    .bottom {
+      position: fixed; bottom: 14px; left: 18px; right: 18px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      color: #efe6dc; font-size: 12px; background: rgba(20,14,12,0.78);
+      padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(242,207,168,0.38);
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div class="hud">
+    <span>ANIMATIC CENA 01 • Ọ̀YỌ́-ILÉ (RUÍNAS) • ESTILO.MD</span>
+    <span id="camInfo">LENTE: 35mm</span>
+  </div>
+  <div class="bottom">
+    <span id="beatInfo">PLANO 1 (0–5,5s): SAVANA E MATO ALTO</span>
+    <span id="timeInfo">00.00s / 18.00s</span>
+  </div>
+
+  <script type="module">
+    /**
+     * Consulta o estilo.md antes de criar.
+     * Fonte única da câmera para a Cena 01 (0s -> 18s @ 24fps = 432 frames):
+     * - Plano 1 (0.0-5.5s): 35mm, rente ao capim alto, push-in lento 4.8m rumo à muralha Odì
+     * - Plano 2 (5.5-11.5s): Corte seco -> 65mm, close travelling lento nas raízes gigantes e barro vermelho
+     * - Plano 3 (11.5-18.0s): Corte seco -> 35mm, sobrevoo aéreo ascendente revelando Ọ̀yọ́-Ilé e Òkè Ajaka
+     * Conversão exata Three.js (Y-up) -> Blender (Z-up): pos_blender = [x, -z, y]
+     */
+    import * as THREE from 'three';
+
+    const params = new URLSearchParams(window.location.search);
+    const DURATION = Number(params.get('duration') || 18);
+    const IS_RENDER_MODE = params.get('render') === '1';
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const smooth = (e0, e1, x) => {
+      const t = clamp01((x - e0) / (e1 - e0));
+      return t * t * (3 - 2 * t);
+    };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    window.getCameraState = function getCameraState(t) {
+      const time = Math.max(0, Math.min(DURATION, t));
+      let posThree, tgtThree, focalMm, fovDeg, shot, cut;
+
+      if (time < 5.5) {
+        // PLANO 1 (0-5.5s): Savana baixa -> avança 4.8m em direção à muralha principal (z_three = 0 / y_bl = 0)
+        const p = smooth(0.0, 5.5, time);
+        posThree = [lerp(-1.2, 0.2, p), lerp(0.95, 1.55, p), lerp(18.5, 13.7, p)];
+        tgtThree = [0.0, lerp(1.9, 2.35, p), 0.0];
+        focalMm = 35.0;
+        fovDeg = 37.8;
+        shot = 'shot_01_savannah_approach';
+        cut = false;
+      } else if (time < 11.5) {
+        // PLANO 2 (5.5-11.5s): Corte seco -> Close-up 65mm nas raízes gigantes e muralha laterítica rachada
+        const lt = time - 5.5;
+        const p = smooth(0.0, 6.0, lt);
+        posThree = [lerp(-3.2, -0.6, p), lerp(1.45, 2.15, p), lerp(6.8, 5.7, p)];
+        tgtThree = [lerp(-0.4, 0.5, p), lerp(1.85, 2.25, p), 0.4];
+        focalMm = 65.0;
+        fovDeg = 22.6;
+        shot = 'shot_02_roots_laterite_closeup';
+        cut = lt < 0.05;
+      } else {
+        // PLANO 3 (11.5-18.0s): Corte seco -> Sobrevoo aéreo revelando Ọ̀yọ́-Ilé inteira + colinas Òkè Ajaka
+        const lt = time - 11.5;
+        const p = smooth(0.0, 6.5, lt);
+        posThree = [lerp(-14.0, -5.5, p), lerp(7.8, 15.8, p), lerp(38.0, 25.5, p)];
+        tgtThree = [lerp(0.0, 2.5, p), lerp(2.2, 3.6, p), lerp(-12.0, -24.0, p)];
+        focalMm = 35.0;
+        fovDeg = 37.8;
+        shot = 'shot_03_oyo_ile_aerial_reveal';
+        cut = lt < 0.05;
+      }
+
+      const toBl = (v) => [Number(v[0].toFixed(4)), Number((-v[2]).toFixed(4)), Number(v[1].toFixed(4))];
+      return {
+        t: Number(time.toFixed(4)),
+        shot,
+        cut,
+        pos_three: posThree.map((v) => Number(v.toFixed(4))),
+        target_three: tgtThree.map((v) => Number(v.toFixed(4))),
+        pos_blender: toBl(posThree),
+        target_blender: toBl(tgtThree),
+        fov_deg: fovDeg,
+        focal_mm: focalMm,
+        roll_deg: 0.0,
+      };
+    };
+
+    // Bloqueio leve (Animatic Three.js em blocos terracota/laranja/cinza)
+    const W = window.innerWidth, H = window.innerHeight;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H);
+    document.body.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#4a5d6e');
+    scene.fog = new THREE.FogExp2('#6e6257', 0.009);
+    scene.add(new THREE.HemisphereLight('#c8d4de', '#3a2319', 1.0));
+    const sun = new THREE.DirectionalLight('#f2cfa8', 2.2);
+    sun.position.set(55, 28, 45);
+    scene.add(sun);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(240, 240),
+      new THREE.MeshStandardMaterial({ color: '#7a442e', roughness: 0.95 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    scene.add(ground);
+
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#b85d38', roughness: 0.85 });
+    const ruinMat = new THREE.MeshStandardMaterial({ color: '#8f4729', roughness: 0.9 });
+    const rootMat = new THREE.MeshStandardMaterial({ color: '#453122', roughness: 0.9 });
+    const hillMat = new THREE.MeshStandardMaterial({ color: '#5c5855', roughness: 0.95 });
+
+    // Muralha frontal principal (z_three = 0)
+    const mainWall = new THREE.Mesh(new THREE.BoxGeometry(16, 4.2, 2.4), wallMat);
+    mainWall.position.set(0, 2.1, 0);
+    scene.add(mainWall);
+
+    // Bloco de raízes sobre a muralha frontal
+    const rootBlock = new THREE.Mesh(new THREE.ConeGeometry(2.6, 4.4, 7), rootMat);
+    rootBlock.position.set(0.2, 2.2, 0.7);
+    scene.add(rootBlock);
+
+    // Muralhas concêntricas + complexo interno do Ààfin arruinado (-Z em Three = +Y em Blender!)
+    for (const [x, y, z, sx, sy, sz] of [
+      [-18, 1.8, -6, 14, 3.6, 2.2],
+      [18, 1.7, -5, 14, 3.4, 2.2],
+      [0, 1.6, -24, 26, 3.2, 2.0],
+      [-14, 1.5, -18, 2.2, 3.0, 16],
+      [14, 1.5, -18, 2.2, 3.0, 16],
+      [0, 2.2, -16, 12, 4.4, 6],
+    ]) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), ruinMat);
+      b.position.set(x, y, z);
+      scene.add(b);
+    }
+
+    // Colinas de granito Òkè Ajaka ao fundo
+    for (const [x, z, rx, ry, rz] of [
+      [0, -68, 24, 18, 14],
+      [-32, -62, 18, 13, 12],
+      [30, -64, 20, 14, 13],
+    ]) {
+      const h = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 1), hillMat);
+      h.scale.set(rx, ry, rz);
+      h.position.set(x, ry * 0.45, z);
+      scene.add(h);
+    }
+
+    const cam = new THREE.PerspectiveCamera(37.8, W / H, 0.1, 400);
+    const camInfo = document.getElementById('camInfo');
+    const beatInfo = document.getElementById('beatInfo');
+    const timeInfo = document.getElementById('timeInfo');
+
+    window.renderFrame = function renderFrame(t) {
+      const st = window.getCameraState(t);
+      cam.fov = st.fov_deg;
+      cam.updateProjectionMatrix();
+      cam.position.set(...st.pos_three);
+      cam.lookAt(...st.target_three);
+      camInfo.textContent = `LENTE: ${st.focal_mm}mm | POS: (${st.pos_three.join(', ')})`;
+      beatInfo.textContent = st.shot;
+      timeInfo.textContent = `${st.t.toFixed(2).padStart(5, '0')}s / ${DURATION.toFixed(2)}s`;
+      renderer.render(scene, cam);
+    };
+
+    window.renderFrame(0);
+    window.READY = true;
+    if (!IS_RENDER_MODE) {
+      const t0 = performance.now();
+      const tick = (now) => {
+        window.renderFrame(((now - t0) / 1000) % DURATION);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>

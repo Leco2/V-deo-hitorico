@@ -5,8 +5,10 @@
 
 ---
 
-## 1. Prancha de Referência (4 Ângulos + Luz Neutra 5.500 K)
-- **Prancha 4 Ângulos (Frente `1,84 m`, Lateral, Costas, Bem de Perto):** [ficha-sango-4-angulos.png](./ficha-sango-4-angulos.png)
+## 1. Pranchas de Referência e Ativo 3D (4 Ângulos + Luz Neutra 5.500 K)
+- **Prancha Conceitual 4 Ângulos (Referência de Lookdev):** [ficha-sango-4-angulos.png](./ficha-sango-4-angulos.png)
+- **Prancha 3D Real em Cycles (4 Ângulos + Rig 53 Ossos MPFB2):** [ficha-sango-cycles.png](./ficha-sango-cycles.png)
+- **Ativo 3D Reutilizável (`.blend` pronto para cenas):** [alaafin_sango.blend](../../assets_3d/alaafin_sango.blend) (`blender/character_oyo.py → build_alaafin_sango()`)
 - **Relíquia 3D Cycles (*Oṣé Ṣàngó*):** [ficha-paisagem-reliquias-cycles.png](../oyo_ile/ficha-paisagem-reliquias-cycles.png) (`blender/assets_oyo.py → build_ose_sango()`)
 
 ---

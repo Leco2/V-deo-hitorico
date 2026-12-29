@@ -15,6 +15,7 @@ from materials_oyo import (
     make_antique_book_materials,
     make_carved_iroko_wood_material,
     make_forged_iron_material,
+    make_gnarled_root_bark_material,
     make_granite_hill_material,
     make_laterite_mud_material,
     make_savannah_earth_material,
@@ -166,31 +167,114 @@ def build_aafin_portico(location=(0, 0, 0)):
     return root
 
 
-def build_ruined_odi_wall(location=(0, 0, 0)):
-    """Muralha defensiva laterítica Odì de Ọ̀yọ́-Ilé em ruínas, tomada por raízes gigantes e capim alto."""
-    root = bpy.data.objects.new("OdiRuinedWall", None)
+def _build_gnarled_root_mesh(name, ctrl_pts, r_segs=14, subdiv_len=5, seed=0):
+    """Constrói uma raiz orgânica retorcida e nodosa (com casca esculpida em geometria real, zero tubo liso!)."""
+    # Interpolação Catmull-Rom suave ao longo dos pontos (x, y, z, rad)
+    samples = []
+    n = len(ctrl_pts)
+    for i in range(n - 1):
+        p0 = ctrl_pts[max(0, i - 1)]
+        p1 = ctrl_pts[i]
+        p2 = ctrl_pts[i + 1]
+        p3 = ctrl_pts[min(n - 1, i + 2)]
+        steps = subdiv_len if i < n - 2 else subdiv_len + 1
+        for s in range(steps):
+            t = s / subdiv_len
+            t2 = t * t
+            t3 = t2 * t
+            coords = []
+            for k in range(4):
+                v = 0.5 * (
+                    (2.0 * p1[k])
+                    + (-p0[k] + p2[k]) * t
+                    + (2.0 * p0[k] - 5.0 * p1[k] + 4.0 * p2[k] - p3[k]) * t2
+                    + (-p0[k] + 3.0 * p1[k] - 3.0 * p2[k] + p3[k]) * t3
+                )
+                coords.append(v)
+            # Torção orgânica sutil no trajeto da raiz
+            wiggle = math.sin((i + t) * 4.5 + seed * 1.7) * 0.045 * coords[3]
+            samples.append((Vector((coords[0] + wiggle, coords[1] - abs(wiggle) * 0.4, coords[2])), max(0.012, coords[3])))
+
+    bm = bmesh.new()
+    rings = []
+    u_prev = None
+    for si, (pt, rad) in enumerate(samples):
+        if si == 0:
+            tang = (samples[1][0] - pt).normalized()
+        elif si == len(samples) - 1:
+            tang = (pt - samples[-2][0]).normalized()
+        else:
+            tang = (samples[si + 1][0] - samples[si - 1][0]).normalized()
+        # Transporte paralelo contínuo (ZERO torção/pinch de 90° em raízes verticais!)
+        if u_prev is None:
+            ref = Vector((0, 1, 0)) if abs(tang.y) < 0.85 else Vector((1, 0, 0))
+            u_ax = tang.cross(ref).normalized()
+        else:
+            u_proj = u_prev - tang * u_prev.dot(tang)
+            u_ax = u_proj.normalized() if u_proj.length > 1e-4 else u_prev
+        u_prev = u_ax
+        v_ax = tang.cross(u_ax).normalized()
+        ring = []
+        for ri in range(r_segs):
+            a = (ri / r_segs) * math.pi * 2.0
+            # Cristas longitudinais suaves de raiz de figueira (sem quinas artificiais)
+            flute = (
+                1.0
+                + 0.14 * math.sin(a * 4.0 + si * 0.25 + seed)
+                + 0.08 * math.cos(a * 6.0 - si * 0.35)
+                + 0.06 * math.sin(si * 0.65 + seed * 2.1)
+            )
+            r_here = rad * flute
+            pos = pt + (u_ax * math.cos(a) + v_ax * math.sin(a)) * r_here
+            ring.append(bm.verts.new(pos))
+        rings.append(ring)
+
+    for si in range(len(rings) - 1):
+        for ri in range(r_segs):
+            rn = (ri + 1) % r_segs
+            bm.faces.new((rings[si][ri], rings[si][rn], rings[si + 1][rn], rings[si + 1][ri]))
+    bm.faces.new(rings[0][::-1])
+    bm.faces.new(rings[-1])
+
+    m = bpy.data.meshes.new(name)
+    bm.to_mesh(m)
+    bm.free()
+    for p in m.polygons:
+        p.use_smooth = True
+    return m
+
+
+def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
+    """Muralha defensiva laterítica Odì de Ọ̀yọ́-Ilé em ruínas, com variação orgânica por `seed`."""
+    root = bpy.data.objects.new(f"OdiRuinedWall_{seed}", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = Vector(location)
 
-    mud_ruin = make_laterite_mud_material("OdiLateriteRuined", ruined=True)
-    root_wood = make_carved_iroko_wood_material("GiantRootsWood", polished_patina=False)
-    grass_mat = make_thatch_or_grass_material("SavannahTallGrass", dry=True)
+    mud_ruin = make_laterite_mud_material(f"OdiLateriteRuined_{seed}", ruined=True)
+    root_bark = make_gnarled_root_bark_material(f"GiantRootsBark_{seed}")
+    grass_mat = make_thatch_or_grass_material(f"SavannahTallGrass_{seed}", dry=True)
 
-    # Muralha trapezoidal erodida (14 m comprimento, 2,6 m base, até 4,8 m altura com brechas naturais)
-    nx, nz = 48, 22
+    # Muralha trapezoidal erodida (14 m comprimento, 2,6 m base, até 4,8 m altura com brechas únicas por seed!)
+    nx, nz = 56, 24
     verts = []
     faces = []
+    b1_pos = 0.68 if seed == 0 else (0.25 + ((seed * 37) % 55) * 0.01)
+    b2_pos = 0.22 if seed == 0 else (0.18 + ((seed * 53) % 62) * 0.01)
     for iz in range(nz + 1):
         fz = iz / nz
         for ix in range(nx + 1):
             fx = ix / nx
             x = (fx - 0.5) * 14.0
-            # Brecha natural de desabamento no terço direito e desgaste irregular no topo
-            breach = 1.0 - 0.55 * math.exp(-((fx - 0.68) / 0.14) ** 2) - 0.25 * math.exp(-((fx - 0.22) / 0.12) ** 2)
-            max_h = (4.6 * breach) + math.sin(x * 1.1) * 0.28 + math.cos(x * 2.7) * 0.14
+            breach = (
+                1.0
+                - (0.54 if seed == 0 else 0.42 + (seed % 3) * 0.14) * math.exp(-((fx - b1_pos) / 0.14) ** 2)
+                - 0.26 * math.exp(-((fx - b2_pos) / 0.13) ** 2)
+            )
+            max_h = (4.55 * breach) + math.sin(x * 1.15 + seed * 1.9) * 0.30 + math.cos(x * 2.8 - seed) * 0.16
             z = fz * max_h
-            half_thick = (1.35 * (1.0 - fz * 0.52)) + math.sin(x * 0.8 + z * 1.2) * 0.12
-            # Face frontal (-Y) e traseira (+Y)
+            # Camadas/sulcos horizontais sutis de adobe + erosão vertical na superfície
+            course_bump = math.sin(z * 5.8 + x * 0.35) * 0.045
+            half_thick = (1.35 * (1.0 - fz * 0.52)) + math.sin(x * 0.85 + z * 1.2 + seed) * 0.14 + course_bump
             verts.append((x, -half_thick, z))
             verts.append((x, half_thick, z))
 
@@ -199,86 +283,86 @@ def build_ruined_odi_wall(location=(0, 0, 0)):
 
     for iz in range(nz):
         for ix in range(nx):
-            # Frente
             faces.append((idx_f(iz, ix), idx_f(iz, ix + 1), idx_f(iz + 1, ix + 1), idx_f(iz + 1, ix)))
-            # Trás
             faces.append((idx_b(iz, ix), idx_b(iz + 1, ix), idx_b(iz + 1, ix + 1), idx_b(iz, ix + 1)))
-    # Crista superior
     for ix in range(nx):
         faces.append((idx_f(nz, ix), idx_f(nz, ix + 1), idx_b(nz, ix + 1), idx_b(nz, ix)))
 
-    wm = bpy.data.meshes.new("OdiWallMesh")
+    wm = bpy.data.meshes.new(f"OdiWallMesh_{seed}")
     wm.from_pydata(verts, [], faces)
     wm.update()
-    wall = _link("OdiWallBody", wm, parent=root, mat=mud_ruin)
+    wall = _link(f"OdiWallBody_{seed}", wm, parent=root, mat=mud_ruin)
     _smooth(wall, subdiv=1)
 
-    # Raízes gigantes ramificadas saindo de um tronco partido no topo e afinando até o solo!
-    root_branches = [
-        [(0.2, 0.0, 4.3, 1.0, 0.48), (-0.4, -0.7, 3.4, 1.0, 0.26), (-1.4, -1.2, 2.1, 1.0, 0.16), (-2.5, -1.65, 0.8, 1.0, 0.09), (-3.8, -2.5, 0.03, 1.0, 0.02)],
-        [(0.2, 0.0, 4.3, 1.0, 0.45), (0.9, -0.8, 3.3, 1.0, 0.24), (1.8, -1.25, 1.9, 1.0, 0.15), (2.7, -1.7, 0.65, 1.0, 0.08), (3.6, -2.6, 0.03, 1.0, 0.02)],
-        [(0.2, 0.0, 4.3, 1.0, 0.38), (0.0, -0.9, 3.1, 1.0, 0.20), (-0.3, -1.3, 1.7, 1.0, 0.12), (0.4, -1.65, 0.5, 1.0, 0.06), (0.8, -2.8, 0.02, 1.0, 0.015)],
-        [(0.2, 0.0, 4.3, 1.0, 0.34), (-1.2, -0.4, 3.5, 1.0, 0.18), (-2.6, -0.9, 2.4, 1.0, 0.11), (-4.1, -1.35, 0.9, 1.0, 0.06), (-5.4, -2.1, 0.02, 1.0, 0.015)],
-        [(0.2, 0.0, 4.3, 1.0, 0.32), (1.6, -0.3, 3.2, 1.0, 0.16), (3.0, -0.9, 1.8, 1.0, 0.09), (4.2, -1.6, 0.5, 1.0, 0.045), (5.0, -2.3, 0.02, 1.0, 0.012)],
-        [(-1.4, -1.2, 2.1, 1.0, 0.14), (-1.1, -1.45, 1.2, 1.0, 0.08), (-0.7, -1.8, 0.4, 1.0, 0.04), (-0.9, -2.6, 0.02, 1.0, 0.01)],
-        [(1.8, -1.25, 1.9, 1.0, 0.13), (1.3, -1.5, 1.0, 1.0, 0.07), (1.9, -1.9, 0.35, 1.0, 0.035), (2.2, -2.7, 0.02, 1.0, 0.01)],
-    ]
-    for r_idx, pts in enumerate(root_branches):
-        curve = bpy.data.curves.new(f"GiantRoot_{r_idx}", type="CURVE")
-        curve.dimensions = "3D"
-        curve.bevel_depth = 1.0
-        curve.bevel_resolution = 5
-        curve.use_fill_caps = True
-        sp = curve.splines.new("NURBS")
-        sp.points.add(len(pts) - 1)
-        for pi, (px, py, pz, pw, rad) in enumerate(pts):
-            sp.points[pi].co = (px, py, pz, pw)
-            sp.points[pi].radius = rad
-        sp.use_endpoint_u = True
-        robj = bpy.data.objects.new(f"GiantRoot_{r_idx}", curve)
-        bpy.context.scene.collection.objects.link(robj)
-        robj.parent = root
-        robj.data.materials.append(root_wood)
+    # Raízes gigantes retorcidas + gavinhas secundárias (SOMENTE na muralha principal ou onde solicitado!)
+    if with_roots:
+        # Tronco antigo partido abraçando o topo da muralha + 11 raízes principais e secundárias sinuosas!
+        root_paths = [
+            # Tronco partido retorcido emergindo do topo da muralha
+            [(0.15, 0.05, 5.55, 0.24), (0.28, -0.02, 4.95, 0.34), (0.20, -0.10, 4.35, 0.44), (0.12, -0.45, 3.80, 0.36)],
+            # Raiz mestra esquerda descendo em S sobre o barro rachado
+            [(0.15, -0.25, 4.25, 0.34), (-0.45, -0.82, 3.45, 0.24), (-1.05, -1.18, 2.55, 0.19), (-1.85, -1.42, 1.55, 0.14), (-2.65, -1.78, 0.65, 0.09), (-3.85, -2.55, 0.02, 0.03)],
+            # Raiz mestra direita serpenteando até os escombros
+            [(0.22, -0.22, 4.22, 0.32), (0.95, -0.85, 3.35, 0.23), (1.45, -1.18, 2.30, 0.18), (2.25, -1.48, 1.30, 0.13), (2.95, -1.85, 0.50, 0.08), (3.85, -2.75, 0.02, 0.025)],
+            # Raiz central frontal (foco do Plano 2 close-up!)
+            [(0.12, -0.45, 3.85, 0.26), (-0.18, -0.98, 3.05, 0.19), (0.22, -1.24, 2.15, 0.15), (-0.12, -1.48, 1.25, 0.11), (0.35, -1.76, 0.45, 0.07), (0.85, -2.65, 0.02, 0.02)],
+            # Ramificações médias agarrando as rachaduras da parede (detalhe rico no Plano 2!)
+            [(-0.45, -0.82, 3.45, 0.15), (-1.35, -0.96, 2.90, 0.11), (-2.55, -1.15, 2.05, 0.08), (-3.75, -1.48, 0.90, 0.055), (-4.95, -2.15, 0.02, 0.018)],
+            [(0.95, -0.85, 3.35, 0.14), (1.85, -0.92, 2.75, 0.10), (2.95, -1.15, 1.75, 0.075), (3.95, -1.55, 0.65, 0.045), (4.85, -2.25, 0.02, 0.016)],
+            [(-1.05, -1.18, 2.55, 0.12), (-0.75, -1.32, 1.85, 0.085), (-1.15, -1.56, 1.05, 0.058), (-0.85, -1.92, 0.35, 0.036), (-1.15, -2.75, 0.02, 0.014)],
+            [(1.45, -1.18, 2.30, 0.11), (0.98, -1.38, 1.62, 0.078), (1.28, -1.62, 0.85, 0.050), (1.75, -2.05, 0.28, 0.032), (2.15, -2.80, 0.02, 0.014)],
+            # Gavinhas finas superficiais cruzando o close-up (Plano 2!)
+            [(-0.18, -0.98, 3.05, 0.065), (0.48, -1.16, 2.55, 0.048), (0.82, -1.35, 1.85, 0.034), (0.55, -1.62, 0.95, 0.022), (0.20, -2.10, 0.08, 0.012)],
+            [(0.22, -1.24, 2.15, 0.058), (-0.42, -1.38, 1.65, 0.042), (-0.58, -1.64, 0.92, 0.028), (-0.25, -2.05, 0.18, 0.014)],
+            [(-1.85, -1.42, 1.55, 0.068), (-2.25, -1.58, 0.95, 0.044), (-1.95, -1.98, 0.25, 0.024), (-2.35, -2.85, 0.02, 0.012)],
+        ]
+        for r_idx, pts in enumerate(root_paths):
+            rm = _build_gnarled_root_mesh(f"GiantRoot_{seed}_{r_idx}", pts, r_segs=16, subdiv_len=6, seed=seed * 17 + r_idx)
+            robj = _link(f"GiantRoot_{seed}_{r_idx}", rm, parent=root, mat=root_bark)
+            _smooth(robj, subdiv=1)
 
-    # Blocos caídos / escombros de laterita na base da ruína
-    for rb in range(16):
+    # Blocos caídos / escombros de laterita na base da ruína (com variedade angular!)
+    for rb in range(18):
         bm_rb = bmesh.new()
-        bmesh.ops.create_icosphere(bm_rb, subdivisions=2, radius=0.25 + (rb % 4) * 0.14)
+        bmesh.ops.create_icosphere(bm_rb, subdivisions=2, radius=0.22 + ((rb + seed) % 4) * 0.13)
         for v in bm_rb.verts:
-            v.co = Vector((v.co.x * 1.3, v.co.y * 1.1, v.co.z * 0.65))
-        rm_b = bpy.data.meshes.new(f"Rubble_{rb}")
+            jit = 1.0 + 0.22 * math.sin(v.co.x * 7.0 + rb + seed) * math.cos(v.co.y * 6.0)
+            v.co = Vector((v.co.x * 1.35 * jit, v.co.y * 1.10 * jit, v.co.z * 0.62 * jit))
+        rm_b = bpy.data.meshes.new(f"Rubble_{seed}_{rb}")
         bm_rb.to_mesh(rm_b)
         bm_rb.free()
-        rx = -5.5 + rb * 0.72 + math.sin(rb * 3.1) * 0.3
-        ry = -1.55 - (rb % 3) * 0.45
-        _link(f"Rubble_{rb}", rm_b, parent=root, mat=mud_ruin, loc=(rx, ry, 0.12), rot=(0.2 * rb, 0.1 * rb, rb))
+        for p in rm_b.polygons:
+            p.use_smooth = True
+        rx = -5.8 + rb * 0.68 + math.sin(rb * 3.1 + seed) * 0.35
+        ry = -1.48 - ((rb + seed) % 4) * 0.38
+        _link(f"Rubble_{seed}_{rb}", rm_b, parent=root, mat=mud_ruin, loc=(rx, ry, 0.10), rot=(0.25 * rb, 0.15 * rb, rb + seed))
 
-    # Touceiras densas e curvas de capim alto da savana (em vez de triângulos isolados!)
+    # Touceiras densas e curvas de capim alto na base da muralha
     bm_g = bmesh.new()
-    for tuft in range(55):
-        tx = -6.5 + (tuft / 54.0) * 13.0 + math.sin(tuft * 4.3) * 0.35
-        ty = -1.55 - ((tuft * 29) % 18) * 0.11
+    for tuft in range(72):
+        tx = -6.6 + (tuft / 71.0) * 13.2 + math.sin(tuft * 4.3 + seed) * 0.42
+        ty = -1.45 - ((tuft * 29 + seed * 11) % 22) * 0.11
         for blade in range(14):
-            ang = (blade / 14.0) * math.pi * 2.0 + tuft * 0.4
-            h = 0.65 + ((tuft * 7 + blade * 11) % 9) * 0.095
-            lean = 0.25 + (blade % 4) * 0.11
-            bx = tx + math.cos(ang) * 0.14
-            by = ty + math.sin(ang) * 0.14
+            ang = (blade / 14.0) * math.pi * 2.0 + tuft * 0.4 + seed
+            h = 0.58 + ((tuft * 7 + blade * 11 + seed * 3) % 10) * 0.10
+            lean = 0.26 + (blade % 4) * 0.12
+            bx = tx + math.cos(ang) * 0.15
+            by = ty + math.sin(ang) * 0.15
             dx = math.cos(ang) * lean
             dy = math.sin(ang) * lean
-            px = -math.sin(ang) * 0.025
-            py = math.cos(ang) * 0.025
-            v0 = bm_g.verts.new((bx - px, by - py, 0.0))
-            v1 = bm_g.verts.new((bx + px, by + py, 0.0))
-            v2 = bm_g.verts.new((bx + dx * 0.55 + px * 0.5, by + dy * 0.55 + py * 0.5, h * 0.58))
-            v3 = bm_g.verts.new((bx + dx * 0.55 - px * 0.5, by + dy * 0.55 - py * 0.5, h * 0.58))
+            px = -math.sin(ang) * 0.020
+            py = math.cos(ang) * 0.020
+            v0 = bm_g.verts.new((bx - px, by - py, -0.04))
+            v1 = bm_g.verts.new((bx + px, by + py, -0.04))
+            v2 = bm_g.verts.new((bx + dx * 0.52 + px * 0.45, by + dy * 0.52 + py * 0.45, h * 0.60))
+            v3 = bm_g.verts.new((bx + dx * 0.52 - px * 0.45, by + dy * 0.52 - py * 0.45, h * 0.60))
             v4 = bm_g.verts.new((bx + dx, by + dy, h))
             bm_g.faces.new((v0, v1, v2, v3))
             bm_g.faces.new((v3, v2, v4))
-    gm = bpy.data.meshes.new("SavannahGrassTufts")
+    gm = bpy.data.meshes.new(f"SavannahGrassTufts_{seed}")
     bm_g.to_mesh(gm)
     bm_g.free()
-    _link("SavannahGrassTufts", gm, parent=root, mat=grass_mat)
+    _link(f"SavannahGrassTufts_{seed}", gm, parent=root, mat=grass_mat)
 
     return root
 
