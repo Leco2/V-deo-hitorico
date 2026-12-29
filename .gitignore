@@ -5,6 +5,9 @@ analysis/frames/*/sample_*.jpg
 output/
 fichas/*/.tmp_*/
 assets_3d/mpfb2/
+assets_3d/mpfb2_skins/
+assets_3d/polyhaven/
+*.blend1
 blender/__pycache__/
 *.part.mp4
 .DS_Store

@@ -46,21 +46,20 @@ def add_neutral_floor():
 
 
 def setup_portrait_neutral_lights(scene):
-    """Luz neutra 5500K calibrada para escala humana (1,8 m — bem mais próxima que a da criatura de 40 m!)."""
+    """Iluminação esculpida de lookdev (Key lateral 3:1 + Rim de contraluz) — revela poros, cicatrizes Àbàjà e pelos 3D!"""
     nt = scene.world.node_tree
     bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
-    bg.inputs["Color"].default_value = (0.22, 0.23, 0.24, 1.0)
-    bg.inputs["Strength"].default_value = 0.72
+    bg.inputs["Color"].default_value = (0.11, 0.11, 0.115, 1.0)
+    bg.inputs["Strength"].default_value = 0.42
 
-    # Remove luzes antigas de escala 40m e coloca softboxes de estúdio humano 5500K
     for o in list(bpy.data.objects):
         if o.type == "LIGHT":
             bpy.data.objects.remove(o, do_unlink=True)
 
-    def add_softbox(name, loc, target, energy, sx, sy):
+    def add_softbox(name, loc, target, energy, color, sx, sy):
         ld = bpy.data.lights.new(name, type="AREA")
         ld.energy = energy
-        ld.color = (1.0, 1.0, 1.0)
+        ld.color = color
         ld.shape = "RECTANGLE"
         ld.size = sx
         ld.size_y = sy
@@ -69,9 +68,12 @@ def setup_portrait_neutral_lights(scene):
         obj.location = Vector(loc)
         obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
 
-    add_softbox("HumanKey5500K", (2.6, -2.8, 2.4), (0, 0, 1.15), 320.0, 2.2, 2.4)
-    add_softbox("HumanFill5500K", (-2.8, -2.2, 1.8), (0, 0, 1.10), 185.0, 2.6, 2.4)
-    add_softbox("HumanRim5500K", (0.2, 2.8, 2.2), (0, 0, 1.25), 140.0, 2.4, 1.8)
+    # Key rasante lateral 48° (~4.800K) para esculpir cicatrizes, músculos, dobras de tecido e pelos!
+    add_softbox("HumanKeySculpt", (3.1, -2.1, 2.3), (0, 0, 1.25), 340.0, (1.0, 0.94, 0.87), 1.3, 1.8)
+    # Fill frio sutil (razão ~3.5:1 — sem lavar o rosto!)
+    add_softbox("HumanFillCool", (-3.2, -2.0, 1.7), (0, 0, 1.15), 95.0, (0.82, 0.90, 1.0), 2.4, 2.2)
+    # Rim light forte de contraluz para acender os pelos 3D das peles animais e recortar silhueta!
+    add_softbox("HumanRimFur", (-0.8, 2.7, 2.4), (0, 0, 1.30), 280.0, (1.0, 0.90, 0.78), 1.8, 1.8)
 
 
 def compose_2x2(paths, w, h, out_path):
@@ -110,14 +112,15 @@ def main():
     if args.char == "sango":
         build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle")
         target_mid = (0.0, 0.0, 0.94)
-        close_loc = (0.18, -1.18, 1.66)
-        close_tgt = (0.0, 0.0, 1.59)
+        # Retrato 3/4 completo (olhos, sobrancelhas, cicatrizes Àbàjà, tranças, colares Ìlẹ̀kẹ̀ e pelugem de leopardo!)
+        close_loc = (0.36, -1.16, 1.66)
+        close_tgt = (0.0, -0.02, 1.60)
         dist = 4.25
     else:
         build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrior_stand")
         target_mid = (0.0, 0.0, 1.48)
-        close_loc = (0.22, -1.24, 1.62)
-        close_tgt = (0.0, 0.0, 1.54)
+        close_loc = (0.36, -1.18, 1.63)
+        close_tgt = (0.0, -0.02, 1.56)
         dist = 6.10
 
     cam_data = bpy.data.cameras.new("CharCam")
@@ -135,7 +138,7 @@ def main():
         {"loc": (0.0, -dist, target_mid[2]), "target": target_mid, "focal": 55.0},       # 1. Frente
         {"loc": (dist, 0.0, target_mid[2]), "target": target_mid, "focal": 55.0},        # 2. Lateral
         {"loc": (0.0, dist, target_mid[2]), "target": target_mid, "focal": 55.0},        # 3. Costas
-        {"loc": close_loc, "target": close_tgt, "focal": 85.0},                          # 4. Bem de perto
+        {"loc": close_loc, "target": close_tgt, "focal": 72.0},                          # 4. Retrato 3/4 completo
     ]
 
     paths = []

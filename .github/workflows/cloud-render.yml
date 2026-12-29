@@ -76,6 +76,28 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
 
+      - name: Cache e download dos ativos fotogramétricos 2K (Poly Haven CC0)
+        uses: actions/cache@v4
+        id: cache-polyhaven
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+
+      - name: Baixar pacote Poly Haven se não estiver em cache
+        if: steps.cache-polyhaven.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+
+      - name: Cache e download de peles humanas CC0 (MakeHuman)
+        uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+
+      - name: Baixar pacote de peles humanas se não estiver em cache
+        if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+
       - name: Executar Blender Cycles (${{ inputs.mode }})
         run: |
           if [ "${{ inputs.mode }}" = "still-low" ]; then
@@ -168,6 +190,28 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
+
+      - name: Cache dos ativos fotogramétricos 2K (Poly Haven CC0)
+        uses: actions/cache@v4
+        id: cache-polyhaven
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+
+      - name: Baixar pacote Poly Haven se não estiver em cache
+        if: steps.cache-polyhaven.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+
+      - name: Cache e download de peles humanas CC0 (MakeHuman)
+        uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+
+      - name: Baixar pacote de peles humanas se não estiver em cache
+        if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
 
       - name: Renderizar somente esta parte no Blender Cycles (até 3 tentativas)
         run: |

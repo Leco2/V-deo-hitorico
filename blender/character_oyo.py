@@ -28,6 +28,15 @@ from materials_oyo import (
     make_carved_iroko_wood_material,
     make_forged_iron_material,
 )
+from polyhaven_oyo import (
+    PH_ROOT,
+    _load_image,
+    make_scratched_metal_ph_material,
+    make_weathered_wood_ph_material,
+    make_worn_leather_ph_material,
+    make_woven_cloth_ph_material,
+    polyhaven_ready,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 MPFB_DATA = PROJECT_ROOT / "assets_3d" / "mpfb2" / "mpfb2-2.0.18" / "src" / "mpfb" / "data"
@@ -45,75 +54,81 @@ def _new_mat(name):
 
 
 def make_aso_oke_material(name="AsoOkeRoyalCycles"):
-    """Tecido Aṣọ Òkè tecido em tear manual usando UV (listras verticais limpas em 360°!)."""
+    """Tecido Aṣọ Òkè tecido em tear manual: listras reais + Normal/Roughness 2K de `rough_linen`."""
     mat, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
 
-    # Listras tecidas verticais seguindo UV.X (envoltório cilíndrico contínuo!)
     stripes = nt.nodes.new("ShaderNodeTexWave")
     stripes.wave_type = "BANDS"
     stripes.bands_direction = "X"
     stripes.inputs["Scale"].default_value = 18.0
-    stripes.inputs["Distortion"].default_value = 0.25
+    stripes.inputs["Distortion"].default_value = 0.30
     stripes.inputs["Detail"].default_value = 2.0
     nt.links.new(tc.outputs["UV"], stripes.inputs["Vector"])
 
-    # Trama fina de algodão grosso (warp & weft em UV)
-    weave_x = nt.nodes.new("ShaderNodeTexWave")
-    weave_x.wave_type = "BANDS"
-    weave_x.bands_direction = "X"
-    weave_x.inputs["Scale"].default_value = 160.0
-    nt.links.new(tc.outputs["UV"], weave_x.inputs["Vector"])
-
-    weave_y = nt.nodes.new("ShaderNodeTexWave")
-    weave_y.wave_type = "BANDS"
-    weave_y.bands_direction = "Y"
-    weave_y.inputs["Scale"].default_value = 160.0
-    nt.links.new(tc.outputs["UV"], weave_y.inputs["Vector"])
-
-    weave = nt.nodes.new("ShaderNodeMath")
-    weave.operation = "MULTIPLY"
-    nt.links.new(weave_x.outputs["Fac"], weave.inputs[0])
-    nt.links.new(weave_y.outputs["Fac"], weave.inputs[1])
-
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.24
-    ramp.color_ramp.elements[0].color = (0.145, 0.022, 0.014, 1.0)  # carmesim-terracota real (#6E2A1E)
-    e1 = ramp.color_ramp.elements.new(0.62)
-    e1.color = (0.042, 0.056, 0.080, 1.0)  # faixa índigo-ardósia (#2F3E4E)
-    ramp.color_ramp.elements[2].position = 0.80
-    ramp.color_ramp.elements[2].color = (0.34, 0.195, 0.068, 1.0)   # listra ocre-ouro (#A67C46)
+    ramp.color_ramp.elements[0].position = 0.28
+    ramp.color_ramp.elements[0].color = (0.145, 0.014, 0.008, 1.0)  # carmim real de Ṣàngó profundo!
+    e1 = ramp.color_ramp.elements.new(0.64)
+    e1.color = (0.018, 0.028, 0.048, 1.0)  # índigo escuro Yorùbá
+    ramp.color_ramp.elements[2].position = 0.86
+    ramp.color_ramp.elements[2].color = (0.28, 0.145, 0.036, 1.0)  # fio ocre-dourado artesanal
     nt.links.new(stripes.outputs["Fac"], ramp.inputs["Fac"])
 
     ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
     ao.samples = 8
-    ao.inputs["Distance"].default_value = 0.22
+    ao.inputs["Distance"].default_value = 0.24
     mix_ao = nt.nodes.new("ShaderNodeMix")
     mix_ao.data_type = "RGBA"
     mix_ao.blend_type = "MULTIPLY"
-    mix_ao.inputs["Factor"].default_value = 0.65
+    mix_ao.inputs["Factor"].default_value = 0.72
     nt.links.new(ramp.outputs["Color"], mix_ao.inputs[6])
     nt.links.new(ao.outputs["AO"], mix_ao.inputs[7])
-    nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
 
-    set_input(bsdf, "Roughness", 0.90)
-    set_input(bsdf, "Sheen Weight", 0.48)
-    set_input(bsdf, "Sheen Roughness", 0.58)
+    linen_man = PH_ROOT / "textures" / "rough_linen" / "manifest.json"
+    if linen_man.exists():
+        maps = json.loads(linen_man.read_text(encoding="utf-8"))
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (7.5, 7.5, 7.5)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        if "Diffuse" in maps:
+            td = nt.nodes.new("ShaderNodeTexImage")
+            td.image = _load_image(PH_ROOT / maps["Diffuse"], "sRGB")
+            nt.links.new(mp.outputs["Vector"], td.inputs["Vector"])
+            m_tx = nt.nodes.new("ShaderNodeMix")
+            m_tx.data_type = "RGBA"
+            m_tx.blend_type = "MULTIPLY"
+            m_tx.inputs["Factor"].default_value = 0.65
+            nt.links.new(mix_ao.outputs[2], m_tx.inputs[6])
+            nt.links.new(td.outputs["Color"], m_tx.inputs[7])
+            nt.links.new(m_tx.outputs[2], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+        set_input(bsdf, "Roughness", 0.94)
+        if "nor_gl" in maps:
+            tn = nt.nodes.new("ShaderNodeTexImage")
+            tn.image = _load_image(PH_ROOT / maps["nor_gl"], "Non-Color")
+            nt.links.new(mp.outputs["Vector"], tn.inputs["Vector"])
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nm.inputs["Strength"].default_value = 1.65
+            nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+            nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    else:
+        nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+        set_input(bsdf, "Roughness", 0.94)
 
-    b = nt.nodes.new("ShaderNodeBump")
-    b.inputs["Strength"].default_value = 0.35
-    b.inputs["Distance"].default_value = 0.002
-    nt.links.new(weave.outputs["Value"], b.inputs["Height"])
-    nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
+    set_input(bsdf, "Specular IOR Level", 0.06)
+    set_input(bsdf, "Coat Weight", 0.0)
+    set_input(bsdf, "Sheen Weight", 0.14)
+    set_input(bsdf, "Sheen Roughness", 0.80)
     return mat
 
 
 def make_quilted_lifidi_material(name="LifidiArmorCycles"):
-    """Armadura acolchoada Lifidi autêntica: canais verticais costurados + algodão rústico + poeira."""
+    """Armadura acolchoada Lifidi: trama grossa 2K real (`hessian_380`) + canais matelassados + poeira de batalha!"""
     mat, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
 
-    # Canais acolchoados verticais de Lifidi (em UV.X — contínuo ao redor do corpo!)
     channels = nt.nodes.new("ShaderNodeTexWave")
     channels.wave_type = "BANDS"
     channels.bands_direction = "X"
@@ -123,7 +138,6 @@ def make_quilted_lifidi_material(name="LifidiArmorCycles"):
     channels.inputs["Detail"].default_value = 2.0
     nt.links.new(tc.outputs["UV"], channels.inputs["Vector"])
 
-    # Costura horizontal sutil (reforço transversal)
     stitch_h = nt.nodes.new("ShaderNodeTexWave")
     stitch_h.wave_type = "BANDS"
     stitch_h.bands_direction = "Y"
@@ -131,24 +145,16 @@ def make_quilted_lifidi_material(name="LifidiArmorCycles"):
     stitch_h.inputs["Distortion"].default_value = 0.35
     nt.links.new(tc.outputs["UV"], stitch_h.inputs["Vector"])
 
-    # Trama grossa de algodão cru
-    fabric_n = nt.nodes.new("ShaderNodeTexNoise")
-    fabric_n.inputs["Scale"].default_value = 120.0
-    fabric_n.inputs["Detail"].default_value = 8.0
-    fabric_n.inputs["Roughness"].default_value = 0.80
-    nt.links.new(tc.outputs["Object"], fabric_n.inputs["Vector"])
-
     dirt = nt.nodes.new("ShaderNodeTexNoise")
     dirt.inputs["Scale"].default_value = 4.5
     dirt.inputs["Detail"].default_value = 8.0
     nt.links.new(tc.outputs["Object"], dirt.inputs["Vector"])
 
-    # Cor: algodão ocre-areia encardido de poeira laterítica (#624F40 -> #856B56)
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position = 0.25
-    ramp.color_ramp.elements[0].color = (0.145, 0.098, 0.056, 1.0)
+    ramp.color_ramp.elements[0].color = (0.095, 0.056, 0.028, 1.0)
     ramp.color_ramp.elements[1].position = 0.78
-    ramp.color_ramp.elements[1].color = (0.285, 0.205, 0.125, 1.0)
+    ramp.color_ramp.elements[1].color = (0.215, 0.138, 0.074, 1.0)
     nt.links.new(dirt.outputs["Fac"], ramp.inputs["Fac"])
 
     ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
@@ -161,16 +167,6 @@ def make_quilted_lifidi_material(name="LifidiArmorCycles"):
     mix_ao.inputs["Factor"].default_value = 0.70
     nt.links.new(ramp.outputs["Color"], mix_ao.inputs[6])
     nt.links.new(ao.outputs["AO"], mix_ao.inputs[7])
-    nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
-
-    set_input(bsdf, "Roughness", 0.92)
-    set_input(bsdf, "Sheen Weight", 0.38)
-
-    # Bump suave em 2 camadas: trama têxtil + canais acolchoados (zero waffle!)
-    b_fab = nt.nodes.new("ShaderNodeBump")
-    b_fab.inputs["Strength"].default_value = 0.28
-    b_fab.inputs["Distance"].default_value = 0.0025
-    nt.links.new(fabric_n.outputs["Fac"], b_fab.inputs["Height"])
 
     quilt_mix = nt.nodes.new("ShaderNodeMath")
     quilt_mix.operation = "MULTIPLY_ADD"
@@ -179,66 +175,200 @@ def make_quilted_lifidi_material(name="LifidiArmorCycles"):
     nt.links.new(stitch_h.outputs["Fac"], quilt_mix.inputs[2])
 
     b_quilt = nt.nodes.new("ShaderNodeBump")
-    b_quilt.inputs["Strength"].default_value = 0.42
+    b_quilt.inputs["Strength"].default_value = 0.45
     b_quilt.inputs["Distance"].default_value = 0.0065
     nt.links.new(quilt_mix.outputs["Value"], b_quilt.inputs["Height"])
-    nt.links.new(b_fab.outputs["Normal"], b_quilt.inputs["Normal"])
+
+    hess_man = PH_ROOT / "textures" / "hessian_380" / "manifest.json"
+    if hess_man.exists():
+        maps = json.loads(hess_man.read_text(encoding="utf-8"))
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (5.5, 5.5, 5.5)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        if "Diffuse" in maps:
+            td = nt.nodes.new("ShaderNodeTexImage")
+            td.image = _load_image(PH_ROOT / maps["Diffuse"], "sRGB")
+            nt.links.new(mp.outputs["Vector"], td.inputs["Vector"])
+            m_tx = nt.nodes.new("ShaderNodeMix")
+            m_tx.data_type = "RGBA"
+            m_tx.blend_type = "MULTIPLY"
+            m_tx.inputs["Factor"].default_value = 0.55
+            nt.links.new(mix_ao.outputs[2], m_tx.inputs[6])
+            nt.links.new(td.outputs["Color"], m_tx.inputs[7])
+            nt.links.new(m_tx.outputs[2], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+        if "nor_gl" in maps:
+            tn = nt.nodes.new("ShaderNodeTexImage")
+            tn.image = _load_image(PH_ROOT / maps["nor_gl"], "Non-Color")
+            nt.links.new(mp.outputs["Vector"], tn.inputs["Vector"])
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nm.inputs["Strength"].default_value = 1.50
+            nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+            nt.links.new(nm.outputs["Normal"], b_quilt.inputs["Normal"])
+    else:
+        nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+
+    set_input(bsdf, "Roughness", 0.96)
+    set_input(bsdf, "Specular IOR Level", 0.06)
+    set_input(bsdf, "Coat Weight", 0.0)
+    set_input(bsdf, "Sheen Weight", 0.14)
+    set_input(bsdf, "Sheen Roughness", 0.80)
     nt.links.new(b_quilt.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
+def make_animal_pelt_material(name="AnimalPeltFurCycles", texture_filename="leopard_pelt_oyo.png"):
+    """Material de pele animal real com padrão de pelagem (Awọ Ẹkùn leopardo ou cabra/antílope) + raiz escura / ponta iluminada para pelos 3D no Cycles!"""
+    mat, nt, bsdf, _ = _new_mat(name)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    tpath = PROJECT_ROOT / "assets_3d" / "textures_custom" / texture_filename
+    if tpath.exists():
+        ti = nt.nodes.new("ShaderNodeTexImage")
+        ti.image = _load_image(tpath, "sRGB")
+        nt.links.new(tc.outputs["UV"], ti.inputs["Vector"])
+
+        ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+        ao.samples = 8
+        ao.inputs["Distance"].default_value = 0.16
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        mx.blend_type = "MULTIPLY"
+        mx.inputs["Factor"].default_value = 0.62
+        nt.links.new(ti.outputs["Color"], mx.inputs[6])
+        nt.links.new(ao.outputs["AO"], mx.inputs[7])
+
+        # Gradiente raiz->ponta real (Hair Info Intercept): subpelo profundo + pontas quentes (ZERO cinza lavado!)
+        hi = nt.nodes.new("ShaderNodeHairInfo")
+        hr = nt.nodes.new("ShaderNodeValToRGB")
+        hr.color_ramp.elements[0].position = 0.0
+        hr.color_ramp.elements[0].color = (0.48, 0.44, 0.40, 1.0)
+        hr.color_ramp.elements[1].position = 1.0
+        hr.color_ramp.elements[1].color = (1.12, 1.06, 0.96, 1.0)
+        nt.links.new(hi.outputs["Intercept"], hr.inputs["Fac"])
+
+        mh = nt.nodes.new("ShaderNodeMix")
+        mh.data_type = "RGBA"
+        mh.blend_type = "MULTIPLY"
+        mh.inputs["Factor"].default_value = 0.88
+        nt.links.new(mx.outputs[2], mh.inputs[6])
+        nt.links.new(hr.outputs["Color"], mh.inputs[7])
+        nt.links.new(mh.outputs[2], bsdf.inputs["Base Color"])
+    else:
+        set_input(bsdf, "Base Color", (0.22, 0.12, 0.05, 1.0))
+
+    set_input(bsdf, "Roughness", 0.82)
+    set_input(bsdf, "Specular IOR Level", 0.16)
+    set_input(bsdf, "Coat Weight", 0.0)
+    set_input(bsdf, "Sheen Weight", 0.12)
+    set_input(bsdf, "Sheen Roughness", 0.74)
+    set_input(bsdf, "Sheen Tint", (0.45, 0.30, 0.18, 1.0))
+
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = 85.0
+    n.inputs["Detail"].default_value = 10.0
+    nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+    b = nt.nodes.new("ShaderNodeBump")
+    b.inputs["Strength"].default_value = 0.65
+    b.inputs["Distance"].default_value = 0.006
+    nt.links.new(n.outputs["Fac"], b.inputs["Height"])
+    nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat
+
+
+def _add_cycles_fur(
+    obj,
+    hair_length=0.032,
+    count=1400,
+    child_count=20,
+    clump=0.40,
+    rough=0.014,
+    root_r=0.0011,
+    align_dir=(0.0, 0.0, -1.0),
+    density_vg=None,
+):
+    """
+    Adiciona PELUGEM REAL 3D (Hair Particle System calibrado milimetricamente no Blender 5.2 Cycles!).
+    IMPORTANTE:
+    - `radius_scale = 1.0` (evita default 0.01 que deixava pelos invisíveis!)
+    - `use_modifier_stack = True` e inserido ANTES do `ClothThick` (Solidify), assim os pelos acompanham
+      100% a pose da Armature e nascem APENAS na face externa da pele animal (zero pelo entrando no corpo!)
+    - Em `use_advanced_hair = True`, deslocamento por segmento = `normal * normal_factor + object_align_factor`,
+      portanto escalamos ambos por `s = hair_length / (hair_step * 0.80)` com `normal > gravity` para nunca atravessar o couro!
+    """
+    mod = obj.modifiers.new("AnimalFur3D", "PARTICLE_SYSTEM")
+    ps = obj.particle_systems[-1]
+    st = ps.settings
+    st.type = "HAIR"
+    st.use_modifier_stack = True
+    st.count = int(count)
+    steps = 4
+    st.hair_step = steps
+    st.hair_length = float(hair_length)
+    st.use_advanced_hair = True
+
+    # Calibração exata verificada no Blender 5.2: normal > gravity garante pelugem cheia até no topo dos ombros!
+    s = float(hair_length) / (steps * 0.80)
+    st.normal_factor = s * 0.72
+    st.object_align_factor = (
+        float(align_dir[0]) * s * 0.34,
+        float(align_dir[1]) * s * 0.34,
+        float(align_dir[2]) * s * 0.34,
+    )
+    st.factor_random = s * 0.16
+    st.length_random = 0.34
+
+    # Espessura física real em metros (radius_scale=1.0 -> root_r = 1.1 mm afinando até 0.20 mm na ponta!)
+    st.radius_scale = 1.0
+    st.root_radius = float(root_r)
+    st.tip_radius = float(root_r * 0.18)
+    st.use_close_tip = True
+
+    # Filhos interpolados para densidade rica de pelagem real (~25k-40k fios visíveis no Cycles!)
+    st.child_type = "INTERPOLATED"
+    st.rendered_child_count = int(child_count)
+    if hasattr(st, "child_percent"):
+        st.child_percent = min(10, int(child_count))
+    elif hasattr(st, "child_nbr"):
+        st.child_nbr = min(8, int(child_count))
+    st.clump_factor = float(clump)
+    st.roughness_1 = float(rough * 0.55)
+    st.roughness_2 = float(rough * 0.35)
+    st.roughness_endpoint = float(rough)
+
+    if density_vg:
+        ps.vertex_group_density = density_vg
+
+    # Garante ordem de stack: Armature -> Subsurf -> AnimalFur3D -> ClothThick (Solidify)
+    if "ClothThick" in obj.modifiers:
+        cloth_idx = list(obj.modifiers).index(obj.modifiers["ClothThick"])
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.modifier_move_to_index(modifier=mod.name, index=cloth_idx)
+
+    return ps
+
+
 def make_leather_material(name="WeatheredLeatherCycles", dark=True):
+    if polyhaven_ready():
+        return make_worn_leather_ph_material(name=name, dark=dark)
     mat, nt, bsdf, _ = _new_mat(name)
     tc = nt.nodes.new("ShaderNodeTexCoord")
     n = nt.nodes.new("ShaderNodeTexNoise")
     n.inputs["Scale"].default_value = 22.0
     n.inputs["Detail"].default_value = 10.0
     nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
-
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    if dark:
-        ramp.color_ramp.elements[0].color = (0.040, 0.019, 0.010, 1.0)
-        ramp.color_ramp.elements[1].color = (0.105, 0.052, 0.025, 1.0)
-    else:
-        ramp.color_ramp.elements[0].color = (0.135, 0.062, 0.030, 1.0)
-        ramp.color_ramp.elements[1].color = (0.265, 0.138, 0.068, 1.0)
-    nt.links.new(n.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    set_input(bsdf, "Base Color", (0.06, 0.03, 0.015, 1.0) if dark else (0.20, 0.10, 0.05, 1.0))
     set_input(bsdf, "Roughness", 0.58)
-    set_input(bsdf, "Coat Weight", 0.10)
-    set_input(bsdf, "Coat Roughness", 0.36)
-
-    b = nt.nodes.new("ShaderNodeBump")
-    b.inputs["Strength"].default_value = 0.40
-    b.inputs["Distance"].default_value = 0.005
-    nt.links.new(n.outputs["Fac"], b.inputs["Height"])
-    nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
 def make_indigo_cloth_material(name="IndigoSlateSashCycles"):
+    if polyhaven_ready() and (PH_ROOT / "textures" / "rough_linen" / "manifest.json").exists():
+        return make_woven_cloth_ph_material(name=name, asset_id="rough_linen", tint_rgb=(0.032, 0.056, 0.095))
     mat, nt, bsdf, _ = _new_mat(name)
-    tc = nt.nodes.new("ShaderNodeTexCoord")
-    n = nt.nodes.new("ShaderNodeTexNoise")
-    n.inputs["Scale"].default_value = 110.0
-    n.inputs["Detail"].default_value = 8.0
-    nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
-
-    ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.30
-    ramp.color_ramp.elements[0].color = (0.032, 0.052, 0.082, 1.0)  # índigo profundo
-    ramp.color_ramp.elements[1].position = 0.78
-    ramp.color_ramp.elements[1].color = (0.068, 0.102, 0.148, 1.0)  # azul-ardósia (#324457)
-    nt.links.new(n.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-
-    set_input(bsdf, "Roughness", 0.90)
-    set_input(bsdf, "Sheen Weight", 0.42)
-    b = nt.nodes.new("ShaderNodeBump")
-    b.inputs["Strength"].default_value = 0.32
-    b.inputs["Distance"].default_value = 0.0025
-    nt.links.new(n.outputs["Fac"], b.inputs["Height"])
-    nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
+    set_input(bsdf, "Base Color", (0.028, 0.048, 0.082, 1.0))
+    set_input(bsdf, "Roughness", 0.94)
+    set_input(bsdf, "Specular IOR Level", 0.07)
     return mat
 
 
@@ -256,6 +386,8 @@ def make_coral_beads_material(name="IlekeCoralBeads", white=False):
 
 
 def make_brass_material(name="AgedBrassCycles"):
+    if polyhaven_ready():
+        return make_scratched_metal_ph_material(name=name, brass=True)
     mat, _, bsdf, _ = _new_mat(name)
     set_input(bsdf, "Base Color", (0.44, 0.29, 0.11, 1.0))
     set_input(bsdf, "Metallic", 0.88)
@@ -401,6 +533,96 @@ def _slice_body_envelope(bl_verts, z_target, z_band=0.03, x_limit=0.30):
     return rx, ry, cy
 
 
+def _load_mhclo_facial_proxy(name, mhclo_path: Path, png_path: Path, bl_verts, arm_obj, tint=(0.08, 0.06, 0.05)):
+    """Carrega sobrancelhas ou cílios reais do MakeHuman (.mhclo + .obj + alpha .png) ajustados milimetricamente à face!"""
+    if not mhclo_path.exists() or not png_path.exists():
+        return None
+    obj_path = mhclo_path.parent / mhclo_path.with_suffix(".obj").name
+    if not obj_path.exists():
+        return None
+
+    uvs, faces, face_uvs = [], [], []
+    with open(obj_path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            if line.startswith("vt "):
+                p = line.split()
+                uvs.append((float(p[1]), float(p[2])))
+            elif line.startswith("f "):
+                toks = line.split()[1:]
+                fv, fvt = [], []
+                for tok in toks:
+                    parts = tok.split("/")
+                    fv.append(int(parts[0]) - 1)
+                    fvt.append(int(parts[1]) - 1 if len(parts) > 1 and parts[1] else 0)
+                faces.append(tuple(fv))
+                face_uvs.append(tuple(fvt))
+
+    # Escala real do rosto em coordenadas Blender para offsets (.mhclo usa eixos MakeHuman: +X, +Y cima, +Z frente)
+    xs_scale = ys_scale = zs_scale = 0.1
+    fitted_verts = []
+    in_verts = False
+    with open(mhclo_path, "r", encoding="utf-8", errors="ignore") as f:
+        for line in f:
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            p = s.split()
+            if p[0] == "x_scale" and len(p) >= 4:
+                xs_scale = abs(bl_verts[int(p[1])].x - bl_verts[int(p[2])].x) / max(1e-5, float(p[3]))
+            elif p[0] == "y_scale" and len(p) >= 4:
+                ys_scale = abs(bl_verts[int(p[1])].z - bl_verts[int(p[2])].z) / max(1e-5, float(p[3]))
+            elif p[0] == "z_scale" and len(p) >= 4:
+                zs_scale = abs(bl_verts[int(p[1])].y - bl_verts[int(p[2])].y) / max(1e-5, float(p[3]))
+            elif p[0] == "verts":
+                in_verts = True
+            elif in_verts:
+                if len(p) >= 9:
+                    v0, v1, v2 = int(p[0]), int(p[1]), int(p[2])
+                    w0, w1, w2 = float(p[3]), float(p[4]), float(p[5])
+                    ox, oy, oz = float(p[6]), float(p[7]), float(p[8])
+                    base_pt = bl_verts[v0] * w0 + bl_verts[v1] * w1 + bl_verts[v2] * w2
+                    # Converte offset MakeHuman (+X, +Y cima, +Z frente) -> Blender (+X, -Y frente, +Z cima)
+                    fitted_verts.append(base_pt + Vector((ox * xs_scale, -oz * zs_scale - 0.0006, oy * ys_scale)))
+                elif len(p) == 1:
+                    fitted_verts.append(bl_verts[int(p[0])].copy())
+
+    if not fitted_verts or not faces:
+        return None
+    mesh = bpy.data.meshes.new(f"{name}_Mesh")
+    mesh.from_pydata([tuple(v) for v in fitted_verts], [], faces)
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    for poly, fuv in zip(mesh.polygons, face_uvs):
+        for li, ui in zip(poly.loop_indices, fuv):
+            if 0 <= ui < len(uvs):
+                uv_layer.data[li].uv = uvs[ui]
+    mesh.update()
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+
+    mat, nt, bsdf, _ = _new_mat(f"{name}_Mat")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ti = nt.nodes.new("ShaderNodeTexImage")
+    ti.image = _load_image(png_path, "sRGB")
+    nt.links.new(tc.outputs["UV"], ti.inputs["Vector"])
+
+    mt = nt.nodes.new("ShaderNodeMix")
+    mt.data_type = "RGBA"
+    mt.blend_type = "MULTIPLY"
+    mt.inputs["Factor"].default_value = 0.85
+    nt.links.new(ti.outputs["Color"], mt.inputs[6])
+    mt.inputs[7].default_value = (*tint, 1.0)
+    nt.links.new(mt.outputs[2], bsdf.inputs["Base Color"])
+    if "Alpha" in bsdf.inputs:
+        nt.links.new(ti.outputs["Alpha"], bsdf.inputs["Alpha"])
+    set_input(bsdf, "Roughness", 0.72)
+    obj.data.materials.append(mat)
+    _attach_to_bone_rest(obj, arm_obj, "head", (0, 0, 0))
+    return obj
+
+
 def _create_body_and_rig(name_prefix, bl_verts, uvs, body_faces, body_face_uvs, skin_mat):
     vg_map = json.loads((MPFB_DATA / "mesh_metadata" / "basemesh_vertex_groups.json").read_text(encoding="utf-8"))
     rig_def = json.loads((MPFB_DATA / "rigs" / "standard" / "rig.game_engine.json").read_text(encoding="utf-8"))
@@ -499,6 +721,21 @@ def _create_body_and_rig(name_prefix, bl_verts, uvs, body_faces, body_face_uvs, 
             p.use_smooth = True
         _attach_to_bone_rest(eobj, arm_obj, "head", ec)
 
+    # Sobrancelhas e cílios reais CC0 (MakeHuman system assets — zero cara de boneco!)
+    mh_sys = PROJECT_ROOT / "assets_3d" / "mpfb2_skins" / "makehuman_system_assets"
+    _load_mhclo_facial_proxy(
+        f"{name_prefix}_Eyebrows",
+        mh_sys / "eyebrows" / "eyebrow003" / "eyebrow003.mhclo",
+        mh_sys / "eyebrows" / "eyebrow003" / "eyebrow003.png",
+        bl_verts, arm_obj, tint=(0.06, 0.045, 0.038),
+    )
+    _load_mhclo_facial_proxy(
+        f"{name_prefix}_Eyelashes",
+        mh_sys / "eyelashes" / "eyelashes02" / "eyelashes02.mhclo",
+        mh_sys / "eyelashes" / "eyelashes02" / "eyelashes02.png",
+        bl_verts, arm_obj, tint=(0.03, 0.025, 0.022),
+    )
+
     return arm_obj, body_obj, vg_map
 
 
@@ -570,15 +807,15 @@ def _bind_mesh_to_body_rig(obj, body_obj, thickness=0.008, subdivide=1):
     am = obj.modifiers.new("Armature", "ARMATURE")
     am.object = arm_obj
 
-    if thickness > 0.0:
-        sol = obj.modifiers.new("ClothThick", "SOLIDIFY")
-        sol.thickness = thickness
-        sol.offset = 1.0
-
     if subdivide > 0:
         sub = obj.modifiers.new("Subsurf", "SUBSURF")
         sub.levels = subdivide
         sub.render_levels = subdivide
+
+    if thickness > 0.0:
+        sol = obj.modifiers.new("ClothThick", "SOLIDIFY")
+        sol.thickness = thickness
+        sol.offset = 1.0
 
 
 def _build_draped_tube_garment(
@@ -649,56 +886,57 @@ def _build_draped_tube_garment(
     return obj
 
 
-def _build_diagonal_shoulder_sash(name, bl_verts, body_obj, mat):
+def _build_diagonal_shoulder_sash(name, bl_verts, body_obj, mat, half_w=0.115, clearance=0.022, jagged=True):
     """
-    Constrói o manto diagonal Yorùbá (Ìborùn em Aṣọ Òkè) cruzando suavemente sobre o ombro
-    esquerdo (+X) até a cintura direita (-X), com bordas lisas e UV alinhado ao comprimento!
+    Constrói manto real de PELE DE LEOPARDO (Awọ Ẹkùn) colado anatomicamente sobre o ombro esquerdo (+X)
+    e torso via `body_obj.closest_point_on_mesh()` (ZERO vão flutuante de lado!) com UV 1:1 para rosetas redondas!
     """
+    bpy.context.view_layer.update()
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Caminho contínuo fechado: cintura direita -> frente peito -> ombro esquerdo -> costas -> cintura direita
-    n_u = 44
-    n_w = 8
-    half_w = 0.088
+    n_u = 52
+    n_w = 12
     grid = []
     for iu in range(n_u):
-        t = iu / n_u  # 0..1 volta completa
-        ang = t * math.pi * 2.0  # 0 = frente-cintura, pi/2 = ombro esq, pi = costas-meio, 3pi/2 = quadril dir
-        # Mapeia altura Z e deslocamento X ao longo do torso
-        # t=0.00 (frente barriga dir), t=0.25 (ombro esq), t=0.50 (costas centro-dir), t=0.75 (quadril dir)
-        s = math.sin(ang)  # +1 no ombro esq, -1 no quadril dir
-        c = math.cos(ang)  # +1 frente (-Y), -1 costas (+Y)
+        t = iu / n_u
+        ang = t * math.pi * 2.0
+        s = math.sin(ang)
+        c = math.cos(ang)
         z_c = 1.29 + 0.255 * s
-        x_c = 0.02 + 0.145 * s
-        rx0, ry0, cy = _slice_body_envelope(bl_verts, min(1.50, max(1.02, z_c)), z_band=0.04, x_limit=0.24)
-        # Normal aproximada do torso no ponto
-        y_surf = cy - c * (ry0 + 0.036)
-        # No topo do ombro (s próximo de 1), eleva ligeiramente sobre a clavícula
-        z_bump = max(0.0, s - 0.72) * 0.085
-        center = Vector((x_c, y_surf, z_c + z_bump))
+        x_c = 0.025 + 0.145 * s
+        rx0, ry0, cy = _slice_body_envelope(bl_verts, min(1.50, max(1.03, z_c)), z_band=0.04, x_limit=0.24)
+        y_probe = cy - c * (ry0 + 0.14)
+        z_bump = max(0.0, s - 0.70) * 0.11
+        center = Vector((x_c, y_probe, z_c + z_bump))
 
-        # Vetor largura perpendicular à faixa (acompanhando a superfície do torso)
+        w_here = half_w * (1.0 + 0.18 * math.sin(ang * 2.0 + 0.6) + (0.10 * math.sin(ang * 7.0) if jagged else 0.0))
         row = []
         for iw in range(n_w):
-            wf = (iw / (n_w - 1) - 0.5) * 2.0  # -1..+1
-            fold = math.sin(wf * math.pi * 2.5) * 0.004
-            # Largura vai mais na direção horizontal X/Z perpendicular ao ângulo diagonal
-            dx = wf * half_w * 0.62 * (1.0 - 0.35 * abs(s))
-            dz = -wf * half_w * 0.75 * (1.0 - 0.45 * abs(s))
-            dy = -c * (0.005 + fold) + (abs(wf) ** 2) * c * 0.006
-            p = center + Vector((dx, dy, dz))
+            wf = (iw / (n_w - 1) - 0.5) * 2.0
+            dx = wf * w_here * 0.62 * (1.0 - 0.28 * abs(s))
+            dz = -wf * w_here * 0.76 * (1.0 - 0.34 * abs(s))
+            cand = center + Vector((dx, 0.0, dz))
+            ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(cand)
+            if ok and hit_nrm.length > 1e-4:
+                # Mais alto (+2,4 cm) no peito superior sobre as contas Ìlẹ̀kẹ̀; justo (+1,4 cm) nas costas e cintura!
+                front_chest = max(0.0, c) * max(0.0, (hit_pt.z - 1.28) / 0.25)
+                off = clearance * (0.68 + 0.52 * min(1.0, front_chest))
+                fold = math.sin(wf * math.pi * 2.5 + ang * 3.0) * 0.003
+                p = hit_pt + hit_nrm.normalized() * (off + fold)
+            else:
+                p = center + Vector((dx, 0.0, dz))
             row.append(bm.verts.new(p))
         grid.append(row)
 
     for iu in range(n_u):
         inext = (iu + 1) % n_u
-        v0 = iu / n_u
-        v1 = (iu + 1) / n_u
+        # Proporção UV 1:1 (largura ~0,24 m x perímetro ~1,35 m -> v*2.8 vs u*0.50 = rosetas REDONDAS!)
+        v0 = (iu / n_u) * 2.8
+        v1 = ((iu + 1) / n_u) * 2.8
         for iw in range(n_w - 1):
-            # Escala UV.X em 0..0.32 para exibir listras Aṣọ Òkè proporcionais às da saia!
-            u0 = (iw / (n_w - 1)) * 0.32
-            u1 = ((iw + 1) / (n_w - 1)) * 0.32
+            u0 = 0.25 + (iw / (n_w - 1)) * 0.50
+            u1 = 0.25 + ((iw + 1) / (n_w - 1)) * 0.50
             f = bm.faces.new((grid[iu][iw], grid[iu][iw + 1], grid[inext][iw + 1], grid[inext][iw]))
             for lp, uv in zip(f.loops, ((u0, v0), (u1, v0), (u1, v1), (u0, v1))):
                 lp[uv_layer].uv = uv
@@ -712,7 +950,73 @@ def _build_diagonal_shoulder_sash(name, bl_verts, body_obj, mat):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.scene.collection.objects.link(obj)
     obj.data.materials.append(mat)
-    _bind_mesh_to_body_rig(obj, body_obj, thickness=0.007, subdivide=1)
+    _bind_mesh_to_body_rig(obj, body_obj, thickness=0.008, subdivide=1)
+    return obj
+
+
+def _build_shaggy_shoulder_pelt(name, bl_verts, body_obj, mat, leather_mat=None):
+    """
+    Constrói manto anatômico de PELE ANIMAL COM PELUGEM (cabra/antílope/boi africano) moldado
+    justo desde a base do pescoço até os ombros inclinados e peito/costas via `closest_point_on_mesh()`
+    (ZERO gola quadrada flutuante!) + amarração de couro escuro no pescoço!
+    """
+    bpy.context.view_layer.update()
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    segs = 60
+    # De baixo (barra rasgada ~1,26 m) até o colar justo na base do pescoço (~1,53 m)
+    rows_spec = [
+        (0.00, 1.25, 0.29, 0.036),
+        (0.18, 1.32, 0.28, 0.032),
+        (0.38, 1.39, 0.26, 0.026),
+        (0.58, 1.45, 0.24, 0.022),
+        (0.76, 1.49, 0.19, 0.018),
+        (0.90, 1.52, 0.13, 0.015),
+        (1.00, 1.54, 0.085, 0.012),
+    ]
+    rings = []
+    for vf, z_base, rad_probe, off_m in rows_spec:
+        ring = []
+        for si in range(segs):
+            ang = (si / segs) * math.pi * 2.0
+            # Borda inferior orgânica de pele animal (ponta no peito e costas, mais curta nas laterais)
+            edge_drop = (0.055 * math.cos(ang * 2.0) + 0.022 * math.sin(ang * 5.0 + 0.7)) * (1.0 - vf)
+            z_here = z_base - edge_drop
+            # Sonda externa apontada para a superfície real do pescoço/trapézio/ombros/peito!
+            px = math.sin(ang) * (rad_probe + 0.14)
+            py = -math.cos(ang) * (rad_probe * 0.78 + 0.14) - 0.01
+            cand = Vector((px, py, z_here))
+            ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(cand)
+            if ok and hit_nrm.length > 1e-4:
+                # Limita a extensão lateral para cobrir deltoides sem prender nos cotovelos
+                wrinkle = math.sin(ang * 8.0 + vf * 2.0) * 0.005 * (1.0 - vf)
+                p = hit_pt + hit_nrm.normalized() * (off_m + wrinkle)
+                # Garante que o colar superior (vf >= 0.90) abrace rente o pescoço!
+                if vf >= 0.88:
+                    p.z = max(p.z, z_here - 0.01)
+            else:
+                p = Vector((math.sin(ang) * rad_probe, -math.cos(ang) * rad_probe * 0.7, z_here))
+            ring.append(bm.verts.new(p))
+        rings.append(ring)
+
+    for ri in range(len(rows_spec) - 1):
+        v0 = ri / (len(rows_spec) - 1)
+        v1 = (ri + 1) / (len(rows_spec) - 1)
+        for si in range(segs):
+            sn = (si + 1) % segs
+            f = bm.faces.new((rings[ri][si], rings[ri][sn], rings[ri + 1][sn], rings[ri + 1][si]))
+            for lp, uv in zip(f.loops, ((si / segs * 2.0, v0), ((si + 1) / segs * 2.0, v0), ((si + 1) / segs * 2.0, v1), (si / segs * 2.0, v1))):
+                lp[uv_layer].uv = uv
+
+    mesh = bpy.data.meshes.new(f"{name}_Mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+    for p in mesh.polygons:
+        p.use_smooth = True
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    _bind_mesh_to_body_rig(obj, body_obj, thickness=0.009, subdivide=1)
     return obj
 
 
@@ -738,14 +1042,15 @@ def _build_waist_flap(name, bl_verts, body_obj, mat, z_top=1.06, z_bot=0.60, sid
 
     for iz in range(n_z - 1):
         for ix in range(n_x - 1):
-            f = bm.faces.new((grid[iz][ix], grid[iz][ix + 1], grid[iz + 1][ix + 1], grid[iz + 1][ix]))
+            # Winding voltado para -Y (frente/fora do corpo) para que a pelugem 3D cresça para FORA!
+            f = bm.faces.new((grid[iz][ix], grid[iz + 1][ix], grid[iz + 1][ix + 1], grid[iz][ix + 1]))
             for lp, uv in zip(
                 f.loops,
                 (
-                    ((ix / (n_x - 1)) * 0.28, iz / (n_z - 1)),
-                    (((ix + 1) / (n_x - 1)) * 0.28, iz / (n_z - 1)),
-                    (((ix + 1) / (n_x - 1)) * 0.28, (iz + 1) / (n_z - 1)),
-                    ((ix / (n_x - 1)) * 0.28, (iz + 1) / (n_z - 1)),
+                    ((ix / (n_x - 1)) * 0.45, iz / (n_z - 1)),
+                    ((ix / (n_x - 1)) * 0.45, (iz + 1) / (n_z - 1)),
+                    (((ix + 1) / (n_x - 1)) * 0.45, (iz + 1) / (n_z - 1)),
+                    (((ix + 1) / (n_x - 1)) * 0.45, iz / (n_z - 1)),
                 ),
             ):
                 lp[uv_layer].uv = uv
@@ -804,58 +1109,90 @@ def _build_fitted_sleeve_or_pants(name, body_obj, z_min, z_max, inflate_m, mat, 
     return gobj
 
 
-def _build_skull_braids(name_prefix, bl_verts, arm_obj, hair_mat):
-    """Constrói tranças reais Yorùbá (Ṣùkú) ajustadas exatamente à calota craniana da malha."""
-    head_verts = [v for v in bl_verts[:13380] if v.z > max(p.z for p in bl_verts[:13380]) - 0.16]
+def _build_skull_braids(name_prefix, bl_verts, body_obj, arm_obj, hair_mat):
+    """
+    Constrói cabelo afro 3D REAL (55.000 fios crespos com kink CURL no Cycles!) + tranças Ṣùkú
+    coladas ao crânio com linha frontal suave (ZERO borda serrilhada nem capacete plástico!).
+    """
+    bpy.context.view_layer.update()
+    max_z = max(v.z for v in bl_verts[:13380])
+    head_verts = [v for v in bl_verts[:13380] if v.z > max_z - 0.14]
     cx = sum(v.x for v in head_verts) / len(head_verts)
     cy = sum(v.y for v in head_verts) / len(head_verts)
-    max_z = max(v.z for v in head_verts)
     cz = max_z - 0.088
     rx = max(abs(v.x - cx) for v in head_verts)
     ry = max(abs(v.y - cy) for v in head_verts)
 
-    # Calota base escura rente ao couro cabeludo (evita buracos entre tranças)
+    # Calota craniana suave e arredondada projetada exatamente na cabeça real (borda limpa acima da testa e orelhas!)
     bm_cap = bmesh.new()
-    bmesh.ops.create_uvsphere(bm_cap, u_segments=24, v_segments=16, radius=1.0)
+    bmesh.ops.create_uvsphere(bm_cap, u_segments=40, v_segments=24, radius=1.0)
     del_v = []
     for v in bm_cap.verts:
-        if v.co.z < -0.10 or (v.co.y < -0.58 and v.co.z < 0.38):
+        # Linha natural do cabelo: mais alta na testa (-Y), descendo suave nas têmporas e nuca (+Y)
+        front_fac = max(0.0, -v.co.y)
+        side_fac = abs(v.co.x)
+        cut_z = 0.06 + 0.34 * front_fac + 0.16 * side_fac
+        if v.co.z < cut_z:
             del_v.append(v)
-        else:
-            v.co = Vector((cx + v.co.x * (rx * 1.01), cy + v.co.y * (ry * 1.01) + 0.012, cz + v.co.z * 0.094))
     bmesh.ops.delete(bm_cap, geom=del_v, context="VERTS")
-    cm = bpy.data.meshes.new(f"{name_prefix}_HairCap")
-    bm_cap.to_mesh(cm)
+    for v in bm_cap.verts:
+        probe = Vector((cx + v.co.x * (rx * 1.35), cy + v.co.y * (ry * 1.35) + 0.008, cz + v.co.z * 0.15))
+        ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(probe)
+        if ok and hit_nrm.length > 1e-4:
+            v.co = hit_pt + hit_nrm.normalized() * 0.0032
+        else:
+            v.co = Vector((cx + v.co.x * rx, cy + v.co.y * ry + 0.008, cz + v.co.z * 0.092))
+    bm_cap.normal_update()
+
+    cap_mesh = bpy.data.meshes.new(f"{name_prefix}_HairCapMesh")
+    bm_cap.to_mesh(cap_mesh)
     bm_cap.free()
-    cobj = bpy.data.objects.new(f"{name_prefix}_HairCap", cm)
+    for p in cap_mesh.polygons:
+        p.use_smooth = True
+
+    cobj = bpy.data.objects.new(f"{name_prefix}_HairCap", cap_mesh)
     bpy.context.scene.collection.objects.link(cobj)
     cobj.data.materials.append(hair_mat)
-    for p in cobj.data.polygons:
-        p.use_smooth = True
+    sub = cobj.modifiers.new("Subsurf", "SUBSURF")
+    sub.levels = 1
+    sub.render_levels = 1
+
+    # CABELO AFRO CRESPO 3D REAL NO CYCLES (~58.000 fios enrolados!)
+    ps = _add_cycles_fur(
+        cobj, hair_length=0.015, count=2400, child_count=24, clump=0.35, rough=0.008,
+        root_r=0.00072, align_dir=(0.0, 0.25, 0.25)
+    )
+    st = ps.settings
+    st.kink = "CURL"
+    st.kink_amplitude = 0.0024
+    st.kink_frequency = 4.2
     _attach_to_bone_rest(cobj, arm_obj, "head", (0, 0, 0))
 
-    # 13 fileiras densas de tranças começando na linha natural da testa e descendo até a nuca (Ṣùkú real!)
-    for row in range(-6, 7):
+    # 9 fileiras sutis de tranças Ṣùkú integradas ao cabelo crespo (do alto da testa até a nuca)
+    for row in range(-4, 5):
         curve = bpy.data.curves.new(f"{name_prefix}_Braid_{row}", type="CURVE")
         curve.dimensions = "3D"
-        curve.bevel_depth = 0.0078
+        curve.bevel_depth = 0.0052
         curve.bevel_resolution = 4
         curve.use_fill_caps = True
         sp = curve.splines.new("NURBS")
         sp.points.add(8)
-        lat = row * 0.19
         for pi in range(9):
             ft = pi / 8.0
-            # Começa acima da testa (theta = 0.52 rad ~ 30° acima da horizontal frontal) até a nuca (2.95 rad)!
-            theta = 0.52 + ft * 2.42
-            conv = max(0.0, (ft - 0.55) / 0.45)
-            ang_x = lat * (1.0 - 0.68 * conv)
-            # Aderência elíptica exata ao crânio (sem franja projetada para frente!)
-            sx = math.sin(ang_x) * (rx * 1.01) * math.sin(theta * 0.85 + 0.25)
-            sy = cy + 0.008 - math.cos(theta) * (ry * 1.02) * math.cos(ang_x * 0.55)
-            sz = cz + math.sin(theta) * 0.095 + (0.014 * (1.0 - abs(row) / 6.0) * math.sin(ft * math.pi))
-            sp.points[pi].co = (cx + sx, sy, sz, 1.0)
-            sp.points[pi].radius = 0.72 if pi in (0, 8) else 1.02
+            theta = 1.08 + ft * 1.82
+            ang_x = row * 0.16 * (1.0 - 0.55 * max(0.0, (ft - 0.5) / 0.5))
+            probe = Vector((
+                cx + math.sin(ang_x) * 0.16 * math.sin(theta * 0.85 + 0.2),
+                cy - math.cos(theta) * 0.18,
+                cz + math.sin(theta) * 0.18,
+            ))
+            ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(probe)
+            if ok and hit_nrm.length > 1e-4:
+                pos = hit_pt + hit_nrm.normalized() * 0.0055
+            else:
+                pos = probe
+            sp.points[pi].co = (pos.x, pos.y, pos.z, 1.0)
+            sp.points[pi].radius = 0.62 if pi in (0, 8) else 0.92
         sp.use_endpoint_u = True
         bobj = bpy.data.objects.new(f"{name_prefix}_Braid_{row}", curve)
         bpy.context.scene.collection.objects.link(bobj)
@@ -864,7 +1201,7 @@ def _build_skull_braids(name_prefix, bl_verts, arm_obj, hair_mat):
 
 
 def _build_warrior_turban(name_prefix, bl_verts, arm_obj, cloth_mat, indigo_mat):
-    """Constrói turbante/touca guerreira Ẹṣọ́ bem assentada na cabeça (sem 'orelhas' flutuantes!)."""
+    """Constrói turbante/touca guerreira Ẹṣọ́ justa ao crânio em índigo escuro + faixa ocre (ZERO fresta na borda!)."""
     head_verts = [v for v in bl_verts[:13380] if v.z > max(p.z for p in bl_verts[:13380]) - 0.16]
     cx = sum(v.x for v in head_verts) / len(head_verts)
     cy = sum(v.y for v in head_verts) / len(head_verts)
@@ -873,15 +1210,14 @@ def _build_warrior_turban(name_prefix, bl_verts, arm_obj, cloth_mat, indigo_mat)
     rx = max(abs(v.x - cx) for v in head_verts)
     ry = max(abs(v.y - cy) for v in head_verts)
 
-    # Calota índigo cobrindo topo e nuca
     bm_cap = bmesh.new()
     bmesh.ops.create_uvsphere(bm_cap, u_segments=28, v_segments=16, radius=1.0)
     del_v = []
     for v in bm_cap.verts:
-        if v.co.z < -0.05:
+        if v.co.z < 0.08:
             del_v.append(v)
         else:
-            v.co = Vector((cx + v.co.x * (rx * 1.12), cy + v.co.y * (ry * 1.10) + 0.008, cz + 0.015 + v.co.z * 0.095))
+            v.co = Vector((cx + v.co.x * (rx * 1.04), cy + v.co.y * (ry * 1.03) + 0.008, cz + 0.016 + v.co.z * 0.086))
     bmesh.ops.delete(bm_cap, geom=del_v, context="VERTS")
     cm = bpy.data.meshes.new(f"{name_prefix}_TurbanCap")
     bm_cap.to_mesh(cm)
@@ -893,15 +1229,15 @@ def _build_warrior_turban(name_prefix, bl_verts, arm_obj, cloth_mat, indigo_mat)
         p.use_smooth = True
     _attach_to_bone_rest(cobj, arm_obj, "head", (0, 0, 0))
 
-    # 3 voltas enroladas de pano de turbante abraçando a testa e o crânio (curvas 3D fechadas)
-    for wi, (z_off, r_mult, tilt_y, mat_w) in enumerate((
-        (0.018, 1.15, 0.016, cloth_mat),
-        (0.044, 1.12, -0.012, indigo_mat),
-        (0.068, 1.02, 0.010, cloth_mat),
+    # 3 voltas justas e sobrepostas cobrindo 100% a borda da calota
+    for wi, (z_off, r_mult, tilt_y, b_dep, mat_w) in enumerate((
+        (0.016, 1.08, 0.012, 0.018, indigo_mat),
+        (0.042, 1.06, -0.006, 0.016, cloth_mat),
+        (0.064, 0.96, 0.006, 0.015, indigo_mat),
     )):
         c = bpy.data.curves.new(f"{name_prefix}_TurbanWrap_{wi}", type="CURVE")
         c.dimensions = "3D"
-        c.bevel_depth = 0.022
+        c.bevel_depth = b_dep
         c.bevel_resolution = 5
         sp = c.splines.new("NURBS")
         n_pts = 16
@@ -910,9 +1246,9 @@ def _build_warrior_turban(name_prefix, bl_verts, arm_obj, cloth_mat, indigo_mat)
             a = (pi / n_pts) * math.pi * 2.0
             px = cx + math.sin(a) * (rx * r_mult)
             py = cy + 0.008 - math.cos(a) * (ry * r_mult)
-            pz = cz + z_off + math.cos(a) * tilt_y + math.sin(a * 2.0) * 0.005
+            pz = cz + z_off + math.cos(a) * tilt_y + math.sin(a * 2.0) * 0.003
             sp.points[pi].co = (px, py, pz, 1.0)
-            sp.points[pi].radius = 0.92 + 0.16 * math.cos(a)
+            sp.points[pi].radius = 0.92 + 0.10 * math.cos(a)
         sp.use_cyclic_u = True
         wobj = bpy.data.objects.new(f"{name_prefix}_TurbanWrap_{wi}", c)
         bpy.context.scene.collection.objects.link(wobj)
@@ -920,35 +1256,76 @@ def _build_warrior_turban(name_prefix, bl_verts, arm_obj, cloth_mat, indigo_mat)
         _attach_to_bone_rest(wobj, arm_obj, "head", (0, 0, 0))
 
 
-def _build_ileke_necklaces(name_prefix, bl_verts, arm_obj, coral_mat, white_mat):
+def _build_ileke_necklaces(name_prefix, bl_verts, body_obj, arm_obj, coral_mat, white_mat):
     """
-    Constrói 4 voltas reais de contas Ìlẹ̀kẹ̀ (coral vermelho + marfim) apoiadas EXATAMENTE
-    sobre a superfície frontal do peito e das clavículas (sem entrar na pele!).
+    Constrói 4 voltas 100% contínuas e sem degraus de contas reais Ìlẹ̀kẹ̀ (coral vermelho + marfim)
+    envolvendo o pescoço/trapézio e descendo suavemente pelo peito — curva única contínua com
+    suavização laplaciana + projeção externa garantida (ZERO queixo, ZERO ombro, ZERO degrau!).
     """
-    neck_z = max(v.z for v in bl_verts[:13380]) - 0.285  # base do pescoço (~1.555 m)
+    bpy.context.view_layer.update()
+    neck_bone = arm_obj.data.bones.get("neck_01")
+    neck_base_z = (neck_bone.head_local.z - 0.005) if neck_bone else (max(v.z for v in bl_verts[:13380]) - 0.318)
+    neck_cy = neck_bone.head_local.y if neck_bone else 0.0
+
     bm_red = bmesh.new()
     bm_wht = bmesh.new()
 
     strands = [
-        (0.086, 0.048, 36, 0.0064),
-        (0.106, 0.092, 44, 0.0068),
-        (0.124, 0.142, 52, 0.0072),
-        (0.140, 0.194, 60, 0.0076),
+        (0.068, 0.062, 56, 0.0062),
+        (0.078, 0.112, 68, 0.0066),
+        (0.088, 0.165, 80, 0.0070),
+        (0.098, 0.218, 92, 0.0074),
     ]
-    for s_idx, (rad_x, drop, count, b_rad) in enumerate(strands):
+    for s_idx, (rx_max, drop, count, b_rad) in enumerate(strands):
+        # 1. Curva 3D contínua aproximada ao redor do pescoço e peito (sem ramos descontínuos!)
+        pts = []
         for i in range(count):
-            a = (i / count) * math.pi * 2.0
-            front_w = 0.5 + 0.5 * math.cos(a)  # 1 na frente (-Y), 0 atrás (+Y)
-            bz = neck_z + 0.015 - drop * (front_w ** 1.25)
-            rx_b, ry_b, cy_b = _slice_body_envelope(bl_verts, bz, z_band=0.03, x_limit=0.22)
-            # Mantém cada conta 1,2 cm PARA FORA da pele, mas abaixo do manto diagonal (+3,6 cm)!
-            bx = math.sin(a) * min(rad_x, rx_b + 0.012)
-            u_norm = min(0.95, abs(bx) / max(0.04, rx_b + 0.012))
-            depth_here = (ry_b + 0.014) * math.sqrt(max(0.05, 1.0 - u_norm * u_norm))
-            by = cy_b - depth_here if math.cos(a) >= 0 else cy_b + depth_here * 0.92
-            target_bm = bm_wht if ((i + s_idx) % 4 == 0) else bm_red
+            a = (i / count) * math.pi * 2.0  # 0 = frente (-Y), pi = nuca (+Y)
+            ca = math.cos(a)
+            sa = math.sin(a)
+            front_w = 0.5 + 0.5 * ca
+            # No pescoço/lateral/nuca fica rente ao pescoço (rx=0.062..0.074); no peito abre suavemente até rx_max
+            rx_here = (0.062 + 0.004 * s_idx) * (1.0 - front_w) + rx_max * front_w
+            bx = sa * rx_here
+            bz = neck_base_z + 0.014 - drop * (front_w ** 1.45)
+            # Sonda próxima da superfície real do pescoço/peito (nunca longe para não puxar o queixo!)
+            ry_here = 0.085 + 0.055 * front_w
+            cand = Vector((bx, neck_cy - ca * ry_here, bz))
+            ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(cand)
+            if ok and hit_nrm.length > 1e-4:
+                # Se por acaso acertar acima da base do pescoço no queixo, força projeção no pescoço/peito!
+                if hit_pt.z > neck_base_z + 0.030:
+                    ok2, hit_pt2, hit_nrm2, _ = body_obj.closest_point_on_mesh(Vector((bx, neck_cy - ca * 0.075, neck_base_z)))
+                    if ok2 and hit_nrm2.length > 1e-4:
+                        hit_pt, hit_nrm = hit_pt2, hit_nrm2
+                pos = hit_pt + hit_nrm.normalized() * (b_rad + 0.0032)
+            else:
+                pos = cand
+            pts.append(pos)
+
+        # 2. Suavização Laplaciana fechada (5 passadas) + re-projeção externa: 100% fluido e ZERO interseção!
+        for _ in range(5):
+            sm = []
+            for i in range(count):
+                p_prev = pts[(i - 1) % count]
+                p_curr = pts[i]
+                p_next = pts[(i + 1) % count]
+                avg = p_prev * 0.25 + p_curr * 0.50 + p_next * 0.25
+                ok, hit_pt, hit_nrm, _ = body_obj.closest_point_on_mesh(avg)
+                if ok and hit_nrm.length > 1e-4:
+                    # Só empurra para fora se o ponto suavizado ficou perto ou dentro da pele!
+                    signed_d = (avg - hit_pt).dot(hit_nrm.normalized())
+                    min_d = b_rad + 0.0028
+                    if signed_d < min_d:
+                        avg = hit_pt + hit_nrm.normalized() * min_d
+                sm.append(avg)
+            pts = sm
+
+        # 3. Instancia contas uniformemente espaçadas ao longo da curva contínua final!
+        for i, pos in enumerate(pts):
+            target_bm = bm_wht if ((i + s_idx) % 5 == 0) else bm_red
             ret = bmesh.ops.create_icosphere(target_bm, subdivisions=2, radius=b_rad)
-            bmesh.ops.translate(target_bm, vec=(bx, by, bz), verts=ret["verts"])
+            bmesh.ops.translate(target_bm, vec=pos, verts=ret["verts"])
 
     for suffix, bm_cur, mat_cur in (("Red", bm_red, coral_mat), ("White", bm_wht, white_mat)):
         m = bpy.data.meshes.new(f"{name_prefix}_Ileke{suffix}Mesh")
@@ -973,44 +1350,50 @@ def build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle"):
         ("macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions.target.gz", 0.55),
     ]
     bl_verts, uvs, body_faces, body_face_uvs = _load_mpfb_base_and_morph(targets, target_height_m=1.84)
-    skin_mat = make_african_skin_material("SangoAfricanSkinCycles", sweat_level=0.35, dust_level=0.10)
+    skin_mat = make_african_skin_material("SangoAfricanSkinCycles", sweat_level=0.15, dust_level=0.12, char_key="sango")
     arm_obj, body_obj, vg_map = _create_body_and_rig("Sango", bl_verts, uvs, body_faces, body_face_uvs, skin_mat)
 
     aso_mat = make_aso_oke_material("SangoAsoOke")
     indigo_mat = make_indigo_cloth_material("SangoIndigoTrim")
+    leopard_mat = make_animal_pelt_material("SangoRoyalLeopardPelt", "leopard_pelt_oyo.png")
     coral_mat = make_coral_beads_material("SangoIlekeRed", white=False)
     white_mat = make_coral_beads_material("SangoIlekeWhite", white=True)
     brass_mat = make_brass_material("SangoBrassCuffs")
     leather_mat = make_leather_material("SangoSandalsLeather", dark=True)
     hair_mat = make_dark_hair_material("SangoBraidsHair")
 
-    # 1. Saia real drapeada Aṣọ Òkè (envoltório contínuo de cintura até abaixo dos joelhos — ZERO leggings!)
-    skirt_zs = [0.36 + i * (1.04 - 0.36) / 14.0 for i in range(15)]
+    # 1. Saia real drapeada Aṣọ Òkè com dobras rústicas fundas (ZERO cara de plástico!)
+    skirt_zs = [0.36 + i * (1.04 - 0.36) / 16.0 for i in range(17)]
     _build_draped_tube_garment(
         "SangoRoyalWrapper", bl_verts, body_obj, skirt_zs, aso_mat,
-        segs=52, pad_x=0.024, pad_y=0.026,
-        flare_fn=lambda vf, z: 0.055 * (1.0 - vf),  # alarga suavemente na barra!
-        pleat_amp=0.011, pleat_freq=10, x_limit=0.25, thickness=0.008, subdivide=1
+        segs=60, pad_x=0.026, pad_y=0.028,
+        flare_fn=lambda vf, z: 0.062 * (1.0 - vf),
+        pleat_amp=0.018, pleat_freq=11, x_limit=0.25, thickness=0.009, subdivide=1
     )
 
-    # 2. Cinturão plano de tecido dobrado (Aṣọ Òkè + índigo — ZERO boia inflável!) + dobra frontal
-    sash_zs = [0.95 + i * (1.10 - 0.95) / 6.0 for i in range(7)]
+    # 2. Cinturão plano de couro escuro + avental frontal em PELE DE LEOPARDO REAL COM PELUGEM 3D (Awọ Ẹkùn!)
+    sash_zs = [0.975, 1.005, 1.035, 1.065, 1.095]
     _build_draped_tube_garment(
-        "SangoWaistSash", bl_verts, body_obj, sash_zs, indigo_mat,
-        segs=48, pad_x=0.032, pad_y=0.034,
-        flare_fn=lambda vf, z: 0.004 * math.sin(vf * math.pi),
-        pleat_amp=0.003, pleat_freq=14, x_limit=0.23, thickness=0.008, subdivide=1
+        "SangoWaistSash", bl_verts, body_obj, sash_zs, leather_mat,
+        segs=56, pad_x=0.036, pad_y=0.038,
+        flare_fn=None,
+        pleat_amp=0.0, pleat_freq=4, x_limit=0.24, thickness=0.009, subdivide=0
     )
-    _build_waist_flap("SangoWaistFlap", bl_verts, body_obj, aso_mat, z_top=1.06, z_bot=0.58, side_x=0.085)
+    leo_apron = _build_waist_flap("SangoLeopardApron", bl_verts, body_obj, leopard_mat, z_top=1.06, z_bot=0.52, side_x=0.02)
+    _add_cycles_fur(leo_apron, hair_length=0.024, count=1500, child_count=24, clump=0.28, rough=0.009, root_r=0.0009)
 
-    # 3. Manto diagonal Aṣọ Òkè sobre o ombro esquerdo (deixando o ombro direito atlético descoberto!)
-    _build_diagonal_shoulder_sash("SangoShoulderSash", bl_verts, body_obj, aso_mat)
+    # 3. MANTO REAL DE PELE DE LEOPARDO (AWỌ ẸKÙN) COLADO NO OMBRO COM PELUGEM 3D DENSA NO CYCLES!
+    leo_mantle = _build_diagonal_shoulder_sash(
+        "SangoLeopardPeltMantle", bl_verts, body_obj, leopard_mat,
+        half_w=0.115, clearance=0.022, jagged=True
+    )
+    _add_cycles_fur(leo_mantle, hair_length=0.024, count=2400, child_count=26, clump=0.26, rough=0.010, root_r=0.0009)
 
-    # 4. Colares reais de contas Ìlẹ̀kẹ̀ (4 voltas vermelho coral + marfim sobre o peito!)
-    _build_ileke_necklaces("Sango", bl_verts, arm_obj, coral_mat, white_mat)
+    # 4. Colares reais de contas Ìlẹ̀kẹ̀ projetados por RAY-CAST abaixo do queixo (100% fora do corpo!)
+    _build_ileke_necklaces("Sango", bl_verts, body_obj, arm_obj, coral_mat, white_mat)
 
-    # 5. Tranças reais Yorùbá (Ṣùkú) bem rentes ao crânio
-    _build_skull_braids("Sango", bl_verts, arm_obj, hair_mat)
+    # 5. Tranças reais Yorùbá (Ṣùkú) coladas exatamente ao crânio
+    _build_skull_braids("Sango", bl_verts, body_obj, arm_obj, hair_mat)
 
     # 6. Sandálias de couro real
     for side, fname in (("l", "foot_l"), ("r", "foot_r")):
@@ -1080,36 +1463,37 @@ def build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrio
         ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.30 + (variant % 3) * 0.15),
     ]
     bl_verts, uvs, body_faces, body_face_uvs = _load_mpfb_base_and_morph(targets, target_height_m=h_m)
-    skin_mat = make_african_skin_material(f"EsoSkin_{variant}", sweat_level=0.45, dust_level=0.22)
+    skin_mat = make_african_skin_material(f"EsoSkin_{variant}", sweat_level=0.20, dust_level=0.24, char_key="eso")
     arm_obj, body_obj, vg_map = _create_body_and_rig(f"EsoWarrior_{variant}", bl_verts, uvs, body_faces, body_face_uvs, skin_mat)
 
     lifidi_mat = make_quilted_lifidi_material(f"EsoLifidi_{variant}")
+    fur_hide_mat = make_animal_pelt_material(f"EsoSavannahHideFur_{variant}", "savannah_hide_fur.png")
     leather_dark = make_leather_material(f"EsoLeather_{variant}", dark=True)
-    leather_shield = make_leather_material(f"EsoShieldHide_{variant}", dark=False)
+    leather_shield = make_animal_pelt_material(f"EsoShieldOxhideFur_{variant}", "savannah_hide_fur.png")
     indigo_mat = make_indigo_cloth_material(f"EsoIndigo_{variant}")
-    wood_mat = make_carved_iroko_wood_material(f"EsoSpearWood_{variant}", polished_patina=False)
-    iron_mat = make_forged_iron_material(f"EsoIron_{variant}")
+    wood_mat = make_weathered_wood_ph_material(f"EsoSpearWood_{variant}") if polyhaven_ready() else make_carved_iroko_wood_material(f"EsoSpearWood_{variant}", polished_patina=False)
+    iron_mat = make_scratched_metal_ph_material(f"EsoIron_{variant}", brass=False) if polyhaven_ready() else make_forged_iron_material(f"EsoIron_{variant}")
     brass_mat = make_brass_material(f"EsoBrass_{variant}")
 
-    # 1. Túnica acolchoada Lifidi contínua fechando suavemente até o pescoço (sem vão nem corte serrilhado!)
-    tunic_zs = [0.56 + i * (1.525 - 0.56) / 18.0 for i in range(19)]
+    # 1. Túnica acolchoada Lifidi rústica com dobras orgânicas (tecido grosso de tear, ZERO plástico!)
+    tunic_zs = [0.56 + i * (1.50 - 0.56) / 18.0 for i in range(19)]
     _build_draped_tube_garment(
         f"EsoLifidiTunic_{variant}", bl_verts, body_obj, tunic_zs, lifidi_mat,
-        segs=52, pad_x=0.024, pad_y=0.026,
-        flare_fn=lambda vf, z: 0.065 * max(0.0, 0.55 - vf) - (0.045 * max(0.0, (vf - 0.88) / 0.12)),
-        pleat_amp=0.005, pleat_freq=8, x_limit=0.22, thickness=0.014, subdivide=1
+        segs=56, pad_x=0.024, pad_y=0.026,
+        flare_fn=lambda vf, z: 0.068 * max(0.0, 0.55 - vf) - (0.045 * max(0.0, (vf - 0.88) / 0.12)),
+        pleat_amp=0.013, pleat_freq=9, x_limit=0.22, thickness=0.014, subdivide=1
     )
-    # Ombreira/gola reforçada em couro escuro cobrindo perfeitamente a transição pescoço-ombros!
-    collar_zs = [1.46, 1.495, 1.535, 1.565]
-    _build_draped_tube_garment(
-        f"EsoLeatherCollar_{variant}", bl_verts, body_obj, collar_zs, leather_dark,
-        segs=40, pad_x=0.028, pad_y=0.026,
-        flare_fn=lambda vf, z: 0.045 * (1.0 - vf),
-        pleat_amp=0.0, pleat_freq=4, x_limit=0.17, thickness=0.012, subdivide=1
-    )
-    # Mangas curtas acolchoadas Lifidi (apenas na porção do braço abaixo do ombro — sem borda serrilhada no topo!)
+    # MANTO ANATÔMICO DE COURO ANIMAL COM PELUGEM 3D REAL MOLDADO NOS OMBROS E PESCOÇO!
+    shaggy_mantle = _build_shaggy_shoulder_pelt(f"EsoShaggyHideMantle_{variant}", bl_verts, body_obj, fur_hide_mat, leather_dark)
+    _add_cycles_fur(shaggy_mantle, hair_length=0.046, count=2100, child_count=26, clump=0.40, rough=0.017, root_r=0.0012)
+
+    # Avental de pele animal peluda na cintura por cima do Lifidi!
+    hide_apron = _build_waist_flap(f"EsoFurApron_{variant}", bl_verts, body_obj, fur_hide_mat, z_top=1.02, z_bot=0.58, side_x=0.0)
+    _add_cycles_fur(hide_apron, hair_length=0.044, count=1300, child_count=22, clump=0.38, rough=0.016, root_r=0.0012)
+
+    # Mangas curtas acolchoadas Lifidi
     _build_fitted_sleeve_or_pants(
-        f"EsoSleeves_{variant}", body_obj, z_min=1.22, z_max=1.48, inflate_m=0.022, mat=lifidi_mat,
+        f"EsoSleeves_{variant}", body_obj, z_min=1.22, z_max=1.46, inflate_m=0.022, mat=lifidi_mat,
         mask_fn=lambda c: abs(c.x) >= 0.175 and abs(c.x) <= 0.36, subdivide=1
     )
     # Calças guerreiras índigo (Ṣòkòtò) da cintura até o tornozelo (sem buraco no joelho!)
@@ -1131,13 +1515,13 @@ def build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrio
         segs=48, pad_x=0.044, pad_y=0.046,
         pleat_amp=0.0, pleat_freq=4, x_limit=0.24, thickness=0.009, subdivide=0
     )
-    # Amuletos de couro (Tírà) no peito — detalhe histórico inconfundível da cavalaria de Ọ̀yọ́!
-    rx_ch, ry_ch, cy_ch = _slice_body_envelope(bl_verts, 1.28, z_band=0.04, x_limit=0.24)
-    for ti, (tx, tz) in enumerate(((-0.075, 1.32), (0.0, 1.27), (0.075, 1.32))):
-        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(tx, cy_ch - ry_ch - 0.044, tz))
+    # Amuletos de couro (Tírà) logo abaixo da borda peluda do manto — detalhe histórico inconfundível da cavalaria de Ọ̀yọ́!
+    rx_ch, ry_ch, cy_ch = _slice_body_envelope(bl_verts, 1.18, z_band=0.04, x_limit=0.24)
+    for ti, (tx, tz) in enumerate(((-0.072, 1.19), (0.0, 1.14), (0.072, 1.19))):
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=(tx, cy_ch - ry_ch - 0.048, tz))
         amulet = bpy.context.active_object
         amulet.name = f"EsoTiraAmulet_{variant}_{ti}"
-        amulet.scale = (0.044, 0.018, 0.058)
+        amulet.scale = (0.042, 0.018, 0.056)
         amulet.data.materials.append(leather_dark)
         _attach_to_bone_rest(amulet, arm_obj, "spine_03", amulet.location)
 
@@ -1216,12 +1600,30 @@ def build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrio
     shm = bpy.data.meshes.new(f"ShieldBody_{variant}")
     bm_sh.to_mesh(shm)
     bm_sh.free()
+    # UV planar na face do escudo para a pelagem real do couro bovino/antílope!
+    uv_sh = shm.uv_layers.new(name="UVMap")
+    for poly in shm.polygons:
+        for li in poly.loop_indices:
+            co = shm.vertices[shm.loops[li].vertex_index].co
+            uv_sh.data[li].uv = (co.x * 1.3 + 0.5, co.y * 1.3 + 0.5)
     sh_obj = bpy.data.objects.new(f"ShieldBody_{variant}", shm)
     bpy.context.scene.collection.objects.link(sh_obj)
     sh_obj.parent = shield_root
+    # Slot 0 = frente com pelugem marrom/ruiva; Slot 1 = verso em couro escuro curtido (ZERO verso branco!)
     sh_obj.data.materials.append(leather_shield)
+    sh_obj.data.materials.append(leather_dark)
     for p in sh_obj.data.polygons:
         p.use_smooth = True
+        p.material_index = 0 if p.center.z > 0.004 else 1
+    # Pelugem curta rústica APENAS na face frontal convexa (z > 0.005) penteada para baixo sob gravidade!
+    vg_sf = sh_obj.vertex_groups.new(name="ShieldFrontFur")
+    front_ids = [v.index for v in sh_obj.data.vertices if v.co.z > 0.005]
+    if front_ids:
+        vg_sf.add(front_ids, 1.0, "REPLACE")
+    _add_cycles_fur(
+        sh_obj, hair_length=0.020, count=1300, child_count=20, clump=0.34, rough=0.009,
+        root_r=0.0010, align_dir=(0.0, -1.0, 0.0), density_vg="ShieldFrontFur"
+    )
 
     # Borda costurada de couro escuro ao redor do escudo
     bpy.ops.mesh.primitive_torus_add(major_radius=0.355, minor_radius=0.016, major_segments=36, minor_segments=10, location=(0, 0, 0.01))

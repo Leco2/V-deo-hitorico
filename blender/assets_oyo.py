@@ -23,13 +23,15 @@ from materials_oyo import (
 )
 
 
-def _smooth(obj, subdiv=0):
+def _smooth(obj, subdiv=0, adaptive=False):
     for p in obj.data.polygons:
         p.use_smooth = True
-    if subdiv > 0:
+    if subdiv > 0 or adaptive:
         mod = obj.modifiers.new("Subsurf", "SUBSURF")
-        mod.levels = subdiv
-        mod.render_levels = subdiv
+        mod.levels = max(1, subdiv)
+        mod.render_levels = max(2, subdiv)
+        if adaptive and hasattr(mod, "use_adaptive_subdivision"):
+            mod.use_adaptive_subdivision = True
 
 
 def _link(name, mesh, parent=None, mat=None, loc=(0, 0, 0), rot=(0, 0, 0)):
@@ -239,23 +241,37 @@ def _build_gnarled_root_mesh(name, ctrl_pts, r_segs=14, subdiv_len=5, seed=0):
     m = bpy.data.meshes.new(name)
     bm.to_mesh(m)
     bm.free()
+    # UV métrico cilíndrico contínuo para casca fotogramétrica 2K (NormalMap + Displacement!)
+    uv_layer = m.uv_layers.new(name="UVMap")
+    for poly in m.polygons:
+        for li in poly.loop_indices:
+            co = m.vertices[m.loops[li].vertex_index].co
+            uv_layer.data[li].uv = (math.atan2(co.y, co.x) / math.pi, (co.z + co.x * 0.4) * 0.85)
     for p in m.polygons:
         p.use_smooth = True
     return m
 
 
-def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
-    """Muralha defensiva laterítica Odì de Ọ̀yọ́-Ilé em ruínas, com variação orgânica por `seed`."""
+def build_ruined_odi_wall(
+    location=(0, 0, 0),
+    with_roots=True,
+    seed=0,
+    mud_mat=None,
+    root_mat=None,
+    grass_mat=None,
+    include_procedural_grass=True,
+):
+    """Muralha defensiva laterítica Odì de Ọ̀yọ́-Ilé em ruínas, com UV métrico real para PBR 2K."""
     root = bpy.data.objects.new(f"OdiRuinedWall_{seed}", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = Vector(location)
 
-    mud_ruin = make_laterite_mud_material(f"OdiLateriteRuined_{seed}", ruined=True)
-    root_bark = make_gnarled_root_bark_material(f"GiantRootsBark_{seed}")
-    grass_mat = make_thatch_or_grass_material(f"SavannahTallGrass_{seed}", dry=True)
+    mud_ruin = mud_mat or make_laterite_mud_material(f"OdiLateriteRuined_{seed}", ruined=True)
+    root_bark = root_mat or make_gnarled_root_bark_material(f"GiantRootsBark_{seed}")
+    grass_m = grass_mat or make_thatch_or_grass_material(f"SavannahTallGrass_{seed}", dry=True)
 
-    # Muralha trapezoidal erodida (14 m comprimento, 2,6 m base, até 4,8 m altura com brechas únicas por seed!)
-    nx, nz = 56, 24
+    # Muralha trapezoidal de PEDRA + BARRO erodida (alta resolução 112x44 com degraus quebrados — ZERO onda lisa!)
+    nx, nz = 112, 44
     verts = []
     faces = []
     b1_pos = 0.68 if seed == 0 else (0.25 + ((seed * 37) % 55) * 0.01)
@@ -267,14 +283,22 @@ def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
             x = (fx - 0.5) * 14.0
             breach = (
                 1.0
-                - (0.54 if seed == 0 else 0.42 + (seed % 3) * 0.14) * math.exp(-((fx - b1_pos) / 0.14) ** 2)
-                - 0.26 * math.exp(-((fx - b2_pos) / 0.13) ** 2)
+                - (0.52 if seed == 0 else 0.42 + (seed % 3) * 0.14) * math.exp(-((fx - b1_pos) / 0.13) ** 2)
+                - 0.28 * math.exp(-((fx - b2_pos) / 0.11) ** 2)
             )
-            max_h = (4.55 * breach) + math.sin(x * 1.15 + seed * 1.9) * 0.30 + math.cos(x * 2.8 - seed) * 0.16
+            # Degraus quebrados irregulares de blocos de pedra/laterita desabados (substitui onda lisa!)
+            step_x = math.floor(x * 1.45 + seed)
+            block_step = (((int(step_x) * 37 + seed * 13) % 11) - 5) * 0.055
+            crag_top = math.sin(x * 2.9 + seed) * 0.18 + math.cos(x * 6.3 - seed * 2) * 0.11 + block_step
+            max_h = max(1.15, (4.45 * breach) + crag_top)
             z = fz * max_h
-            # Camadas/sulcos horizontais sutis de adobe + erosão vertical na superfície
-            course_bump = math.sin(z * 5.8 + x * 0.35) * 0.045
-            half_thick = (1.35 * (1.0 - fz * 0.52)) + math.sin(x * 0.85 + z * 1.2 + seed) * 0.14 + course_bump
+            # Fiadas de pedra/barro + reentrâncias verticais de erosão + blocos salientes em 3D!
+            course_bump = math.sin(z * 7.2 + x * 0.45) * 0.055
+            stone_chunk = math.sin(x * 3.8 + math.floor(z * 2.6) * 2.1 + seed) * 0.075
+            rain_gully = math.sin(x * 5.2 + seed * 3.1) * 0.065 * fz
+            # Base mais larga formando talude natural no contato com o chão
+            base_flare = 0.45 * math.exp(-((z / 0.75) ** 2))
+            half_thick = (1.30 * (1.0 - fz * 0.48)) + base_flare + course_bump + stone_chunk + rain_gully
             verts.append((x, -half_thick, z))
             verts.append((x, half_thick, z))
 
@@ -290,16 +314,23 @@ def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
 
     wm = bpy.data.meshes.new(f"OdiWallMesh_{seed}")
     wm.from_pydata(verts, [], faces)
+    # UV métrico limpo (1 tile = 3,2 m) para mapas PBR 2K (Diffuse + NormalGL + Roughness + Displacement)!
+    uv_w = wm.uv_layers.new(name="UVMap")
+    for poly in wm.polygons:
+        for li in poly.loop_indices:
+            co = wm.vertices[wm.loops[li].vertex_index].co
+            uv_w.data[li].uv = ((co.x + 7.0) / 3.2, (co.z + abs(co.y) * 0.35) / 3.2)
     wm.update()
     wall = _link(f"OdiWallBody_{seed}", wm, parent=root, mat=mud_ruin)
-    _smooth(wall, subdiv=1)
+    # Subdivisão física fixa (render_levels=2 -> ~79 mil polígonos na muralha para Displacement real sem estourar RAM!)
+    _smooth(wall, subdiv=2 if seed == 0 else 1, adaptive=False)
 
     # Raízes gigantes retorcidas + gavinhas secundárias (SOMENTE na muralha principal ou onde solicitado!)
     if with_roots:
         # Tronco antigo partido abraçando o topo da muralha + 11 raízes principais e secundárias sinuosas!
         root_paths = [
-            # Tronco partido retorcido emergindo do topo da muralha
-            [(0.15, 0.05, 5.55, 0.24), (0.28, -0.02, 4.95, 0.34), (0.20, -0.10, 4.35, 0.44), (0.12, -0.45, 3.80, 0.36)],
+            # Base do tronco fundida diretamente na árvore africana real plantada no topo (z ~ 4.4 m — ZERO toco cortado!)
+            [(0.18, 0.08, 4.75, 0.28), (0.22, -0.02, 4.40, 0.38), (0.18, -0.14, 4.05, 0.42), (0.12, -0.45, 3.65, 0.34)],
             # Raiz mestra esquerda descendo em S sobre o barro rachado
             [(0.15, -0.25, 4.25, 0.34), (-0.45, -0.82, 3.45, 0.24), (-1.05, -1.18, 2.55, 0.19), (-1.85, -1.42, 1.55, 0.14), (-2.65, -1.78, 0.65, 0.09), (-3.85, -2.55, 0.02, 0.03)],
             # Raiz mestra direita serpenteando até os escombros
@@ -319,9 +350,9 @@ def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
         for r_idx, pts in enumerate(root_paths):
             rm = _build_gnarled_root_mesh(f"GiantRoot_{seed}_{r_idx}", pts, r_segs=16, subdiv_len=6, seed=seed * 17 + r_idx)
             robj = _link(f"GiantRoot_{seed}_{r_idx}", rm, parent=root, mat=root_bark)
-            _smooth(robj, subdiv=1)
+            _smooth(robj, subdiv=1, adaptive=False)
 
-    # Blocos caídos / escombros de laterita na base da ruína (com variedade angular!)
+    # Blocos caídos / escombros de laterita na base da ruína (com UV para PBR 2K!)
     for rb in range(18):
         bm_rb = bmesh.new()
         bmesh.ops.create_icosphere(bm_rb, subdivisions=2, radius=0.22 + ((rb + seed) % 4) * 0.13)
@@ -331,38 +362,44 @@ def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
         rm_b = bpy.data.meshes.new(f"Rubble_{seed}_{rb}")
         bm_rb.to_mesh(rm_b)
         bm_rb.free()
+        uv_r = rm_b.uv_layers.new(name="UVMap")
+        for poly in rm_b.polygons:
+            for li in poly.loop_indices:
+                co = rm_b.vertices[rm_b.loops[li].vertex_index].co
+                uv_r.data[li].uv = (co.x * 1.6, co.y * 1.6 + co.z * 1.2)
         for p in rm_b.polygons:
             p.use_smooth = True
         rx = -5.8 + rb * 0.68 + math.sin(rb * 3.1 + seed) * 0.35
         ry = -1.48 - ((rb + seed) % 4) * 0.38
         _link(f"Rubble_{seed}_{rb}", rm_b, parent=root, mat=mud_ruin, loc=(rx, ry, 0.10), rot=(0.25 * rb, 0.15 * rb, rb + seed))
 
-    # Touceiras densas e curvas de capim alto na base da muralha
-    bm_g = bmesh.new()
-    for tuft in range(72):
-        tx = -6.6 + (tuft / 71.0) * 13.2 + math.sin(tuft * 4.3 + seed) * 0.42
-        ty = -1.45 - ((tuft * 29 + seed * 11) % 22) * 0.11
-        for blade in range(14):
-            ang = (blade / 14.0) * math.pi * 2.0 + tuft * 0.4 + seed
-            h = 0.58 + ((tuft * 7 + blade * 11 + seed * 3) % 10) * 0.10
-            lean = 0.26 + (blade % 4) * 0.12
-            bx = tx + math.cos(ang) * 0.15
-            by = ty + math.sin(ang) * 0.15
-            dx = math.cos(ang) * lean
-            dy = math.sin(ang) * lean
-            px = -math.sin(ang) * 0.020
-            py = math.cos(ang) * 0.020
-            v0 = bm_g.verts.new((bx - px, by - py, -0.04))
-            v1 = bm_g.verts.new((bx + px, by + py, -0.04))
-            v2 = bm_g.verts.new((bx + dx * 0.52 + px * 0.45, by + dy * 0.52 + py * 0.45, h * 0.60))
-            v3 = bm_g.verts.new((bx + dx * 0.52 - px * 0.45, by + dy * 0.52 - py * 0.45, h * 0.60))
-            v4 = bm_g.verts.new((bx + dx, by + dy, h))
-            bm_g.faces.new((v0, v1, v2, v3))
-            bm_g.faces.new((v3, v2, v4))
-    gm = bpy.data.meshes.new(f"SavannahGrassTufts_{seed}")
-    bm_g.to_mesh(gm)
-    bm_g.free()
-    _link(f"SavannahGrassTufts_{seed}", gm, parent=root, mat=grass_mat)
+    # Touceiras procedurais opcionais (desligadas quando usamos capim fotogramétrico real do Poly Haven!)
+    if include_procedural_grass:
+        bm_g = bmesh.new()
+        for tuft in range(72):
+            tx = -6.6 + (tuft / 71.0) * 13.2 + math.sin(tuft * 4.3 + seed) * 0.42
+            ty = -1.45 - ((tuft * 29 + seed * 11) % 22) * 0.11
+            for blade in range(14):
+                ang = (blade / 14.0) * math.pi * 2.0 + tuft * 0.4 + seed
+                h = 0.58 + ((tuft * 7 + blade * 11 + seed * 3) % 10) * 0.10
+                lean = 0.26 + (blade % 4) * 0.12
+                bx = tx + math.cos(ang) * 0.15
+                by = ty + math.sin(ang) * 0.15
+                dx = math.cos(ang) * lean
+                dy = math.sin(ang) * lean
+                px = -math.sin(ang) * 0.020
+                py = math.cos(ang) * 0.020
+                v0 = bm_g.verts.new((bx - px, by - py, -0.04))
+                v1 = bm_g.verts.new((bx + px, by + py, -0.04))
+                v2 = bm_g.verts.new((bx + dx * 0.52 + px * 0.45, by + dy * 0.52 + py * 0.45, h * 0.60))
+                v3 = bm_g.verts.new((bx + dx * 0.52 - px * 0.45, by + dy * 0.52 - py * 0.45, h * 0.60))
+                v4 = bm_g.verts.new((bx + dx, by + dy, h))
+                bm_g.faces.new((v0, v1, v2, v3))
+                bm_g.faces.new((v3, v2, v4))
+        gm = bpy.data.meshes.new(f"SavannahGrassTufts_{seed}")
+        bm_g.to_mesh(gm)
+        bm_g.free()
+        _link(f"SavannahGrassTufts_{seed}", gm, parent=root, mat=grass_m)
 
     return root
 
@@ -370,28 +407,124 @@ def build_ruined_odi_wall(location=(0, 0, 0), with_roots=True, seed=0):
 def build_ose_sango(location=(0, 0, 0), scale=1.0):
     """
     Oṣé Ṣàngó — machado duplo cerimonial tradicional Yorùbá (~0,62 m de altura):
-    Cabo esculpido em madeira Iroko + 2 lâminas simétricas em arco (ẹdun àrá) + anéis de ferro forjado.
+    - Duas PEDRAS TALHADAS (Ẹdun Àrá — pedras de raio em basalto/granito lascado com PBR 2K `rock_boulder_cracked`!)
+    - Amarração cruzada em couro curtido 2K (`leather_red_02`) + anéis de ferro forjado arranhado (`metal_plate_02`)
+    - Cabo de madeira dura Iroko (`rough_wood` 2K) com ENTALHES REAIS EM YORÙBÁ (`ṢÀNGÓ • KÁBÍYÈSÍ • Ọ̀YỌ́ • ẸDUN ÀRÁ`),
+      raios em zigue-zague e marcas sagradas de Odù gravados em baixo-relevo na madeira!
     """
+    from pathlib import Path
+    from cycles_utils import find_node, set_input
+    from polyhaven_oyo import (
+        PH_ROOT,
+        _load_image,
+        make_ph_pbr_material,
+        make_scratched_metal_ph_material,
+        make_worn_leather_ph_material,
+        polyhaven_ready,
+    )
+
     root = bpy.data.objects.new("OseSangoRelic", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = Vector(location)
     root.scale = (scale, scale, scale)
 
-    wood_mat = make_carved_iroko_wood_material("OseSangoIroko", polished_patina=True)
-    iron_mat = make_forged_iron_material("OseSangoIronBand")
+    # 1. Material do cabo: madeira Iroko 2K real (`rough_wood`) + mapa de entalhe Yorùbá em baixo-relevo!
+    carving_png = Path(__file__).resolve().parent.parent / "assets_3d" / "textures_custom" / "ose_sango_yoruba_carving.png"
+    if polyhaven_ready():
+        wood_mat = make_ph_pbr_material(
+            "rough_wood", name="OseSangoYorubaWood2K", uv_scale=(1.4, 2.2, 1.4),
+            tint_rgb=(0.56, 0.36, 0.21), tint_fac=0.56, normal_strength=1.45, disp_scale=0.012,
+            use_uv=True, anti_tile=False
+        )
+        # Pedra talhada (Ẹdun Àrá — basalto/granito escuro lascado com arestas claras!)
+        stone_mat = make_ph_pbr_material(
+            "rock_boulder_cracked", name="OseEdunAraCarvedStone2K", uv_scale=(2.2, 2.2, 2.2),
+            tint_rgb=(0.48, 0.44, 0.40), tint_fac=0.55, normal_strength=1.80, disp_scale=0.016,
+            rough_add=-0.06, use_uv=True, anti_tile=False
+        )
+        # Destaca lascas claras nas quinas da pedra talhada via Pointiness (reage na contraluz!)
+        snt = stone_mat.node_tree
+        sbsdf = find_node(snt.nodes, "BSDF_PRINCIPLED")
+        sgeom = snt.nodes.new("ShaderNodeNewGeometry")
+        spt = snt.nodes.new("ShaderNodeMapRange")
+        spt.clamp = True
+        spt.inputs["From Min"].default_value = 0.50
+        spt.inputs["From Max"].default_value = 0.62
+        spt.inputs["To Min"].default_value = 0.0
+        spt.inputs["To Max"].default_value = 0.38
+        snt.links.new(sgeom.outputs["Pointiness"], spt.inputs["Value"])
+        sbc = sbsdf.inputs["Base Color"]
+        if sbc.is_linked:
+            old_sock = sbc.links[0].from_socket
+            snt.links.remove(sbc.links[0])
+            smx = snt.nodes.new("ShaderNodeMix")
+            smx.data_type = "RGBA"
+            snt.links.new(spt.outputs["Result"], smx.inputs["Factor"])
+            snt.links.new(old_sock, smx.inputs[6])
+            smx.inputs[7].default_value = (0.34, 0.30, 0.26, 1.0)
+            snt.links.new(smx.outputs[2], sbc)
 
-    # Cabo esculpido com anéis rituais e cabeça central (altura 0,58 m)
-    z_segs, r_segs = 44, 24
+        iron_mat = make_scratched_metal_ph_material("OseSangoIronBand2K", brass=False)
+        leather_mat = make_worn_leather_ph_material("OseSangoLashingLeather2K", dark=True)
+    else:
+        wood_mat = make_carved_iroko_wood_material("OseSangoIroko", polished_patina=True)
+        stone_mat = make_granite_hill_material("OseEdunAraStoneFallback")
+        iron_mat = make_forged_iron_material("OseSangoIronBand")
+        leather_mat = wood_mat
+
+    # Injeta o mapa 2K de inscrições Yorùbá e raios (escurecendo e esculpindo o sulco no cabo!)
+    if carving_png.exists():
+        wnt = wood_mat.node_tree
+        wbsdf = find_node(wnt.nodes, "BSDF_PRINCIPLED")
+        wtc = wnt.nodes.new("ShaderNodeTexCoord")
+        t_carv = wnt.nodes.new("ShaderNodeTexImage")
+        t_carv.image = _load_image(carving_png, "Non-Color")
+        wnt.links.new(wtc.outputs["UV"], t_carv.inputs["Vector"])
+
+        # Escurece os sulcos entalhados/pirogravados (0 = preto queimado no entalhe, 1 = madeira intacta)
+        wbc = wbsdf.inputs["Base Color"]
+        if wbc.is_linked:
+            src_col = wbc.links[0].from_socket
+            wnt.links.remove(wbc.links[0])
+            cramp = wnt.nodes.new("ShaderNodeValToRGB")
+            cramp.color_ramp.elements[0].position = 0.20
+            cramp.color_ramp.elements[0].color = (0.06, 0.03, 0.015, 1.0)  # sulco pirogravado profundo
+            cramp.color_ramp.elements[1].position = 0.80
+            cramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+            wnt.links.new(t_carv.outputs["Color"], cramp.inputs["Fac"])
+            wmx = wnt.nodes.new("ShaderNodeMix")
+            wmx.data_type = "RGBA"
+            wmx.blend_type = "MULTIPLY"
+            wmx.inputs["Factor"].default_value = 0.92
+            wnt.links.new(src_col, wmx.inputs[6])
+            wnt.links.new(cramp.outputs["Color"], wmx.inputs[7])
+            wnt.links.new(wmx.outputs[2], wbc)
+
+        # Bump profundo do entalhe Yorùbá somado ao Normal Map da madeira!
+        b_carv = wnt.nodes.new("ShaderNodeBump")
+        b_carv.inputs["Strength"].default_value = 0.95
+        b_carv.inputs["Distance"].default_value = 0.008
+        wnt.links.new(t_carv.outputs["Color"], b_carv.inputs["Height"])
+        wnrm = wbsdf.inputs["Normal"]
+        if wnrm.is_linked:
+            prev_n = wnrm.links[0].from_socket
+            wnt.links.remove(wnrm.links[0])
+            wnt.links.new(prev_n, b_carv.inputs["Normal"])
+        wnt.links.new(b_carv.outputs["Normal"], wnrm)
+
+    # 2. Cabo esculpido de madeira dura Iroko (0,58 m) com UV cilíndrico limpo para as inscrições Yorùbá!
+    z_segs, r_segs = 52, 32
     verts, faces = [], []
     for iz in range(z_segs + 1):
         t = iz / z_segs
         z = t * 0.58
-        r = 0.022 + 0.008 * math.sin(t * math.pi)
-        if 0.62 < t < 0.84:
-            # Cabeça estilizada central de onde brotam as duas lâminas do raio
-            r = 0.038 + 0.014 * math.sin(((t - 0.62) / 0.22) * math.pi)
-        elif 0.14 < t < 0.28 or 0.44 < t < 0.54:
-            r += 0.006 * math.sin(t * 75.0) ** 2
+        r = 0.023 + 0.007 * math.sin(t * math.pi)
+        if 0.66 < t < 0.88:
+            # Encaixe robusto onde as duas pedras talhadas são cravadas e amarradas
+            r = 0.036 + 0.012 * math.sin(((t - 0.66) / 0.22) * math.pi)
+        elif 0.06 < t < 0.14 or 0.58 < t < 0.64:
+            # Anéis esculpidos rituais no punho
+            r += 0.005 * math.sin(t * 95.0) ** 2
         for ir in range(r_segs):
             a = (ir / r_segs) * math.pi * 2.0
             verts.append((math.cos(a) * r, math.sin(a) * r, z))
@@ -405,33 +538,79 @@ def build_ose_sango(location=(0, 0, 0), scale=1.0):
             faces.append((a, d, c, b))
     hm = bpy.data.meshes.new("OseHandle")
     hm.from_pydata(verts, [], faces)
+    # UV cilíndrico contínuo (Y=1 no topo perto das pedras, Y=0 na base -> texto Yorùbá em pé e legível!)
+    uv_h = hm.uv_layers.new(name="UVMap")
+    for poly in hm.polygons:
+        for li in poly.loop_indices:
+            vi = hm.loops[li].vertex_index
+            iz = vi // r_segs
+            ir = vi % r_segs
+            u = ir / r_segs
+            v = iz / z_segs
+            uv_h.data[li].uv = (u, v)
     hm.update()
     hobj = _link("OseHandle", hm, parent=root, mat=wood_mat)
     _smooth(hobj, subdiv=1)
 
-    # Duas lâminas simétricas em arco aberto (ẹdun àrá — raio duplo)
+    # 3. DUAS PEDRAS TALHADAS (ẸDUN ÀRÁ — pedras de raio lascadas à mão, ZERO madeira lisa!)
     for side, sname in ((1, "R"), (-1, "L")):
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
-        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=6, use_grid_fill=True)
+        bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=9, use_grid_fill=True)
         for v in bm.verts:
-            u = (v.co.x + 0.5)  # 0 (centro) -> 1 (gume externo)
-            w = v.co.z          # -0.5..+0.5 (altura da lâmina alargando para fora!)
-            d = v.co.y          # espessura afinando no gume
-            x = side * (0.025 + u * 0.165)
-            z = 0.49 + u * 0.055 + w * (0.045 + u * 0.145)
-            y = d * (0.028 * (1.0 - u * 0.72))
+            u = (v.co.x + 0.5)   # 0 (encaixe no cabo) -> 1 (gume lascado externo)
+            w = v.co.z           # -0.5..+0.5 (alarga em cunha talhada para fora!)
+            d = v.co.y           # espessura grossa no centro afinando em gume de pedra lascada!
+            # Lascas orgânicas de talhe em pedra (conchoidal flaking!)
+            flake = (
+                0.0045 * math.sin(u * 26.0 + w * 18.0 + side)
+                + 0.0032 * math.cos(u * 42.0 - w * 29.0)
+                + 0.0020 * math.sin(u * 70.0 + d * 40.0)
+            )
+            edge_chip = 0.008 * math.sin(w * 28.0 + side * 2.0) * (u ** 2)
+            # Forma autêntica de pedra de raio (celta neolítica talhada alargando em arco!)
+            x = side * (0.018 + u * 0.168 + edge_chip)
+            arc_lift = 0.042 * (u ** 1.35)
+            blade_half_h = 0.042 + 0.135 * (u ** 0.85)
+            # Arredonda levemente os cantos da cunha de pedra
+            corner_round = 1.0 - 0.16 * (abs(w) * 2.0) ** 3 * (u ** 2)
+            z = 0.455 + arc_lift + w * blade_half_h * corner_round
+            # Perfil biconvexo de pedra talhada (mais espessa na lombada central, afiando no gume!)
+            thick = (0.036 * (1.0 - 0.78 * (u ** 1.45)) * (1.0 - 0.35 * (abs(w) * 2.0) ** 2)) + flake
+            y = d * max(0.003, thick)
             v.co = Vector((x, y, z))
-        lm = bpy.data.meshes.new(f"OseBlade_{sname}")
+
+        lm = bpy.data.meshes.new(f"OseEdunAraStone_{sname}")
         bm.to_mesh(lm)
         bm.free()
-        lobj = _link(f"OseBlade_{sname}", lm, parent=root, mat=wood_mat)
+        uv_s = lm.uv_layers.new(name="UVMap")
+        for poly in lm.polygons:
+            for li in poly.loop_indices:
+                co = lm.vertices[lm.loops[li].vertex_index].co
+                uv_s.data[li].uv = (co.x * 5.0 + 0.5, co.z * 5.0)
+        lobj = _link(f"OseEdunAraStone_{sname}", lm, parent=root, mat=stone_mat)
         _smooth(lobj, subdiv=1)
 
-    # 2 anéis de ferro forjado prendendo o colo do cabo
-    for z_ring in (0.34, 0.39):
+    # 4. Amarração cruzada em X de tiras de couro curtido 2K prendendo as duas pedras talhadas no cabo!
+    for idx, (ang_x, ang_y, z_off) in enumerate((
+        (36, 38, 0.46), (-36, 38, 0.46), (36, -38, 0.46), (-36, -38, 0.46),
+        (10, 0, 0.41), (-10, 0, 0.50),
+    )):
         bpy.ops.mesh.primitive_torus_add(
-            major_radius=0.032, minor_radius=0.006, major_segments=24, minor_segments=10, location=(0, 0, z_ring)
+            major_radius=0.048, minor_radius=0.0085, major_segments=28, minor_segments=10,
+            location=(0, 0, z_off)
+        )
+        strap = bpy.context.active_object
+        strap.name = f"OseLeatherStrap_{idx}"
+        strap.parent = root
+        strap.rotation_euler = Euler((math.radians(ang_x), math.radians(ang_y), 0.0), "XYZ")
+        strap.scale = (1.15, 0.88, 1.0)
+        strap.data.materials.append(leather_mat)
+
+    # 5. 2 anéis de ferro forjado arranhado prendendo a base da cabeça do machado
+    for z_ring in (0.365, 0.395):
+        bpy.ops.mesh.primitive_torus_add(
+            major_radius=0.032, minor_radius=0.0065, major_segments=24, minor_segments=10, location=(0, 0, z_ring)
         )
         ring = bpy.context.active_object
         ring.parent = root
