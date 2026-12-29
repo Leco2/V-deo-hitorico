@@ -116,17 +116,17 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
     nt.links.new(ao.outputs["AO"], col_ao.inputs[7])
     nt.links.new(col_ao.outputs[2], bsdf.inputs["Base Color"])
 
-    # Subsurface Scattering físico REAL de pele humana (Random Walk Skin)!
+    # Subsurface Scattering calibrado para pele negra rica em melanina (ZERO nariz laranja de cera!)
     try:
         bsdf.subsurface_method = "RANDOM_WALK_SKIN"
     except Exception:
         pass
-    set_input(bsdf, "Subsurface Weight", 0.14)
-    set_input(bsdf, "Subsurface Scale", 0.008)
-    set_input(bsdf, "Subsurface Radius", (0.78, 0.24, 0.09))
-    set_input(bsdf, "Specular IOR Level", 0.36)
+    set_input(bsdf, "Subsurface Weight", 0.035)
+    set_input(bsdf, "Subsurface Scale", 0.0022)
+    set_input(bsdf, "Subsurface Radius", (0.42, 0.16, 0.08))
+    set_input(bsdf, "Specular IOR Level", 0.30)
 
-    # Roughness fisiológico Zona-T 4K + micro-oleosidade viva APENAS na Zona-T (Coat 0.0 -> 0.11)!
+    # Roughness fisiológico Zona-T 4K (brilho sutil orgânico na Zona-T, pele natural seca sem cera!)
     if custom_rough.exists():
         t_rg = nt.nodes.new("ShaderNodeTexImage")
         t_rg.image = _load_skin_image(custom_rough, "Non-Color")
@@ -135,29 +135,26 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
 
         coat_map = nt.nodes.new("ShaderNodeMapRange")
         coat_map.clamp = True
-        coat_map.inputs["From Min"].default_value = 0.40
-        coat_map.inputs["From Max"].default_value = 0.62
-        coat_map.inputs["To Min"].default_value = 0.12
+        coat_map.inputs["From Min"].default_value = 0.48
+        coat_map.inputs["From Max"].default_value = 0.66
+        coat_map.inputs["To Min"].default_value = 0.06
         coat_map.inputs["To Max"].default_value = 0.0
         nt.links.new(t_rg.outputs["Color"], coat_map.inputs["Value"])
         if "Coat Weight" in bsdf.inputs:
             nt.links.new(coat_map.outputs["Result"], bsdf.inputs["Coat Weight"])
-        set_input(bsdf, "Coat Roughness", 0.30)
+        set_input(bsdf, "Coat Roughness", 0.36)
     else:
-        set_input(bsdf, "Roughness", 0.68)
+        set_input(bsdf, "Roughness", 0.70)
         set_input(bsdf, "Coat Weight", 0.0)
 
-    # Cadeia de relevo VFX em 3 escalas:
-    # 1) Normal Map base do corpo em baixa força (0.35 para não borrar os poros 4K do rosto!)
-    # 2) Micro-relevo 4K fotográfico real de poros, rugas, vincos labiais e cicatrizes Àbàjà curadas!
-    # 3) Micro-grão dermal sub-milimétrico para close extremo!
+    # Cadeia de relevo limpa e nítida (poros sutis + sulcos Àbàjà sem deformar bochechas!)
     cur_norm = None
     if use_photo_skin and mid_nrm.exists():
         t_nrm = nt.nodes.new("ShaderNodeTexImage")
         t_nrm.image = _load_skin_image(mid_nrm, "Non-Color")
         nt.links.new(tc.outputs["UV"], t_nrm.inputs["Vector"])
         nm = nt.nodes.new("ShaderNodeNormalMap")
-        nm.inputs["Strength"].default_value = 0.35
+        nm.inputs["Strength"].default_value = 0.28
         nt.links.new(t_nrm.outputs["Color"], nm.inputs["Color"])
         cur_norm = nm.outputs["Normal"]
 
@@ -166,8 +163,8 @@ def make_african_skin_material(name="AfricanSkinCycles", sweat_level=0.20, dust_
         t_sc.image = _load_skin_image(custom_bump, "Non-Color")
         nt.links.new(tc.outputs["UV"], t_sc.inputs["Vector"])
         b_scar = nt.nodes.new("ShaderNodeBump")
-        b_scar.inputs["Strength"].default_value = 0.85
-        b_scar.inputs["Distance"].default_value = 0.0028
+        b_scar.inputs["Strength"].default_value = 0.42
+        b_scar.inputs["Distance"].default_value = 0.0014
         nt.links.new(t_sc.outputs["Color"], b_scar.inputs["Height"])
         if cur_norm is not None:
             nt.links.new(cur_norm, b_scar.inputs["Normal"])

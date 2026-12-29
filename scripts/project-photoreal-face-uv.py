@@ -29,73 +29,80 @@ SRC_SKIN = (
 OUT_DIR = PROJECT_ROOT / "assets_3d" / "textures_custom"
 TEX_SIZE = 4096
 
-# Alvos anatômicos compartilhados (devem coincidir com character_oyo.py!)
+# Alvos anatômicos compartilhados — proporções faciais Oeste-Africanas / Yorùbá BEM DEFINIDAS (devem coincidir com character_oyo.py!)
 SANGO_FACE_TARGETS = [
     ("macrodetails/african-male-young.target.gz", 1.0),
     ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", 0.72),
     ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.45),
     ("macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions.target.gz", 0.55),
-    ("head/head-square.target.gz", 0.28),
-    ("head/head-age-incr.target.gz", 0.16),
-    ("cheek/l-cheek-bones-incr.target.gz", 0.42),
-    ("cheek/r-cheek-bones-incr.target.gz", 0.42),
-    ("cheek/l-cheek-inner-decr.target.gz", 0.24),
-    ("cheek/r-cheek-inner-decr.target.gz", 0.24),
-    ("chin/chin-width-incr.target.gz", 0.28),
-    ("chin/chin-bones-incr.target.gz", 0.26),
-    ("nose/nose-nostrils-width-incr.target.gz", 0.30),
-    ("nose/nose-width2-incr.target.gz", 0.22),
-    ("mouth/mouth-lowerlip-volume-incr.target.gz", 0.22),
-    ("mouth/mouth-upperlip-volume-incr.target.gz", 0.18),
-    ("mouth/mouth-lowerlip-middle-up.target.gz", 0.28),
-    ("mouth/mouth-upperlip-middle-down.target.gz", 0.20),
-    ("mouth/mouth-laugh-lines-out.target.gz", 0.18),
-    ("eyes/l-eye-bag-incr.target.gz", 0.20),
-    ("eyes/r-eye-bag-incr.target.gz", 0.20),
-    ("eyebrows/eyebrows-trans-down.target.gz", 0.22),
-    ("expression/units/african/mouth-compression.target.gz", 0.42),
-    ("expression/units/african/eye-left-slit.target.gz", 0.18),
-    ("expression/units/african/eye-right-slit.target.gz", 0.18),
-    ("expression/units/african/eyebrows-left-down.target.gz", 0.24),
-    ("expression/units/african/eyebrows-right-down.target.gz", 0.24),
-    ("asym/asym-jaw-1-l.target.gz", 0.22),
-    ("asym/asym-eye-2-r.target.gz", 0.18),
-    ("asym/asym-mouth-1-l.target.gz", 0.16),
-    ("asym/asym-nose-1-r.target.gz", 0.14),
-    ("asym/asym-cheek-1-l.target.gz", 0.18),
+    ("head/head-scale-horiz-incr.target.gz", 0.28),
+    ("head/head-scale-vert-decr.target.gz", 0.16),
+    ("head/head-square.target.gz", 0.34),
+    ("head/head-age-incr.target.gz", 0.18),
+    ("cheek/l-cheek-bones-incr.target.gz", 0.56),
+    ("cheek/r-cheek-bones-incr.target.gz", 0.56),
+    ("cheek/l-cheek-inner-decr.target.gz", 0.32),
+    ("cheek/r-cheek-inner-decr.target.gz", 0.32),
+    ("chin/chin-width-incr.target.gz", 0.38),
+    ("chin/chin-bones-incr.target.gz", 0.36),
+    ("nose/nose-scale-horiz-incr.target.gz", 0.38),
+    ("nose/nose-nostrils-width-incr.target.gz", 0.62),
+    ("nose/nose-width2-incr.target.gz", 0.48),
+    ("nose/nose-point-width-incr.target.gz", 0.36),
+    ("mouth/mouth-lowerlip-volume-incr.target.gz", 0.24),
+    ("mouth/mouth-upperlip-volume-incr.target.gz", 0.20),
+    ("mouth/mouth-lowerlip-middle-up.target.gz", 0.20),
+    ("mouth/mouth-upperlip-middle-down.target.gz", 0.14),
+    ("mouth/mouth-laugh-lines-out.target.gz", 0.22),
+    ("eyes/l-eye-bag-incr.target.gz", 0.18),
+    ("eyes/r-eye-bag-incr.target.gz", 0.18),
+    ("eyebrows/eyebrows-trans-forward.target.gz", 0.35),
+    ("eyebrows/eyebrows-trans-down.target.gz", 0.16),
+    ("expression/units/african/mouth-compression.target.gz", 0.16),
+    ("expression/units/african/eyebrows-left-down.target.gz", 0.12),
+    ("expression/units/african/eyebrows-right-down.target.gz", 0.12),
+    ("asym/asym-jaw-1-l.target.gz", 0.18),
+    ("asym/asym-eye-2-r.target.gz", 0.12),
+    ("asym/asym-mouth-1-l.target.gz", 0.12),
+    ("asym/asym-nose-1-r.target.gz", 0.12),
+    ("asym/asym-cheek-1-l.target.gz", 0.14),
 ]
 
 ESO_FACE_TARGETS = [
     ("macrodetails/african-male-young.target.gz", 1.0),
     ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", 0.68),
     ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.30),
-    ("head/head-rectangular.target.gz", 0.34),
-    ("head/head-age-incr.target.gz", 0.44),
-    ("cheek/l-cheek-bones-incr.target.gz", 0.48),
-    ("cheek/r-cheek-bones-incr.target.gz", 0.48),
-    ("cheek/l-cheek-inner-decr.target.gz", 0.34),
-    ("cheek/r-cheek-inner-decr.target.gz", 0.34),
-    ("chin/chin-width-incr.target.gz", 0.38),
-    ("chin/chin-jaw-drop-incr.target.gz", 0.24),
-    ("nose/nose-nostrils-width-incr.target.gz", 0.38),
-    ("nose/nose-width2-incr.target.gz", 0.30),
-    ("nose/nose-hump-incr.target.gz", 0.25),
-    ("mouth/mouth-lowerlip-middle-up.target.gz", 0.30),
-    ("mouth/mouth-upperlip-middle-down.target.gz", 0.22),
-    ("mouth/mouth-laugh-lines-out.target.gz", 0.36),
-    ("eyes/l-eye-bag-incr.target.gz", 0.38),
-    ("eyes/r-eye-bag-incr.target.gz", 0.38),
-    ("eyebrows/eyebrows-trans-down.target.gz", 0.35),
-    ("expression/units/african/mouth-compression.target.gz", 0.48),
-    ("expression/units/african/eye-left-slit.target.gz", 0.26),
-    ("expression/units/african/eye-right-slit.target.gz", 0.26),
-    ("expression/units/african/eyebrows-left-down.target.gz", 0.36),
-    ("expression/units/african/eyebrows-right-down.target.gz", 0.36),
-    ("asym/asym-jaw-1-l.target.gz", -0.25),
-    ("asym/asym-eye-2-r.target.gz", -0.20),
-    ("asym/asym-mouth-1-l.target.gz", -0.18),
-    ("asym/asym-nose-1-r.target.gz", -0.22),
-    ("asym/asym-brown-1-r.target.gz", 0.26),
+    ("head/head-scale-horiz-incr.target.gz", 0.38),
+    ("head/head-scale-vert-decr.target.gz", 0.20),
+    ("head/head-rectangular.target.gz", 0.44),
+    ("head/head-age-incr.target.gz", 0.54),
+    ("cheek/l-cheek-bones-incr.target.gz", 0.62),
+    ("cheek/r-cheek-bones-incr.target.gz", 0.62),
+    ("cheek/l-cheek-inner-decr.target.gz", 0.42),
+    ("cheek/r-cheek-inner-decr.target.gz", 0.42),
+    ("chin/chin-width-incr.target.gz", 0.48),
+    ("chin/chin-jaw-drop-incr.target.gz", 0.34),
+    ("nose/nose-scale-horiz-incr.target.gz", 0.44),
+    ("nose/nose-nostrils-width-incr.target.gz", 0.68),
+    ("nose/nose-width2-incr.target.gz", 0.52),
+    ("nose/nose-hump-incr.target.gz", 0.32),
+    ("mouth/mouth-lowerlip-middle-up.target.gz", 0.22),
+    ("mouth/mouth-upperlip-middle-down.target.gz", 0.16),
+    ("mouth/mouth-laugh-lines-out.target.gz", 0.38),
+    ("eyes/l-eye-bag-incr.target.gz", 0.36),
+    ("eyes/r-eye-bag-incr.target.gz", 0.36),
+    ("eyebrows/eyebrows-trans-forward.target.gz", 0.45),
+    ("eyebrows/eyebrows-trans-down.target.gz", 0.26),
+    ("expression/units/african/mouth-compression.target.gz", 0.20),
+    ("expression/units/african/eye-left-slit.target.gz", 0.04),
+    ("expression/units/african/eye-right-slit.target.gz", 0.04),
+    ("expression/units/african/eyebrows-left-down.target.gz", 0.22),
+    ("expression/units/african/eyebrows-right-down.target.gz", 0.22),
+    ("asym/asym-jaw-1-l.target.gz", -0.22),
+    ("asym/asym-eye-2-r.target.gz", -0.15),
+    ("asym/asym-mouth-1-l.target.gz", -0.14),
+    ("asym/asym-nose-1-r.target.gz", -0.18),
+    ("asym/asym-brown-1-r.target.gz", 0.22),
 ]
 
 # Marcos exatos (u_photo, v_photo em 0..1) medidos sobre _grid_sango.jpg e _grid_eso.jpg!
@@ -440,36 +447,35 @@ def build_photoreal_character_maps(char_name, targets, target_h):
     final_diff[:, u0_px:] = np.clip(blended, 0, 255).astype(np.uint8)
 
     # =========================================================================
-    # 2. EXTRAÇÃO DE MAPA 4K DE MICRO-POROS, RUGAS & SULCOS ÀBÀJÀ (BUMP REAL!)
+    # 2. EXTRAÇÃO LIMPA DE MAPA 4K DE MICRO-POROS & SULCOS ÀBÀJÀ (sem caroços de barba!)
     # =========================================================================
     gray_proj = cv2.cvtColor(proj_bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    low_f = cv2.GaussianBlur(gray_proj, (0, 0), sigmaX=16.0)
-    mid_f = cv2.GaussianBlur(gray_proj, (0, 0), sigmaX=3.5)
-    # Alta frequência (poros + micro-sulcos labiais) + Média frequência (cicatrizes Àbàjà + rugas faciais!)
-    hp_pores = (gray_proj - mid_f) * 2.4
-    hp_scars = (mid_f - low_f) * 1.85
-    detail = (hp_pores + hp_scars) * alpha
+    low_f = cv2.GaussianBlur(gray_proj, (0, 0), sigmaX=12.0)
+    mid_f = cv2.GaussianBlur(gray_proj, (0, 0), sigmaX=2.8)
+    # Mascara regiões muito escuras (barba/sobrancelha) para que pelos pintados não virem caroços na pele!
+    skin_not_hair = np.clip((gray_proj - 46.0) / 30.0, 0.0, 1.0)
+    hp_pores = (gray_proj - mid_f) * 1.45 * skin_not_hair
+    hp_scars = (mid_f - low_f) * 1.15 * skin_not_hair
+    detail = np.clip((hp_pores + hp_scars), -36.0, 36.0) * alpha
 
     bump_4k = np.full((TEX_SIZE, TEX_SIZE), 128.0, dtype=np.float32)
     bump_4k[:, u0_px:] = np.clip(128.0 + detail, 0, 255)
     bump_u8 = bump_4k.astype(np.uint8)
 
     # =========================================================================
-    # 3. MAPA 4K DE ROUGHNESS FISIOLÓGICO (ZONA-T VIVA vs BOCHECHAS/BARBA FOSCAS)
+    # 3. MAPA 4K DE ROUGHNESS FISIOLÓGICO (ZONA-T VIVA SUTIL vs PELE FOSCA)
     # =========================================================================
-    rough_4k = np.full((TEX_SIZE, TEX_SIZE), 178.0, dtype=np.float32)  # ~0.70 corpo/pele seca
-    # Zona-T: centro da testa, ponte/ponta do nariz, maçãs superiores, lábios -> 0.44-0.54 (brilho vivo sutil!)
-    t_nose = np.exp(-((gx / 0.022) ** 2 + ((gz - lm3d["nose_tip"][1]) / 0.032) ** 2))
-    t_forehead = np.exp(-((gx / 0.042) ** 2 + ((gz - lm3d["forehead_mid"][1]) / 0.026) ** 2)) * 0.80
-    t_cheek_l = np.exp(-(((gx - 0.040) / 0.024) ** 2 + ((gz - (eye_z - 0.024)) / 0.018) ** 2)) * 0.72
-    t_cheek_r = np.exp(-(((gx + 0.040) / 0.024) ** 2 + ((gz - (eye_z - 0.024)) / 0.018) ** 2)) * 0.72
-    t_lips = np.exp(-((gx / 0.026) ** 2 + ((gz - lm3d["mouth_c"][1]) / 0.015) ** 2)) * 0.92
+    rough_4k = np.full((TEX_SIZE, TEX_SIZE), 184.0, dtype=np.float32)  # ~0.72 corpo/pele natural
+    t_nose = np.exp(-((gx / 0.020) ** 2 + ((gz - lm3d["nose_tip"][1]) / 0.030) ** 2)) * 0.72
+    t_forehead = np.exp(-((gx / 0.042) ** 2 + ((gz - lm3d["forehead_mid"][1]) / 0.024) ** 2)) * 0.60
+    t_cheek_l = np.exp(-(((gx - 0.042) / 0.022) ** 2 + ((gz - (eye_z - 0.024)) / 0.016) ** 2)) * 0.55
+    t_cheek_r = np.exp(-(((gx + 0.042) / 0.022) ** 2 + ((gz - (eye_z - 0.024)) / 0.016) ** 2)) * 0.55
+    t_lips = np.exp(-((gx / 0.026) ** 2 + ((gz - lm3d["mouth_c"][1]) / 0.014) ** 2)) * 0.85
     t_zone = np.clip(t_nose + t_forehead + t_cheek_l + t_cheek_r + t_lips, 0.0, 1.0) * alpha
 
-    # Poros e áreas de barba ficam mais foscas; zonas oleosas/lábios caem para ~0.46
-    pore_var = np.clip(-hp_pores * 0.8, -18, 26) * alpha
-    r_crop = 174.0 - t_zone * 58.0 + pore_var
-    rough_4k[:, u0_px:] = np.clip(r_crop, 102, 224)
+    pore_var = np.clip(-hp_pores * 0.6, -12, 18) * alpha
+    r_crop = 182.0 - t_zone * 48.0 + pore_var
+    rough_4k[:, u0_px:] = np.clip(r_crop, 124, 224)
     rough_u8 = rough_4k.astype(np.uint8)
 
     # Salva os 3 mapas 4K oficiais + recorte de verificação imediata!
