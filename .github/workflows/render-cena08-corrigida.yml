@@ -1,0 +1,195 @@
+name: Render Cena 08 Planos 1-2 Corrigidos (Caravana em Perfil + Estandartes Nupe • 16 s)
+
+on:
+  push:
+    tags:
+      - "render-cena08-p12-*"
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Qualidade Cycles"
+        required: true
+        type: choice
+        default: "final"
+        options:
+          - final
+          - video-low
+      samples:
+        description: "Amostras Cycles por pixel"
+        required: true
+        default: "22"
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "5.2.2"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz"
+  DEFAULT_QUALITY: ${{ inputs.quality || 'final' }}
+  DEFAULT_SAMPLES: ${{ inputs.samples || '22' }}
+
+jobs:
+  prepare-cache:
+    name: "1. Preparar cache (Blender 5.2.2 + Poly Haven 2K + Peles)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+      - if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+      - uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+      - if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+      - uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+      - if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+
+  plan-p12:
+    name: "2. Planejar 12 blocos rápidos (f1-384 = 16 s)"
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          total, fps, n_chunks = 384, 24, 12
+          base, rem = divmod(total, n_chunks)
+          chunks, cur = [], 1
+          for i in range(n_chunks):
+              cnt = base + (1 if i < rem else 0)
+              s, e = cur, cur + cnt - 1
+              cur = e + 1
+              chunks.append({"chunk_id": f"cena08_p12_{i:02d}", "start": s, "end": e, "count": cnt, "fps": fps})
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps(chunks)}\n")
+          PY
+
+  render-chunk:
+    name: "3. Cycles ${{ matrix.item.chunk_id }} (f${{ matrix.item.start }}-${{ matrix.item.end }})"
+    needs: [prepare-cache, plan-p12]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.plan-p12.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+      - if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+      - uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+      - if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+      - uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+      - if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1 ffmpeg
+      - name: Renderizar bloco Cycles
+        run: |
+          mkdir -p frames_part chunks_out
+          for attempt in 1 2 3; do
+            if /tmp/blender/blender --factory-startup -b -P "blender/render_cena08_missao_torosi.py" -- \
+              --camera "scenes/cena08_missao_torosi/camera.json" \
+              --out-dir frames_part \
+              --quality "${{ env.DEFAULT_QUALITY }}" \
+              --samples "${{ env.DEFAULT_SAMPLES }}" \
+              --start-frame "${{ matrix.item.start }}" \
+              --end-frame "${{ matrix.item.end }}"; then
+              ffmpeg -y -loglevel error \
+                -framerate "${{ matrix.item.fps }}" \
+                -start_number "${{ matrix.item.start }}" \
+                -i "frames_part/frame_%06d.png" \
+                -frames:v "${{ matrix.item.count }}" \
+                -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium \
+                -g "${{ matrix.item.fps }}" \
+                -video_track_timescale "$(( ${{ matrix.item.fps }} * 1000 ))" \
+                -movflags +faststart \
+                "chunks_out/${{ matrix.item.chunk_id }}.mp4"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.item.chunk_id }}
+          path: chunks_out/${{ matrix.item.chunk_id }}.mp4
+          retention-days: 7
+
+  assemble-p12:
+    name: "4. Montar Cena 08 Planos 1-2 (16 s) + Release"
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: all_chunks
+          merge-multiple: true
+      - name: Costurar 12 blocos (usando ffmpeg pré-instalado)
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 - <<'PY'
+          import glob, os, subprocess
+          os.makedirs("assembled", exist_ok=True)
+          files = sorted(glob.glob("all_chunks/cena08_p12_*.mp4"))
+          assert files, "Nenhum chunk encontrado!"
+          with open("list.txt", "w", encoding="utf-8") as fh:
+              for f in files:
+                  fh.write(f"file '{os.path.abspath(f)}'\n")
+          subprocess.run(
+              ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "-movflags", "+faststart", "assembled/cena08_planos12_corrigidos.mp4"],
+              check=True,
+          )
+          PY
+      - name: Publicar na Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != render-cena08-p12-* ]]; then
+            TAG="cena08-p12-manual-${{ github.run_number }}"
+          fi
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            assembled/cena08_planos12_corrigidos.mp4 \
+            --title "Cena 08 Planos 1-2 Corrigidos (Caravana em Perfil + Estandartes — $TAG)" \
+            --notes "Planos 1 e 2 da Cena 08 (16 s, 1280x720 HD Cycles): cavalo em perfil verdadeiro marchando, zero câmera girando, zero túmulo vazando ao fundo."

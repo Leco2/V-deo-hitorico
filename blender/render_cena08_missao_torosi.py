@@ -59,8 +59,8 @@ def parse_args():
     return p.parse_args(argv)
 
 
-def ensure_cena08_camera_json(cam_path: Path):
-    if cam_path.exists():
+def ensure_cena08_camera_json(cam_path: Path, force_rebuild=False):
+    if cam_path.exists() and not force_rebuild:
         return json.loads(cam_path.read_text(encoding="utf-8"))
     cam_path.parent.mkdir(parents=True, exist_ok=True)
     fps = 24
@@ -69,21 +69,23 @@ def ensure_cena08_camera_json(cam_path: Path):
     for f in range(1, total_frames + 1):
         t = (f - 1) / float(fps)
         if f <= 192:
-            # PLANO 1 (0–8 s): Caravana distante ao amanhecer em SILHUETA/CONTRALUZ forte + poeira natural (ZERO boneco de perto!)
-            shot = "shot_01_emissarios_cavalo_vaca_contraluz"
+            # PLANO 1 (0–8 s): Caravana marchando EM PERFIL para a direita (+X) em contraluz dourado —
+            # travessia lateral firme estilo.md (54 mm, ZERO giro em volta de cavalo parado!)
+            shot = "shot_01_emissarios_cavalo_vaca_perfil_contraluz"
             u = (f - 1) / 191.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [-5.8 + 2.4 * ease, -19.8 + 2.0 * ease, 2.05 - 0.15 * ease]
-            tgt = [0.2 + 1.6 * ease, 1.5, 1.35]
-            focal = 42.0
+            pos = [-1.6 + 1.8 * ease, -21.5 + 1.6 * ease, 1.75]
+            tgt = [-0.8 + 2.4 * ease, 1.6, 1.35]
+            focal = 54.0
         elif f <= 384:
-            # PLANO 2 (8–16 s): Chegada à terra Nupe ao entardecer — estandartes anil e colinas na neblina!
-            shot = "shot_02_chegada_terra_nupe"
+            # PLANO 2 (8–16 s): Chegada à terra Nupe — estandartes anil ao vento em plano épico limpo
+            # (push-in lento estilo.md olhando para os estandartes e colinas, ZERO cavalo de frente!)
+            shot = "shot_02_chegada_terra_nupe_estandartes"
             u = (f - 193) / 191.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [4.2 - 1.8 * ease, -15.5 + 2.6 * ease, 2.35 - 0.25 * ease]
-            tgt = [0.0, 4.5, 1.65]
-            focal = 36.0
+            pos = [0.0, 2.2 + 2.4 * ease, 1.55 + 0.15 * ease]
+            tgt = [0.0, 12.5, 2.65 + 0.20 * ease]
+            focal = 40.0
         elif f <= 552:
             # PLANO 3 (16–23 s): FOCO TOTAL NO TÚMULO DE GRANITO, OFERENDAS E INCENSO (f/2.2 raso -> sacerdote fica em silhueta desfocada ao fundo, ZERO boneco na TV!)
             shot = "shot_03_cerimonia_tumulo_sacerdote"
@@ -93,7 +95,7 @@ def ensure_cena08_camera_json(cam_path: Path):
             tgt = [0.05, 18.0, 0.78]
             focal = 58.0
         else:
-            # PLANO 4 (23–34 s): Retrato hiper-realista 2.5D de Aláàfin Ṣàngó (100% tela cheia, ZERO partículas artificiais!)
+            # PLANO 4 (23–34 s): Retrato hiper-realista 2.5D de Aláàfin Ṣàngó (color graded envelhecido estilo.md!)
             shot = "shot_04_retrato_25d_sango_torosi"
             u = (f - 553) / 263.0
             ease = u * u * (3.0 - 2.0 * u)
@@ -164,6 +166,8 @@ def _load_gift_horse(scene, location=(0.0, 0.0, 0.0), rot_z_deg=-80.0):
     h_obj.name = "GiftHorseToElempe"
     h_obj.scale = Vector((0.0108, 0.0108, 0.0108))
     h_obj.location = Vector(location)
+    # IMPORTANTE: glTF importa em QUATERNION; forçar XYZ garante que o cavalo gire em PERFIL (+X), nunca de frente!
+    h_obj.rotation_mode = "XYZ"
     h_obj.rotation_euler = Euler((0.0, 0.0, math.radians(rot_z_deg)), "XYZ")
 
     # Gera UV cúbico métrico real no cavalo antes do shader para o Normal/Diffuse 2K funcionarem 100%!
@@ -338,31 +342,33 @@ def build_cena08_world(scene):
                     continue
                 spawn_instance(f"NupeGrass_{gi}", grass[gi % len(grass)], (gx, gy, 0.0), (0, 0, rng_g.uniform(0, 360)), rng_g.uniform(2.2, 3.4), sink_z=0.04)
 
-    # 1. PLANO 1 & 2: EMISSÁRIOS DE ṢÀNGÓ LEVANDO O CAVALO E A VACA DE PRESENTE (CONTRALUZ DISTANTE!)
+    # 1. PLANO 1: EMISSÁRIOS DE ṢÀNGÓ MARCHANDO EM PERFIL PARA A DIREITA (+X) COM CAVALO E VACA!
     emissary_root = bpy.data.objects.new("EmissaryCaravanRoot", None)
     scene.collection.objects.link(emissary_root)
 
-    e1, _ = load_soldado_eso(location=(-1.4, 0.8, 0.0), rot_z_deg=-78.0, tag="Emissary1", hide_fur_for_distant=True)
-    e2, _ = load_soldado_eso(location=( 2.2, 1.8, 0.0), rot_z_deg=-84.0, tag="Emissary2", hide_fur_for_distant=True)
+    # Local -Y rotacionado +90° em Z aponta EXATAMENTE para +X (perfil esquerdo -> direita da tela!)
+    e1, _ = load_soldado_eso(location=(-2.2, 1.4, 0.0), rot_z_deg=86.0, tag="Emissary1", hide_fur_for_distant=True, variant=0)
+    e2, _ = load_soldado_eso(location=( 1.6, 1.8, 0.0), rot_z_deg=84.0, tag="Emissary2", hide_fur_for_distant=True, variant=1)
     e1.parent = emissary_root
     e2.parent = emissary_root
 
-    gift_horse = _load_gift_horse(scene, location=(0.2, 1.2, 0.0), rot_z_deg=-82.0)
+    gift_horse = _load_gift_horse(scene, location=(-0.3, 1.6, 0.0), rot_z_deg=88.0)
     gift_horse.parent = emissary_root
-    gift_cow = build_west_african_cow("GiftCowToElempe", location=(3.6, 2.2, 0.0), rot_z_deg=-88.0)
+    gift_cow = build_west_african_cow("GiftCowToElempe", location=(3.2, 2.0, 0.0), rot_z_deg=86.0)
     gift_cow.parent = emissary_root
 
-    # Estandartes anil na chegada da terra Nupe (y = 8..10)
-    build_nupe_banner("NupeWelcomeBanner_L", location=(-4.2, 9.5, 0.0), rot_z_deg=14.0, is_oyo_crimson=False)
-    build_nupe_banner("NupeWelcomeBanner_R", location=( 4.2, 9.5, 0.0), rot_z_deg=-14.0, is_oyo_crimson=False)
+    # Estandartes anil na chegada da terra Nupe (y = 10..12, destaque monumental no Plano 2!)
+    b_l, flag_l = build_nupe_banner("NupeWelcomeBanner_L", location=(-2.8, 10.5, 0.0), rot_z_deg=18.0, is_oyo_crimson=False)
+    b_r, flag_r = build_nupe_banner("NupeWelcomeBanner_R", location=( 2.8, 10.5, 0.0), rot_z_deg=-18.0, is_oyo_crimson=False)
+    b_c, flag_c = build_nupe_banner("NupeWelcomeBanner_C", location=( 0.0, 12.6, 0.0), rot_z_deg=4.0, is_oyo_crimson=False)
 
-    # 2. PLANO 3: TÚMULO ANCESTRAL DE TORÔSI (y = 18.0) EM FOCO TOTAL + SACERDOTE EM SILHUETA DESFOCADA ATRÁS DA ÁRVORE/INCENSO!
-    _, incense_smoke = build_nupe_ancestral_tomb(location=(0.0, 18.0, 0.0))
+    # 2. PLANO 3: TÚMULO ANCESTRAL DE TORÔSI (y = 18.0) — oculto durante Planos 1 e 2 para nunca vazar atrás da caravana!
+    tomb_root, incense_smoke = build_nupe_ancestral_tomb(location=(0.0, 18.0, 0.0))
     # Posicionado 4,2 m atrás do túmulo na sombra da árvore e desfocado em f/2.2 -> ZERO cara de boneco na TV 4K!
-    load_sacerdote_nupe(location=(1.85, 22.4, 0.0), rot_z_deg=-25.0, tag="TombPriest")
-    load_soldado_eso(location=(-3.40, 23.2, 0.0), rot_z_deg=20.0, tag="TombListener", hide_fur_for_distant=True)
+    priest_arm, _ = load_sacerdote_nupe(location=(1.85, 22.4, 0.0), rot_z_deg=-25.0, tag="TombPriest")
+    listener_arm, _ = load_soldado_eso(location=(-3.40, 23.2, 0.0), rot_z_deg=20.0, tag="TombListener", hide_fur_for_distant=True, variant=1)
 
-    # 3. PLANO 4: PALCO 2.5D HIPER-REALISTA DE ALÁÀFIN ṢÀNGÓ OUVINDO "TORÔSI" (100% tela cheia, ZERO partículas artificiais!)
+    # 3. PLANO 4: PALCO 2.5D HIPER-REALISTA DE ALÁÀFIN ṢÀNGÓ OUVINDO "TORÔSI" (color graded envelhecido estilo.md!)
     sango_img = PROJECT_ROOT / "assets_3d" / "portraits_25d" / "portrait_sango_torosi_moment.jpg"
     _build_sango_25d_stage(scene, sango_img, stage_y=-100.0)
 
@@ -370,6 +376,9 @@ def build_cena08_world(scene):
         "caravan": emissary_root,
         "gift_horse": gift_horse,
         "incense": incense_smoke,
+        "tomb_objs": [tomb_root, priest_arm, listener_arm],
+        "banners": [b_l, b_r, b_c],
+        "flags": [flag_l, flag_r, flag_c],
     }
 
 
@@ -413,13 +422,42 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"[Cena 08 Missão Nupe & Torôsi] Renderizando {len(selected)} frame(s) ({args.quality}, {scene.cycles.samples} smp)...", flush=True)
 
+    def _set_tree_hidden(obj, hidden):
+        obj.hide_render = hidden
+        obj.hide_viewport = hidden
+        for ch in obj.children:
+            _set_tree_hidden(ch, hidden)
+
     for fr in selected:
         fnum = fr["frame"]
         t_sec = fr["t"]
         scene.frame_set(fnum)
-        # Movimento suave da caravana avançando em Plano 1
+        # Visibilidade limpa por plano (túmulo nunca vaza atrás da caravana; estandartes só no Plano 2!)
+        _set_tree_hidden(handles["caravan"], fnum > 192)
+        for tobj in handles["tomb_objs"]:
+            _set_tree_hidden(tobj, fnum <= 384 or fnum > 552)
+        for bobj in handles["banners"]:
+            _set_tree_hidden(bobj, fnum <= 192 or fnum > 384)
+
+        # Movimento suave da caravana avançando em perfil (+X) + passo calmo animado do cavalo no Plano 1
         if fnum <= 192:
-            handles["caravan"].location.x = -1.2 + t_sec * 0.42
+            handles["caravan"].location.x = -1.8 + t_sec * 0.48
+            sk = handles["gift_horse"].data.shape_keys
+            if sk and len(sk.key_blocks) > 1:
+                blocks = [kb for kb in sk.key_blocks if kb.name != "Basis"]
+                n_b = len(blocks)
+                phase = (t_sec * 1.15) % 1.0  # passo cadenciado calmo (não galope frenético parado!)
+                pos_f = phase * n_b
+                i0 = int(pos_f) % n_b
+                i1 = (i0 + 1) % n_b
+                frac = pos_f - int(pos_f)
+                for idx_b, kb in enumerate(blocks):
+                    kb.value = 0.45 * (1.0 - frac) if idx_b == i0 else (0.45 * frac if idx_b == i1 else 0.0)
+
+        # Ondulação natural dos estandartes anil ao vento (eixo X = balança pendurado na travessa sem entortar!)
+        for fi_f, fl_obj in enumerate(handles["flags"]):
+            fl_obj.rotation_euler = Euler((math.radians(4.5 * math.sin(t_sec * 2.2 + fi_f * 1.4)), 0.0, 0.0), "XYZ")
+
         # Fumaça de incenso subindo lentamente no túmulo (Plano 3)
         handles["incense"].location.z = 1.35 + 0.14 * math.sin(t_sec * 0.7)
         handles["incense"].rotation_euler = Euler((0.0, math.radians(6.0 * math.sin(t_sec * 0.5)), 0.0), "XYZ")
