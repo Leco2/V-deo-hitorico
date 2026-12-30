@@ -553,7 +553,7 @@ def build_nupe_ancestral_tomb(location=(0, 0, 0)):
 
     stone_mat = make_granite_monolith_material("NupeTombStone2K")
     calabash_mat = (
-        make_ph_pbr_material("rough_wood", name="OfferingsCalabash2K", uv_scale=(2, 2, 2), tint_rgb=(0.58, 0.38, 0.18), tint_fac=0.55, rough_add=-0.05, disp_scale=0.0)
+        make_ph_pbr_material("rough_wood", name="OfferingsCalabash2K", uv_scale=(2, 2, 2), tint_rgb=(0.52, 0.34, 0.16), tint_fac=0.58, rough_add=0.22, disp_scale=0.0)
         if polyhaven_ready() else _new_mat("Calabash")[0]
     )
 
@@ -585,9 +585,11 @@ def build_nupe_ancestral_tomb(location=(0, 0, 0)):
         st.data.materials.append(stone_mat)
 
     for ci, cloc in enumerate(((-0.42, -0.45, 0.28), (0.38, -0.52, 0.26))):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=10, radius=0.14, location=cloc)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=0.14, location=cloc)
         cal = bpy.context.active_object; cal.name = f"OfferingCalabash_{ci}"; cal.parent = root
         cal.scale = (1.15, 1.15, 0.72)
+        for p in cal.data.polygons:
+            p.use_smooth = True
         cal.data.materials.append(calabash_mat)
 
     # Incenso volumétrico suave subindo ao vento em contraluz dourada!

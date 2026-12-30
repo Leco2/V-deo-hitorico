@@ -63,21 +63,21 @@ def ensure_cena06_camera_json(cam_path: Path):
     for f in range(1, total_frames + 1):
         t = (f - 1) / float(fps)
         if f <= 240:
-            # PLANO 1 (0–10 s): Plano amplo épico na savana do norte em CONTRALUZ dourada — duas comitivas frente a frente!
+            # PLANO 1 (0–10 s): Plano amplo épico na savana do norte em CONTRALUZ forte — silhuetas reais das duas comitivas!
             shot = "shot_01_fronteira_norte_comitivas_contraluz"
             u = (f - 1) / 239.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [-2.2 + 2.0 * ease, -16.5 + 2.4 * ease, 2.35 - 0.25 * ease]
+            pos = [-2.6 + 2.2 * ease, -19.5 + 2.4 * ease, 2.25 - 0.20 * ease]
             tgt = [0.0, 2.0, 1.85]
-            focal = 36.0
+            focal = 38.0
         elif f <= 456:
-            # PLANO 2 (10–19 s): Plano médio-amplo em silhueta/contraluz dourada das bandeiras e figuras reais selando a união!
+            # PLANO 2 (10–19 s): Plano médio-amplo em silhueta escura dramática contra o pôr do sol e bandeiras ao vento!
             shot = "shot_02_alianca_bandeiras_silhueta"
             u = (f - 241) / 215.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [1.8 - 1.4 * ease, -9.8 + 1.6 * ease, 1.45 + 0.15 * ease]
-            tgt = [0.0, 1.2, 1.65]
-            focal = 45.0
+            pos = [2.2 - 1.6 * ease, -14.2 + 1.8 * ease, 1.40 + 0.15 * ease]
+            tgt = [0.0, 1.5, 1.85]
+            focal = 46.0
         else:
             # PLANO 3 (19–29 s): Retrato hiper-realista 2.5D de Princesa Torôsi (100% tela cheia, ZERO borda, ZERO poeira artificial!)
             shot = "shot_03_retrato_25d_torosi"
@@ -160,17 +160,17 @@ def build_cena06_world(scene):
             nt.links.new(env.outputs["Color"], bg.inputs["Color"])
     else:
         bg.inputs["Color"].default_value = (0.35, 0.28, 0.22, 1.0)
-    bg.inputs["Strength"].default_value = 0.65
+    bg.inputs["Strength"].default_value = 0.44
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Sol baixo rasante em CONTRALUZ atrás das duas comitivas (~16° elevação -> silhuetas monumentais + bordas douradas!)
+    # Sol baixo rasante em CONTRALUZ forte (~14° elevação -> silhuetas nobres escuras com recorte dourado, ZERO boneco claro!)
     sun_ld = bpy.data.lights.new("FrontierBacklightSun", type="SUN")
-    sun_ld.energy = 5.4
-    sun_ld.color = (1.0, 0.76, 0.50)
-    sun_ld.angle = math.radians(1.8)
+    sun_ld.energy = 6.2
+    sun_ld.color = (1.0, 0.74, 0.46)
+    sun_ld.angle = math.radians(1.6)
     sun_obj = bpy.data.objects.new("FrontierBacklightSun", sun_ld)
     scene.collection.objects.link(sun_obj)
-    sun_obj.rotation_euler = Euler((math.radians(74.0), 0.0, math.radians(168.0)), "XYZ")
+    sun_obj.rotation_euler = Euler((math.radians(76.0), 0.0, math.radians(174.0)), "XYZ")
 
     # Neblina dourada de savana em caixa limitada (cobre as comitivas em atmosfera cinematográfica!)
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 8.0, 9.0))

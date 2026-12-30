@@ -69,29 +69,29 @@ def ensure_cena08_camera_json(cam_path: Path):
     for f in range(1, total_frames + 1):
         t = (f - 1) / float(fps)
         if f <= 192:
-            # PLANO 1 (0–8 s): Emissários partindo ao amanhecer levando o cavalo e a vaca em contraluz/poeira!
+            # PLANO 1 (0–8 s): Caravana distante ao amanhecer em SILHUETA/CONTRALUZ forte + poeira natural (ZERO boneco de perto!)
             shot = "shot_01_emissarios_cavalo_vaca_contraluz"
             u = (f - 1) / 191.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [-4.2 + 2.2 * ease, -14.5 + 1.8 * ease, 1.85 - 0.15 * ease]
+            pos = [-5.8 + 2.4 * ease, -19.8 + 2.0 * ease, 2.05 - 0.15 * ease]
             tgt = [0.2 + 1.6 * ease, 1.5, 1.35]
-            focal = 40.0
+            focal = 42.0
         elif f <= 384:
-            # PLANO 2 (8–16 s): Aproximação solene pela terra Nupe ao entardecer (bandeiras anil + bosque sagrado)!
+            # PLANO 2 (8–16 s): Chegada à terra Nupe ao entardecer — estandartes anil e colinas na neblina!
             shot = "shot_02_chegada_terra_nupe"
             u = (f - 193) / 191.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [3.6 - 1.6 * ease, -12.8 + 2.6 * ease, 2.25 - 0.25 * ease]
-            tgt = [0.0, 4.0, 1.60]
+            pos = [4.2 - 1.8 * ease, -15.5 + 2.6 * ease, 2.35 - 0.25 * ease]
+            tgt = [0.0, 4.5, 1.65]
             focal = 36.0
         elif f <= 552:
-            # PLANO 3 (16–23 s): Cerimônia no túmulo memorial de Torôsi (estela + incenso + sacerdote em contraluz)!
+            # PLANO 3 (16–23 s): FOCO TOTAL NO TÚMULO DE GRANITO, OFERENDAS E INCENSO (f/2.2 raso -> sacerdote fica em silhueta desfocada ao fundo, ZERO boneco na TV!)
             shot = "shot_03_cerimonia_tumulo_sacerdote"
             u = (f - 385) / 167.0
             ease = u * u * (3.0 - 2.0 * u)
-            pos = [-2.6 + 0.9 * ease, 12.2 + 1.8 * ease, 1.35 + 0.15 * ease]
-            tgt = [0.1, 18.0, 1.05]
-            focal = 46.0
+            pos = [-1.55 + 0.65 * ease, 14.35 + 0.95 * ease, 1.05 + 0.10 * ease]
+            tgt = [0.05, 18.0, 0.78]
+            focal = 58.0
         else:
             # PLANO 4 (23–34 s): Retrato hiper-realista 2.5D de Aláàfin Ṣàngó (100% tela cheia, ZERO partículas artificiais!)
             shot = "shot_04_retrato_25d_sango_torosi"
@@ -220,17 +220,17 @@ def build_cena08_world(scene):
             nt.links.new(env.outputs["Color"], bg.inputs["Color"])
     else:
         bg.inputs["Color"].default_value = (0.34, 0.28, 0.22, 1.0)
-    bg.inputs["Strength"].default_value = 0.62
+    bg.inputs["Strength"].default_value = 0.44
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Sol baixo em contraluz rasante (~18° elevação) esculpindo incenso, poeira e silhuetas!
+    # Sol baixo em contraluz dramática (~15° elevação -> silhuetas nobres escuras + incenso aceso, ZERO boneco claro!)
     sun_ld = bpy.data.lights.new("NupeMissionSun", type="SUN")
-    sun_ld.energy = 5.2
-    sun_ld.color = (1.0, 0.78, 0.52)
-    sun_ld.angle = math.radians(1.6)
+    sun_ld.energy = 5.8
+    sun_ld.color = (1.0, 0.74, 0.48)
+    sun_ld.angle = math.radians(1.5)
     sun_obj = bpy.data.objects.new("NupeMissionSun", sun_ld)
     scene.collection.objects.link(sun_obj)
-    sun_obj.rotation_euler = Euler((math.radians(72.0), 0.0, math.radians(164.0)), "XYZ")
+    sun_obj.rotation_euler = Euler((math.radians(75.0), 0.0, math.radians(172.0)), "XYZ")
 
     # Neblina dourada de savana em caixa limitada (funde distância e cria atmosfera real!)
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 10.0, 8.0))
@@ -264,9 +264,12 @@ def build_cena08_world(scene):
     if polyhaven_ready():
         earth_mat = make_ph_pbr_material(
             "red_laterite_soil_stones", name="MissionLaterite2K",
-            uv_scale=(24.0, 24.0, 1.0), tint_rgb=(0.88, 0.58, 0.40),
-            tint_fac=0.40, rough_add=0.06, normal_strength=1.2, disp_scale=0.03,
+            uv_scale=(32.0, 32.0, 1.0), tint_rgb=(0.82, 0.52, 0.34),
+            tint_fac=0.45, rough_add=0.22, normal_strength=1.35, disp_scale=0.03,
         )
+        bsdf_e = next((n for n in earth_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf_e and "Specular IOR Level" in bsdf_e.inputs:
+            bsdf_e.inputs["Specular IOR Level"].default_value = 0.10  # ZERO brilho cinza parecendo água!
     else:
         earth_mat = bpy.data.materials.new("MissionFB")
     ground.data.materials.append(earth_mat)
@@ -287,12 +290,12 @@ def build_cena08_world(scene):
                 spawn_instance(f"NupeTree_{ti}", trees[ti % len(trees)], (tx, ty, 0.0), (0, 0, rz), sc, sink_z=0.14)
         if grass:
             rng_g = random.Random(802)
-            for gi in range(210):
-                gx = rng_g.uniform(-16.0, 16.0)
-                gy = rng_g.uniform(-12.0, 26.0)
-                if abs(gx) < 3.2 and 14.0 < gy < 20.5:
+            for gi in range(320):
+                gx = rng_g.uniform(-22.0, 22.0)
+                gy = rng_g.uniform(-14.0, 42.0)
+                if abs(gx) < 2.2 and 16.0 < gy < 19.6:
                     continue
-                spawn_instance(f"NupeGrass_{gi}", grass[gi % len(grass)], (gx, gy, 0.0), (0, 0, rng_g.uniform(0, 360)), rng_g.uniform(2.0, 3.0), sink_z=0.04)
+                spawn_instance(f"NupeGrass_{gi}", grass[gi % len(grass)], (gx, gy, 0.0), (0, 0, rng_g.uniform(0, 360)), rng_g.uniform(2.2, 3.4), sink_z=0.04)
 
     # 1. PLANO 1 & 2: EMISSÁRIOS DE ṢÀNGÓ LEVANDO O CAVALO E A VACA DE PRESENTE (CONTRALUZ DISTANTE!)
     emissary_root = bpy.data.objects.new("EmissaryCaravanRoot", None)
@@ -312,10 +315,11 @@ def build_cena08_world(scene):
     build_nupe_banner("NupeWelcomeBanner_L", location=(-4.2, 9.5, 0.0), rot_z_deg=14.0, is_oyo_crimson=False)
     build_nupe_banner("NupeWelcomeBanner_R", location=( 4.2, 9.5, 0.0), rot_z_deg=-14.0, is_oyo_crimson=False)
 
-    # 2. PLANO 3: TÚMULO ANCESTRAL DE TORÔSI (y = 18.0) + INCENSO + SACERDOTE ANCIÃO E EMISSÁRIO VOLTADOS PARA O TÚMULO!
+    # 2. PLANO 3: TÚMULO ANCESTRAL DE TORÔSI (y = 18.0) EM FOCO TOTAL + SACERDOTE EM SILHUETA DESFOCADA ATRÁS DA ÁRVORE/INCENSO!
     _, incense_smoke = build_nupe_ancestral_tomb(location=(0.0, 18.0, 0.0))
-    load_sacerdote_nupe(location=(1.55, 17.8, 0.0), rot_z_deg=-90.0, tag="TombPriest")
-    load_soldado_eso(location=(-1.95, 17.4, 0.0), rot_z_deg=90.0, tag="TombListener", hide_fur_for_distant=True)
+    # Posicionado 4,2 m atrás do túmulo na sombra da árvore e desfocado em f/2.2 -> ZERO cara de boneco na TV 4K!
+    load_sacerdote_nupe(location=(1.85, 22.4, 0.0), rot_z_deg=-25.0, tag="TombPriest")
+    load_soldado_eso(location=(-3.40, 23.2, 0.0), rot_z_deg=20.0, tag="TombListener", hide_fur_for_distant=True)
 
     # 3. PLANO 4: PALCO 2.5D HIPER-REALISTA DE ALÁÀFIN ṢÀNGÓ OUVINDO "TORÔSI" (100% tela cheia, ZERO partículas artificiais!)
     sango_img = PROJECT_ROOT / "assets_3d" / "portraits_25d" / "portrait_sango_torosi_moment.jpg"
@@ -380,9 +384,15 @@ def main():
         handles["incense"].rotation_euler = Euler((0.0, math.radians(6.0 * math.sin(t_sec * 0.5)), 0.0), "XYZ")
         bpy.context.view_layer.update()
 
-        scene.view_settings.exposure = 0.0 if fnum > 552 else -0.12
+        scene.view_settings.exposure = 0.0 if fnum > 552 else -0.14
         cam_d.lens = float(fr["focal_mm"])
-        aim_camera(cam_obj, Vector(fr["pos_blender"]), Vector(fr["target_blender"]))
+        pos = Vector(fr["pos_blender"])
+        tgt = Vector(fr["target_blender"])
+        cam_d.dof.use_dof = (385 <= fnum <= 552)
+        if cam_d.dof.use_dof:
+            cam_d.dof.focus_distance = max(1.0, (tgt - pos).length)
+            cam_d.dof.aperture_fstop = 2.0  # Fundo com sacerdote em bokeh suave e túmulo de granito 100% nítido!
+        aim_camera(cam_obj, pos, tgt)
 
         out_path = out_dir / f"frame_{fnum:06d}.png"
         scene.render.filepath = str(out_path)
