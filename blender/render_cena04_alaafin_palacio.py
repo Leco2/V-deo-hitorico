@@ -533,11 +533,17 @@ def build_cena04_world(scene):
     guard_arms = []
     for gi, (gx, gy, gz, rz_d, dist_f) in enumerate((
         (-2.15, 2.25, 0.45, -14.0, False),
-        ( 2.15, 2.25, 0.45,  14.0, False),
+        ( 2.15, 2.25, 0.45,  26.0, False),
         (-3.90, 1.40, 0.30, -24.0, True),
         ( 3.90, 1.40, 0.30,  24.0, True),
     )):
-        ga, _ = load_soldado_eso(location=(gx, gy, gz), rot_z_deg=rz_d, tag=f"PalaceGuard_{gi}", hide_fur_for_distant=dist_f)
+        ga, _ = load_soldado_eso(
+            location=(gx, gy, gz),
+            rot_z_deg=rz_d,
+            tag=f"PalaceGuard_{gi}",
+            hide_fur_for_distant=dist_f,
+            variant=gi % 2,
+        )
         # Mantém a postura marcial firme já calibrada no soldado_eso_oyo.blend (braços abaixados, lança vertical!)
         guard_arms.append(ga)
 

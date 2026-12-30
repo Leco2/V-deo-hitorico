@@ -181,10 +181,15 @@ def load_alaafin_sango(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="
 
 
 def load_soldado_eso(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="Eso0",
-                     hide_fur_for_distant=False):
-    """Carrega guerreiro Ẹṣọ́ de Ọ̀yọ́ completo (rig, pelugem 3D, escudo, lança Ọ̀kọ̀, faixa de couro)."""
+                     hide_fur_for_distant=False, variant=0):
+    """Carrega guerreiro Ẹṣọ́ de Ọ̀yọ́ completo (rig, pelugem 3D, escudo, lança Ọ̀kọ̀, faixa de couro).
+    `variant=0` = Capitão Ẹṣọ́ (rosto quadrado + barba curta); `variant=1` = Veterano Ẹṣọ́ (rosto alongado sem barba).
+    """
+    cand = ASSETS_3D / ("soldado_eso_oyo_v2.blend" if (variant % 2 == 1) else "soldado_eso_oyo.blend")
+    if not cand.exists():
+        cand = ASSETS_3D / "soldado_eso_oyo.blend"
     return _append_character_from_blend(
-        ASSETS_3D / "soldado_eso_oyo.blend",
+        cand,
         rig_prefix="EsoWarrior",
         tag=tag,
         location=location,

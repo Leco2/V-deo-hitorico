@@ -25,11 +25,13 @@ def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
     p.add_argument("--char", choices=["sango", "soldado_eso"], default="sango")
+    p.add_argument("--variant", type=int, default=0)
     p.add_argument("--samples", type=int, default=20)
     p.add_argument("--tile-w", type=int, default=480)
     p.add_argument("--tile-h", type=int, default=360)
     p.add_argument("--out", required=True)
     p.add_argument("--save-blend", default=None)
+    p.add_argument("--skip-sheet", action="store_true")
     return p.parse_args(argv)
 
 
@@ -117,7 +119,7 @@ def main():
         close_tgt = (0.0, -0.02, 1.60)
         dist = 4.25
     else:
-        build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrior_stand")
+        build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=args.variant, pose="warrior_stand")
         target_mid = (0.0, 0.0, 1.48)
         close_loc = (0.36, -1.18, 1.63)
         close_tgt = (0.0, -0.02, 1.56)
@@ -131,8 +133,17 @@ def main():
     if args.save_blend:
         bpath = Path(args.save_blend).resolve()
         bpath.parent.mkdir(parents=True, exist_ok=True)
-        bpy.ops.wm.save_as_mainfile(filepath=str(bpath))
+        for stale in (bpath.with_name(bpath.name + "@"), bpath.with_name(bpath.name + "1")):
+            if stale.exists():
+                try:
+                    stale.unlink()
+                except Exception:
+                    pass
+        bpy.ops.wm.save_as_mainfile(filepath=str(bpath), relative_remap=True)
         print(f"SAVED_BLEND: {bpath}", flush=True)
+
+    if args.skip_sheet:
+        return
 
     views = [
         {"loc": (0.0, -dist, target_mid[2]), "target": target_mid, "focal": 55.0},       # 1. Frente

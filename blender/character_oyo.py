@@ -1736,46 +1736,25 @@ def _build_ileke_necklaces(name_prefix, bl_verts, body_obj, arm_obj, coral_mat, 
 # PERSONAGEM 1: ALÁÀFIN ṢÀNGÓ (OLÚFÌRÀN — 1,84 m)
 # =============================================================================
 def build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle"):
+    # Anatomia facial LIMPA, jovem (~27 anos), masculina/nobre e simétrica (ZERO targets asym/* ou deformações!)
     targets = [
         ("macrodetails/african-male-young.target.gz", 1.0),
-        ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", 0.72),
+        ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", 0.78),
         ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.45),
         ("macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions.target.gz", 0.55),
-        # Anatomia facial Oeste-Africana / Yorùbá bem definida + olhos abertos vivos + boca fechada firme!
-        ("head/head-scale-horiz-incr.target.gz", 0.28),
-        ("head/head-scale-vert-decr.target.gz", 0.16),
-        ("head/head-square.target.gz", 0.34),
-        ("head/head-age-incr.target.gz", 0.18),
-        ("cheek/l-cheek-bones-incr.target.gz", 0.56),
-        ("cheek/r-cheek-bones-incr.target.gz", 0.56),
-        ("cheek/l-cheek-inner-decr.target.gz", 0.32),
-        ("cheek/r-cheek-inner-decr.target.gz", 0.32),
-        ("chin/chin-width-incr.target.gz", 0.38),
-        ("chin/chin-bones-incr.target.gz", 0.36),
-        ("nose/nose-scale-horiz-incr.target.gz", 0.38),
-        ("nose/nose-nostrils-width-incr.target.gz", 0.62),
-        ("nose/nose-width2-incr.target.gz", 0.48),
-        ("nose/nose-point-width-incr.target.gz", 0.36),
-        ("mouth/mouth-lowerlip-volume-incr.target.gz", 0.24),
-        ("mouth/mouth-upperlip-volume-incr.target.gz", 0.20),
-        ("mouth/mouth-lowerlip-middle-up.target.gz", 0.20),
-        ("mouth/mouth-upperlip-middle-down.target.gz", 0.14),
-        ("mouth/mouth-laugh-lines-out.target.gz", 0.22),
-        ("eyes/l-eye-bag-incr.target.gz", 0.18),
-        ("eyes/r-eye-bag-incr.target.gz", 0.18),
-        ("eyebrows/eyebrows-trans-forward.target.gz", 0.35),
-        ("eyebrows/eyebrows-trans-down.target.gz", 0.16),
-        ("expression/units/african/mouth-compression.target.gz", 0.16),
-        ("expression/units/african/eyebrows-left-down.target.gz", 0.12),
-        ("expression/units/african/eyebrows-right-down.target.gz", 0.12),
-        ("asym/asym-jaw-1-l.target.gz", 0.18),
-        ("asym/asym-eye-2-r.target.gz", 0.12),
-        ("asym/asym-mouth-1-l.target.gz", 0.12),
-        ("asym/asym-nose-1-r.target.gz", 0.12),
-        ("asym/asym-cheek-1-l.target.gz", 0.14),
+        ("head/head-square.target.gz", 0.24),
+        ("head/head-age-incr.target.gz", 0.14),
+        ("cheek/l-cheek-bones-incr.target.gz", 0.22),
+        ("cheek/r-cheek-bones-incr.target.gz", 0.22),
+        ("chin/chin-bones-incr.target.gz", 0.28),
+        ("chin/chin-width-incr.target.gz", 0.16),
+        ("nose/nose-scale-horiz-incr.target.gz", 0.12),
+        ("nose/nose-nostrils-width-incr.target.gz", 0.14),
+        ("eyebrows/eyebrows-trans-forward.target.gz", 0.24),
+        ("eyebrows/eyebrows-trans-down.target.gz", 0.14),
     ]
     bl_verts, uvs, body_faces, body_face_uvs = _load_mpfb_base_and_morph(targets, target_height_m=1.84)
-    skin_mat = make_african_skin_material("SangoAfricanSkinCycles", sweat_level=0.15, dust_level=0.08, char_key="sango")
+    skin_mat = make_african_skin_material("SangoAfricanSkinCycles", sweat_level=0.14, dust_level=0.05, char_key="sango")
     arm_obj, body_obj, vg_map = _create_body_and_rig("Sango", bl_verts, uvs, body_faces, body_face_uvs, skin_mat)
 
     aso_mat = make_aso_oke_material("SangoAsoOke")
@@ -1817,9 +1796,8 @@ def build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle"):
     # 4. Colares reais de contas Ìlẹ̀kẹ̀ projetados por RAY-CAST abaixo do queixo (100% fora do corpo!)
     _build_ileke_necklaces("Sango", bl_verts, body_obj, arm_obj, coral_mat, white_mat)
 
-    # 5. CABELO TRANÇADO LONGO SAGRADO DE ṢÀNGÓ (44 tranças 3D longas caindo pelos ombros e costas!) + barba 3D curta!
+    # 5. CABELO TRANÇADO LONGO SAGRADO DE ṢÀNGÓ (44 tranças 3D longas caindo pelos ombros e costas!) — rosto jovem limpo!
     _build_sango_long_yoruba_braids("Sango", bl_verts, body_obj, arm_obj, hair_mat, coral_mat, brass_mat)
-    _add_facial_stubble_3d(body_obj, bl_verts, hair_mat, density=1800, hair_len=0.0032)
 
     # 6. Sandálias de couro real
     for side, fname in (("l", "foot_l"), ("r", "foot_r")):
@@ -1878,53 +1856,67 @@ def build_alaafin_sango(location=(0, 0, 0), rot_z_deg=0.0, pose="royal_idle"):
 # PERSONAGEM 2: SOLDADO / GUERREIRO ẸṢỌ́ DE Ọ̀YỌ́ (PARAMETRIZÁVEL PARA TROPAS!)
 # =============================================================================
 def build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrior_stand"):
-    heights = [1.80, 1.76, 1.84, 1.79, 1.82]
-    muscles = [0.68, 0.58, 0.78, 0.64, 0.72]
+    heights = [1.81, 1.77, 1.84, 1.79, 1.82]
+    muscles = [0.72, 0.58, 0.78, 0.64, 0.70]
     h_m = heights[variant % len(heights)]
     mus = muscles[variant % len(muscles)]
 
-    targets = [
-        ("macrodetails/african-male-young.target.gz", 1.0),
-        ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", mus),
-        ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.30 + (variant % 3) * 0.15),
-        # Rosto guerreiro mais largo, maduro e distinto de Ṣàngó + olhos abertos vivos + boca firme!
-        ("head/head-scale-horiz-incr.target.gz", 0.38),
-        ("head/head-scale-vert-decr.target.gz", 0.20),
-        ("head/head-rectangular.target.gz", 0.44),
-        ("head/head-age-incr.target.gz", 0.54),
-        ("cheek/l-cheek-bones-incr.target.gz", 0.62),
-        ("cheek/r-cheek-bones-incr.target.gz", 0.62),
-        ("cheek/l-cheek-inner-decr.target.gz", 0.42),
-        ("cheek/r-cheek-inner-decr.target.gz", 0.42),
-        ("chin/chin-width-incr.target.gz", 0.48),
-        ("chin/chin-jaw-drop-incr.target.gz", 0.34),
-        ("nose/nose-scale-horiz-incr.target.gz", 0.44),
-        ("nose/nose-nostrils-width-incr.target.gz", 0.68),
-        ("nose/nose-width2-incr.target.gz", 0.52),
-        ("nose/nose-hump-incr.target.gz", 0.32),
-        ("mouth/mouth-lowerlip-middle-up.target.gz", 0.22),
-        ("mouth/mouth-upperlip-middle-down.target.gz", 0.16),
-        ("mouth/mouth-laugh-lines-out.target.gz", 0.38),
-        ("eyes/l-eye-bag-incr.target.gz", 0.36),
-        ("eyes/r-eye-bag-incr.target.gz", 0.36),
-        ("eyebrows/eyebrows-trans-forward.target.gz", 0.45),
-        ("eyebrows/eyebrows-trans-down.target.gz", 0.26),
-        ("expression/units/african/mouth-compression.target.gz", 0.20),
-        ("expression/units/african/eye-left-slit.target.gz", 0.04),
-        ("expression/units/african/eye-right-slit.target.gz", 0.04),
-        ("expression/units/african/eyebrows-left-down.target.gz", 0.22),
-        ("expression/units/african/eyebrows-right-down.target.gz", 0.22),
-        ("asym/asym-jaw-1-l.target.gz", -0.22),
-        ("asym/asym-eye-2-r.target.gz", -0.15),
-        ("asym/asym-mouth-1-l.target.gz", -0.14),
-        ("asym/asym-nose-1-r.target.gz", -0.18),
-        ("asym/asym-brown-1-r.target.gz", 0.22),
-    ]
+    # Cada variante de guarda Ẹṣọ́ tem estrutura craniana, idade, pele e barba REALMENTE diferentes
+    # (ZERO targets asym/* ou deformações, e NENHUM parecido com Ṣàngó!)
+    face_idx = variant % 3
+    if face_idx == 0:
+        # Variante 0 — Capitão Ẹṣọ́ (~38 anos, rosto largo quadrado, mandíbula forte, barba curta densa)
+        targets = [
+            ("macrodetails/african-male-young.target.gz", 0.68),
+            ("macrodetails/african-male-old.target.gz", 0.32),
+            ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", mus),
+            ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.32),
+            ("head/head-square.target.gz", 0.44),
+            ("head/head-scale-horiz-incr.target.gz", 0.14),
+            ("head/head-age-incr.target.gz", 0.28),
+            ("chin/chin-width-incr.target.gz", 0.28),
+            ("nose/nose-width2-incr.target.gz", 0.20),
+            ("eyebrows/eyebrows-trans-down.target.gz", 0.14),
+        ]
+        skin_key = "eso_0"
+        add_beard = True
+    elif face_idx == 1:
+        # Variante 1 — Veterano Ẹṣọ́ (~46 anos, rosto mais longo/enxuto retangular, pele mais escura, SEM barba)
+        targets = [
+            ("macrodetails/african-male-young.target.gz", 0.45),
+            ("macrodetails/african-male-old.target.gz", 0.55),
+            ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", mus),
+            ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.22),
+            ("head/head-rectangular.target.gz", 0.42),
+            ("head/head-scale-vert-incr.target.gz", 0.14),
+            ("head/head-fat-decr.target.gz", 0.24),
+            ("head/head-age-incr.target.gz", 0.46),
+            ("chin/chin-bones-incr.target.gz", 0.22),
+            ("nose/nose-hump-incr.target.gz", 0.16),
+        ]
+        skin_key = "eso_1"
+        add_beard = False
+    else:
+        # Variante 2 — Guerreiro Ẹṣọ́ (~34 anos, rosto arredondado pesado, maxilar robusto, SEM barba)
+        targets = [
+            ("macrodetails/african-male-young.target.gz", 0.78),
+            ("macrodetails/african-male-old.target.gz", 0.22),
+            ("macrodetails/universal-male-young-maxmuscle-averageweight.target.gz", mus),
+            ("macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz", 0.45),
+            ("head/head-round.target.gz", 0.36),
+            ("head/head-fat-incr.target.gz", 0.16),
+            ("chin/chin-jaw-drop-incr.target.gz", 0.18),
+            ("nose/nose-scale-horiz-incr.target.gz", 0.16),
+        ]
+        skin_key = "eso_2"
+        add_beard = False
+
     bl_verts, uvs, body_faces, body_face_uvs = _load_mpfb_base_and_morph(targets, target_height_m=h_m)
-    skin_mat = make_african_skin_material(f"EsoSkin_{variant}", sweat_level=0.20, dust_level=0.14, char_key="eso")
+    skin_mat = make_african_skin_material(f"EsoSkin_{variant}", sweat_level=0.18, dust_level=0.10, char_key=skin_key)
     arm_obj, body_obj, vg_map = _create_body_and_rig(f"EsoWarrior_{variant}", bl_verts, uvs, body_faces, body_face_uvs, skin_mat)
     hair_mat_eso = make_dark_hair_material(f"EsoBeardHair_{variant}")
-    _add_facial_stubble_3d(body_obj, bl_verts, hair_mat_eso, density=2600, hair_len=0.0046)
+    if add_beard:
+        _add_facial_stubble_3d(body_obj, bl_verts, hair_mat_eso, density=3200, hair_len=0.0052)
 
     lifidi_mat = make_quilted_lifidi_material(f"EsoLifidi_{variant}")
     fur_hide_mat = make_animal_pelt_material(f"EsoSavannahHideFur_{variant}", "savannah_hide_fur.png")
@@ -2101,8 +2093,8 @@ def build_eso_soldier(location=(0, 0, 0), rot_z_deg=0.0, variant=0, pose="warrio
     pb_ll = arm_obj.pose.bones.get("lowerarm_l")
     if pb_ll:
         ll_mid = arm_obj.matrix_world @ pb_ll.head.lerp(pb_ll.tail, 0.62)
-        # Escudo em pé afastado +3,5 cm à frente do punho para os dedos nunca atravessarem a bossa!
-        _attach_to_posed_bone(shield_root, arm_obj, "lowerarm_l", ll_mid + Vector((0.095, -0.075, 0.0)), (90, 0, -52))
+        # Escudo em pé afastado +7,5 cm à frente/fora do punho para os dedos NUNCA atravessarem a bossa!
+        _attach_to_posed_bone(shield_root, arm_obj, "lowerarm_l", ll_mid + Vector((0.145, -0.105, 0.0)), (90, 0, -52))
 
     arm_obj.location = Vector(location)
     arm_obj.rotation_euler = Euler((0, 0, math.radians(rot_z_deg)), "XYZ")
