@@ -245,3 +245,15 @@ def load_sacerdote_nupe(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag=
         rot_z_deg=rot_z_deg,
         scale=scale,
     )
+
+
+def load_ajaka(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="Ajaka"):
+    """Carrega Rei Àjàká (irmão pacífico de Ṣàngó — uso exclusivo em silhueta distante de costas!)."""
+    return _append_character_from_blend(
+        ASSETS_3D / "ajaka_exilio.blend",
+        rig_prefix="Ajaka_Rig",
+        tag=tag,
+        location=location,
+        rot_z_deg=rot_z_deg,
+        scale=scale,
+    )
