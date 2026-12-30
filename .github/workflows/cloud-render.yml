@@ -77,7 +77,7 @@ jobs:
       - name: Instalar bibliotecas gráficas mínimas para Cycles CPU
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
+          sudo apt-get install -y libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1 ffmpeg
 
       - name: Cache e download dos ativos fotogramétricos 2K (Poly Haven CC0)
         uses: actions/cache@v4
@@ -192,7 +192,7 @@ jobs:
       - name: Instalar bibliotecas mínimas + FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
+          sudo apt-get install -y libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1 ffmpeg
 
       - name: Cache dos ativos fotogramétricos 2K (Poly Haven CC0)
         uses: actions/cache@v4
