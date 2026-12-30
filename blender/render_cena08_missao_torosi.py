@@ -31,7 +31,7 @@ import bpy
 from mathutils import Euler, Vector
 
 from assets_bloco02 import build_nupe_ancestral_tomb, build_nupe_banner, build_west_african_cow
-from cycles_utils import aim_camera, configure_cycles, reset_scene
+from cycles_utils import aim_camera, configure_cycles, reset_scene, set_input
 from load_character_blend import load_sacerdote_nupe, load_soldado_eso
 from polyhaven_oyo import (
     PH_ROOT,
@@ -166,25 +166,66 @@ def _load_gift_horse(scene, location=(0.0, 0.0, 0.0), rot_z_deg=-80.0):
     h_obj.location = Vector(location)
     h_obj.rotation_euler = Euler((0.0, 0.0, math.radians(rot_z_deg)), "XYZ")
 
-    # Pelagem castanha fosca com micro-relevo + poeira (3 escalas, ZERO brilho plástico!)
+    # Gera UV cúbico métrico real no cavalo antes do shader para o Normal/Diffuse 2K funcionarem 100%!
+    mesh_h = h_obj.data
+    uv_l = mesh_h.uv_layers.active or mesh_h.uv_layers.new(name="UVMap")
+    for poly in mesh_h.polygons:
+        nx, ny, nz = abs(poly.normal.x), abs(poly.normal.y), abs(poly.normal.z)
+        for li in poly.loop_indices:
+            co = mesh_h.vertices[mesh_h.loops[li].vertex_index].co
+            if nx >= ny and nx >= nz:
+                uv_l.data[li].uv = (co.y / 55.0, co.z / 55.0)
+            elif ny >= nx and ny >= nz:
+                uv_l.data[li].uv = (co.x / 55.0, co.z / 55.0)
+            else:
+                uv_l.data[li].uv = (co.x / 55.0, co.y / 55.0)
+
+    # Pelagem fotográfica 3-escalas (UV cúbico métrico + foto 2K hide/leather + AO + pelo direcional + ZERO Sheen!)
     mat = bpy.data.materials.new("GiftHorseCoat3Scale")
     if hasattr(mat, "use_nodes"):
         mat.use_nodes = True
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 4.0; n1.inputs["Detail"].default_value = 5.0
-    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 135.0; n2.inputs["Detail"].default_value = 6.0
-    nt.links.new(tc.outputs["Object"], n1.inputs["Vector"])
-    nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
+
+    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 3.5; n1.inputs["Detail"].default_value = 7.0
+    nt.links.new(tc.outputs["Generated"], n1.inputs["Vector"])
+
+    mp_h = nt.nodes.new("ShaderNodeMapping"); mp_h.inputs["Scale"].default_value = (40.0, 8.0, 24.0)
+    nt.links.new(tc.outputs["Generated"], mp_h.inputs["Vector"])
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 7.0; n2.inputs["Detail"].default_value = 10.0
+    nt.links.new(mp_h.outputs["Vector"], n2.inputs["Vector"])
+
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"
-    mx.inputs["A"].default_value = (0.04, 0.02, 0.01, 1.0)
-    mx.inputs["B"].default_value = (0.14, 0.06, 0.025, 1.0)
+    mx.inputs[6].default_value = (0.095, 0.038, 0.016, 1.0)
+    mx.inputs[7].default_value = (0.29, 0.12, 0.048, 1.0)
     nt.links.new(n1.outputs["Fac"], mx.inputs["Factor"])
-    nt.links.new(mx.outputs["Result"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.80
+    cur_c = mx.outputs[2]
+
+    hide_p = PROJECT_ROOT / "assets_3d" / "textures_custom" / "savannah_hide_fur.png"
+    if hide_p.exists():
+        mp_b = nt.nodes.new("ShaderNodeMapping"); mp_b.inputs["Scale"].default_value = (1.6, 1.6, 1.6)
+        nt.links.new(tc.outputs["UV"], mp_b.inputs["Vector"])
+        th = nt.nodes.new("ShaderNodeTexImage")
+        th.image = _load_image(hide_p, "sRGB")
+        nt.links.new(mp_b.outputs["Vector"], th.inputs["Vector"])
+        hsv_h = nt.nodes.new("ShaderNodeHueSaturation")
+        hsv_h.inputs["Saturation"].default_value = 0.55; hsv_h.inputs["Value"].default_value = 1.60
+        nt.links.new(th.outputs["Color"], hsv_h.inputs["Color"])
+        mxp = nt.nodes.new("ShaderNodeMix"); mxp.data_type = "RGBA"; mxp.blend_type = "MULTIPLY"
+        mxp.inputs["Factor"].default_value = 0.80
+        nt.links.new(cur_c, mxp.inputs[6]); nt.links.new(hsv_h.outputs["Color"], mxp.inputs[7])
+        cur_c = mxp.outputs[2]
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion"); ao.samples = 8; ao.inputs["Distance"].default_value = 0.32
+    mxa = nt.nodes.new("ShaderNodeMix"); mxa.data_type = "RGBA"; mxa.blend_type = "MULTIPLY"; mxa.inputs["Factor"].default_value = 0.65
+    nt.links.new(cur_c, mxa.inputs[6]); nt.links.new(ao.outputs["AO"], mxa.inputs[7])
+    nt.links.new(mxa.outputs[2], bsdf.inputs["Base Color"])
+
+    bsdf.inputs["Roughness"].default_value = 0.68
     bsdf.inputs["Coat Weight"].default_value = 0.0
-    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.18; bump.inputs["Distance"].default_value = 0.005
+    set_input(bsdf, "Sheen Weight", 0.0)
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.82; bump.inputs["Distance"].default_value = 0.014
     nt.links.new(n2.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 

@@ -311,20 +311,26 @@ def build_west_african_cow(name="WestAfricanZebuCow", location=(0, 0, 0), rot_z_
 
     coat_mat, nt, bsdf, _ = _new_mat(f"{name}_CoatMat")
     tc = nt.nodes.new("ShaderNodeTexCoord")
-    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 2.6; n1.inputs["Detail"].default_value = 5.0
-    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 140.0; n2.inputs["Detail"].default_value = 6.0
-    nt.links.new(tc.outputs["Object"], n1.inputs["Vector"])
-    nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
+    n1 = nt.nodes.new("ShaderNodeTexNoise"); n1.inputs["Scale"].default_value = 3.2; n1.inputs["Detail"].default_value = 6.0
+    nt.links.new(tc.outputs["Generated"], n1.inputs["Vector"])
+    mp_h = nt.nodes.new("ShaderNodeMapping"); mp_h.inputs["Scale"].default_value = (30.0, 8.0, 20.0)
+    nt.links.new(tc.outputs["Generated"], mp_h.inputs["Vector"])
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = 6.0; n2.inputs["Detail"].default_value = 9.0
+    nt.links.new(mp_h.outputs["Vector"], n2.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].position = 0.38
-    ramp.color_ramp.elements[0].color = (0.14, 0.08, 0.04, 1.0)   # manchas castanho-escuras
-    ramp.color_ramp.elements[1].position = 0.60
+    ramp.color_ramp.elements[0].color = (0.12, 0.065, 0.032, 1.0)  # manchas castanho-escuras
+    ramp.color_ramp.elements[1].position = 0.62
     ramp.color_ramp.elements[1].color = (*coat_tint, 1.0)          # pelagem creme/fulani
     nt.links.new(n1.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
-    set_input(bsdf, "Roughness", 0.84)
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion"); ao.samples = 8; ao.inputs["Distance"].default_value = 0.28
+    mxa = nt.nodes.new("ShaderNodeMix"); mxa.data_type = "RGBA"; mxa.blend_type = "MULTIPLY"; mxa.inputs["Factor"].default_value = 0.58
+    nt.links.new(ramp.outputs["Color"], mxa.inputs[6]); nt.links.new(ao.outputs["AO"], mxa.inputs[7])
+    nt.links.new(mxa.outputs[2], bsdf.inputs["Base Color"])
+    set_input(bsdf, "Roughness", 0.78)
     set_input(bsdf, "Coat Weight", 0.0)
-    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.16; bump.inputs["Distance"].default_value = 0.005
+    set_input(bsdf, "Sheen Weight", 0.28)
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.48; bump.inputs["Distance"].default_value = 0.007
     nt.links.new(n2.outputs["Fac"], bump.inputs["Height"])
     nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
