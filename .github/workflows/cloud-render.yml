@@ -23,7 +23,9 @@ on:
         default: "blender/render_cena01_oyo.py"
         options:
           - blender/render_cena01_oyo.py
+          - blender/render_cena02_cavalaria_eso.py
           - blender/render_cena03_tempestade_sango.py
+          - blender/render_cena04_alaafin_palacio.py
           - blender/render_scene_cycles.py
       camera_json:
         description: "Arquivo de câmera exportado pelo animatic Three.js"
@@ -43,8 +45,8 @@ on:
         default: "17"
 
 env:
-  BLENDER_VERSION: "4.5.3"
-  BLENDER_URL: "https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz"
+  BLENDER_VERSION: "5.2.2"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz"
 
 jobs:
   # ===========================================================================

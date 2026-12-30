@@ -1,0 +1,305 @@
+name: Render Completo — Parte 1 (Ọ̀yọ́-Ilé & O Rei Ṣàngó)
+
+on:
+  push:
+    tags:
+      - "render-parte1-*"
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Qualidade Cycles (final = 1280x720 HD | video-low = 960x540 rápido)"
+        required: true
+        type: choice
+        default: "final"
+        options:
+          - final
+          - video-low
+          - final-1080p
+      samples:
+        description: "Amostras Cycles por pixel (22-32 com OpenImageDenoise = HD cinematográfico limpo!)"
+        required: true
+        default: "22"
+      release_tag:
+        description: "Tag da Release para publicar o MP4 final pronto para assistir"
+        required: false
+        default: "parte1-manual"
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "5.2.2"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz"
+  DEFAULT_QUALITY: ${{ inputs.quality || 'final' }}
+  DEFAULT_SAMPLES: ${{ inputs.samples || '22' }}
+
+jobs:
+  # ===========================================================================
+  # 1. PREPARAR CACHE COMPARTILHADO UMA ÚNICA VEZ (EVITA 20 DOWNLOADS EM PARALELO!)
+  # ===========================================================================
+  prepare-cache:
+    name: "1. Preparar cache (Blender 5.2.2 + Poly Haven 2K + Peles)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Blender 5.2.2 Linux
+        uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+
+      - name: Baixar Blender 5.2.2
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Cache Poly Haven 2K
+        uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+
+      - name: Baixar Poly Haven 2K
+        if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+
+      - name: Cache Peles Humanas CC0
+        uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+
+      - name: Baixar Peles Humanas CC0
+        if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+
+  # ===========================================================================
+  # 2. DIVIDIR AS 4 CENAS (1.488 FRAMES = 62 s) EM 44 BLOCOS PARALELOS
+  # ===========================================================================
+  plan-all-scenes:
+    name: "2. Planejar 44 chunks das 4 cenas (62 s @ 24 fps)"
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          scenes = [
+              ("cena01", "blender/render_cena01_oyo.py",              "scenes/cena01_oyo_ile/camera.json",         12),
+              ("cena02", "blender/render_cena02_cavalaria_eso.py",    "scenes/cena02_cavalaria_eso/camera.json",    8),
+              ("cena03", "blender/render_cena03_tempestade_sango.py", "scenes/cena03_tempestade_sango/camera.json", 10),
+              ("cena04", "blender/render_cena04_alaafin_palacio.py",  "scenes/cena04_alaafin_palacio/camera.json",  14),
+          ]
+          chunks = []
+          for sc_id, script, cam_path, n_chunks in scenes:
+              cam = json.load(open(cam_path, encoding="utf-8"))
+              total = int(cam["total_frames"])
+              fps = int(cam["fps"])
+              base, rem = divmod(total, n_chunks)
+              cur = 1
+              for i in range(n_chunks):
+                  cnt = base + (1 if i < rem else 0)
+                  s, e = cur, cur + cnt - 1
+                  cur = e + 1
+                  chunks.append({
+                      "scene": sc_id,
+                      "script": script,
+                      "camera": cam_path,
+                      "chunk_id": f"{sc_id}_chunk_{i:02d}",
+                      "index": i,
+                      "start": s,
+                      "end": e,
+                      "count": cnt,
+                      "fps": fps,
+                  })
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps(chunks)}\n")
+          print(f"Total de blocos paralelos planejados: {len(chunks)}")
+          PY
+
+  # ===========================================================================
+  # 3. RENDERIZAR CADA BLOCO EM PARALELO (ATÉ 20 MÁQUINAS SIMULTÂNEAS + RETRY!)
+  # ===========================================================================
+  render-chunk:
+    name: "3. Cycles ${{ matrix.item.chunk_id }} (f${{ matrix.item.start }}-${{ matrix.item.end }})"
+    needs: [prepare-cache, plan-all-scenes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.plan-all-scenes.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restaurar cache Blender 5.2.2
+        uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+
+      - name: Fallback download Blender
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+
+      - name: Restaurar cache Poly Haven 2K
+        uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+
+      - name: Fallback Poly Haven
+        if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+
+      - name: Restaurar cache Peles Humanas CC0
+        uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+
+      - name: Fallback Peles Humanas
+        if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+
+      - name: Instalar libs gráficas mínimas + FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxxf86vm1 libxfixes3 libgl1 libxkbcommon0 libsm6 ffmpeg
+
+      - name: Renderizar bloco Cycles (com até 3 tentativas isoladas)
+        run: |
+          mkdir -p frames_part chunks_out
+          for attempt in 1 2 3; do
+            echo "=== Tentativa $attempt/3: ${{ matrix.item.chunk_id }} (${{ matrix.item.start }}..${{ matrix.item.end }}) ==="
+            if /tmp/blender/blender --factory-startup -b -P "${{ matrix.item.script }}" -- \
+              --camera "${{ matrix.item.camera }}" \
+              --out-dir frames_part \
+              --quality "${{ env.DEFAULT_QUALITY }}" \
+              --samples "${{ env.DEFAULT_SAMPLES }}" \
+              --start-frame "${{ matrix.item.start }}" \
+              --end-frame "${{ matrix.item.end }}"; then
+              ffmpeg -y -loglevel error \
+                -framerate "${{ matrix.item.fps }}" \
+                -start_number "${{ matrix.item.start }}" \
+                -i "frames_part/frame_%06d.png" \
+                -frames:v "${{ matrix.item.count }}" \
+                -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium \
+                -g "${{ matrix.item.fps }}" \
+                -video_track_timescale "$(( ${{ matrix.item.fps }} * 1000 ))" \
+                -movflags +faststart \
+                "chunks_out/${{ matrix.item.chunk_id }}.mp4"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Enviar bloco concluído
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.item.chunk_id }}
+          path: chunks_out/${{ matrix.item.chunk_id }}.mp4
+          retention-days: 7
+
+  # ===========================================================================
+  # 4. JUNTAR AS 4 CENAS + MIXAR SONOPLASTIA + PUBLICAR MP4 FINAL NA RELEASE!
+  # ===========================================================================
+  assemble-parte1:
+    name: "4. Montar Parte 1 Completa (62 s + Sonoplastia + Título)"
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar FFmpeg, NumPy e fontes serifadas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy fonts-dejavu-core fonts-liberation
+
+      - name: Baixar todos os 44 blocos concluídos
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: all_chunks
+          merge-multiple: true
+
+      - name: Costurar cada cena sem re-encodar (concat demuxer)
+        run: |
+          python3 - <<'PY'
+          import glob, os, subprocess
+          os.makedirs("assembled", exist_ok=True)
+          for sc in ("cena01", "cena02", "cena03", "cena04"):
+              files = sorted(glob.glob(f"all_chunks/{sc}_chunk_*.mp4"))
+              assert files, f"Nenhum chunk encontrado para {sc}!"
+              lst = f"list_{sc}.txt"
+              with open(lst, "w", encoding="utf-8") as fh:
+                  for f in files:
+                      fh.write(f"file '{os.path.abspath(f)}'\n")
+              out_mp4 = f"assembled/{sc}.mp4"
+              subprocess.run(
+                  ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", out_mp4],
+                  check=True,
+              )
+              dur = subprocess.check_output(
+                  ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", out_mp4],
+                  text=True,
+              ).strip()
+              print(f"OK {sc}: {len(files)} chunks -> {out_mp4} ({dur}s)", flush=True)
+          PY
+
+      - name: Gerar sonoplastia 48 kHz + Master Final da Parte 1 (62 s)
+        run: |
+          python3 scripts/build_parte1_sound_and_master.py \
+            --cena01 assembled/cena01.mp4 \
+            --cena02 assembled/cena02.mp4 \
+            --cena03 assembled/cena03.mp4 \
+            --cena04 assembled/cena04.mp4 \
+            --out assembled/parte1_oyo_ile_sango_completo.mp4
+          ls -lh assembled/
+
+      - name: Salvar MP4 final como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: parte1-oyo-ile-sango-completo
+          path: |
+            assembled/parte1_oyo_ile_sango_completo.mp4
+            assembled/cena01.mp4
+            assembled/cena02.mp4
+            assembled/cena03.mp4
+            assembled/cena04.mp4
+          retention-days: 30
+
+      - name: Publicar MP4 completo pronto para download na GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != render-parte1-* ]]; then
+            TAG="${{ inputs.release_tag || 'parte1-manual' }}-${{ github.run_number }}"
+          fi
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            assembled/parte1_oyo_ile_sango_completo.mp4 \
+            assembled/cena01.mp4 \
+            assembled/cena02.mp4 \
+            assembled/cena03.mp4 \
+            assembled/cena04.mp4 \
+            --title "Parte 1 Completa — Ọ̀yọ́-Ilé & O Rei Ṣàngó ($TAG)" \
+            --notes "Renderização completa em nuvem (Blender 5.2.2 Cycles + sonoplastia 48 kHz estéreo) das 4 cenas da Parte 1 do roteiro (62 s @ 24 fps, 1280x720 HD)."

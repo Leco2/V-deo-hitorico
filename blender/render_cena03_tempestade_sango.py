@@ -28,8 +28,8 @@ import bpy
 from mathutils import Euler, Matrix, Vector
 
 from assets_oyo import build_ruined_odi_wall
-from character_oyo import _pose_bone_armature_euler, build_alaafin_sango
 from cycles_utils import aim_camera, configure_cycles, find_node, reset_scene, set_input
+from load_character_blend import load_alaafin_sango, pose_bone_euler
 from polyhaven_oyo import (
     PH_ROOT,
     _load_image,
@@ -791,14 +791,14 @@ def build_cena03_world(scene):
         falling_group.append((root, mx, my, mz, rng_f.uniform(4.5, 7.5)))
 
     # 5. A SOMBRA / SILHUETA MONUMENTAL DE ALÁÀFIN ṢÀNGÓ ATRÁS DA PEDRA EM FOGO (Plano 3!)
-    # Posicionado em (0.04, 1.85, 0.0) -> 4,5 m atrás da Ẹdun Àrá, imponente e emoldurado pelos raios nas laterais!
-    sango_arm, _ = build_alaafin_sango(location=(0.04, 1.85, 0.0), rot_z_deg=6.0, pose="royal_idle")
+    # Carregado direto de alaafin_sango.blend (0,2 s, 100% compatível com Linux/GitHub Actions!)
+    sango_arm, _ = load_alaafin_sango(location=(0.04, 1.85, 0.0), rot_z_deg=6.0, tag="Cena03Sango")
     # Pose de poder absoluto de Ṣàngó na tempestade: erguendo o Oṣé Ṣàngó ao céu enquanto os raios caem atrás!
-    _pose_bone_armature_euler(sango_arm, "upperarm_r", rx_deg=-42, ry_deg=-38, rz_deg=12)
-    _pose_bone_armature_euler(sango_arm, "lowerarm_r", rx_deg=-48, ry_deg=-8, rz_deg=10)
-    _pose_bone_armature_euler(sango_arm, "upperarm_l", rx_deg=10, ry_deg=26, rz_deg=-6)
-    _pose_bone_armature_euler(sango_arm, "lowerarm_l", rx_deg=-18, ry_deg=10, rz_deg=-8)
-    _pose_bone_armature_euler(sango_arm, "head", rx_deg=-6, ry_deg=0, rz_deg=-4)
+    pose_bone_euler(sango_arm, "upperarm_r", rx_deg=-42, ry_deg=-38, rz_deg=12)
+    pose_bone_euler(sango_arm, "lowerarm_r", rx_deg=-48, ry_deg=-8, rz_deg=10)
+    pose_bone_euler(sango_arm, "upperarm_l", rx_deg=10, ry_deg=26, rz_deg=-6)
+    pose_bone_euler(sango_arm, "lowerarm_l", rx_deg=-18, ry_deg=10, rz_deg=-8)
+    pose_bone_euler(sango_arm, "head", rx_deg=-6, ry_deg=0, rz_deg=-4)
     bpy.context.view_layer.update()
 
     # 6. RELÂMPAGOS FORTES 3D FRACTAIS FINOS E REALISTAS + LUZES CALIBRADAS LOW-KEY
@@ -957,7 +957,14 @@ def main():
 
     scene = reset_scene()
     configure_cycles(scene, quality=args.quality, samples=args.samples, exposure=-0.35)
+    scene.cycles.volume_bounces = 0
+    scene.cycles.volume_step_rate = 2.5
+    scene.cycles.volume_max_steps = 48
     scene.cycles.use_auto_tile = True
+    try:
+        scene.cycles.hair_shape = "RIBBON"
+    except Exception:
+        pass
     scene.cycles.tile_size = 512
     if hasattr(scene.cycles, "texture_limit_render"):
         scene.cycles.texture_limit_render = "2048"

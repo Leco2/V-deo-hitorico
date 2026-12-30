@@ -546,6 +546,8 @@ def main():
         scene.cycles.texture_limit_render = "2048"
     # Otimização Cycles para cenas fotogramétricas com folhagem + poeira volumétrica
     scene.cycles.volume_bounces = 0
+    scene.cycles.volume_step_rate = 2.5
+    scene.cycles.volume_max_steps = 48
     scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 3
     scene.cycles.glossy_bounces = 3
