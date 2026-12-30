@@ -511,6 +511,16 @@ def _configure_shot_dof(cam_obj, shot_name, pos_bl, tgt_bl):
         cam_data.dof.aperture_fstop = 6.3
 
 
+def _animate_savannah_wind(wind_items, t_sec):
+    """Brisa determinística da savana de Old Oyo sobre capim alto, arbustos e copas (100% idêntica em todos os chunks na nuvem!)."""
+    for obj, base_rx, base_ry, base_rz, amp_deg, freq, phase in wind_items:
+        sway = math.sin(t_sec * freq + phase) + 0.35 * math.sin(t_sec * freq * 1.73 + phase * 1.9)
+        obj.rotation_euler = Euler(
+            (base_rx + math.radians(amp_deg * sway), base_ry + math.radians(amp_deg * 0.55 * sway), base_rz),
+            "XYZ",
+        )
+
+
 def main():
     args = parse_args()
     cam_path = Path(args.camera).resolve()
@@ -571,6 +581,20 @@ def main():
     build_oyo_ile_photoreal_world(scene)
     apply_estilo_md_compositor(scene, vignette_strength=0.19)
 
+    # Coleta vegetação animável pelo vento da savana (capim, arbustos e copas)
+    wind_items = []
+    for o in bpy.data.objects:
+        n = o.name
+        if n.startswith("SavannahGrassPH_"):
+            h = hash(n) % 1000
+            wind_items.append((o, o.rotation_euler.x, o.rotation_euler.y, o.rotation_euler.z, 3.2, 1.55, h * 0.02))
+        elif n.startswith("AfricanBushPH_"):
+            h = hash(n) % 1000
+            wind_items.append((o, o.rotation_euler.x, o.rotation_euler.y, o.rotation_euler.z, 1.5, 1.15, h * 0.03))
+        elif n.startswith("WallRootHeroCanopy_") or n.startswith("AfricanSavannahTreePH_"):
+            h = hash(n) % 1000
+            wind_items.append((o, o.rotation_euler.x, o.rotation_euler.y, o.rotation_euler.z, 0.65, 0.75, h * 0.05))
+
     cam_data = bpy.data.cameras.new("OyoScene01Cam")
     cam_obj = bpy.data.objects.new("OyoScene01Cam", cam_data)
     scene.collection.objects.link(cam_obj)
@@ -580,6 +604,7 @@ def main():
         if fnum not in frames_by_num:
             raise ValueError(f"Frame {fnum} não existe em {cam_path}")
         fd = frames_by_num[fnum]
+        _animate_savannah_wind(wind_items, float(fd.get("t", 0.0)))
         aim_camera(
             cam_obj,
             location=fd["pos_blender"],

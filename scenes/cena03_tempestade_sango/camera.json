@@ -1,0 +1,6058 @@
+{
+  "schema": "shared-camera-v1",
+  "source_animatic": "cena03_tempestade_sango",
+  "duration_s": 14,
+  "fps": 24,
+  "total_frames": 336,
+  "sensor_width_mm": 36,
+  "frames": [
+    {
+      "frame": 1,
+      "t": 0.0,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.8,
+        -14.5,
+        1.35
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.6
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 2,
+      "t": 0.0417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7999,
+        -14.4994,
+        1.35
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5998
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 3,
+      "t": 0.0833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7996,
+        -14.4977,
+        1.3502
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5994
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 4,
+      "t": 0.125,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7992,
+        -14.4949,
+        1.3503
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5986
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 5,
+      "t": 0.1667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7986,
+        -14.491,
+        1.3506
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5975
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 6,
+      "t": 0.2083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7978,
+        -14.486,
+        1.351
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5962
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 7,
+      "t": 0.25,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7968,
+        -14.48,
+        1.3514
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5946
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 8,
+      "t": 0.2917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7957,
+        -14.473,
+        1.3518
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5926
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 9,
+      "t": 0.3333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7944,
+        -14.4649,
+        1.3524
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5904
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 10,
+      "t": 0.375,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.793,
+        -14.4559,
+        1.353
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.588
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 11,
+      "t": 0.4167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7914,
+        -14.4459,
+        1.3537
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5853
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 12,
+      "t": 0.4583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7897,
+        -14.435,
+        1.3544
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5823
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 13,
+      "t": 0.5,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7878,
+        -14.4232,
+        1.3552
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5791
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 14,
+      "t": 0.5417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7858,
+        -14.4105,
+        1.3561
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5756
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 15,
+      "t": 0.5833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7836,
+        -14.3969,
+        1.357
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5719
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 16,
+      "t": 0.625,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7813,
+        -14.3824,
+        1.358
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5679
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 17,
+      "t": 0.6667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7789,
+        -14.3671,
+        1.3591
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5638
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 18,
+      "t": 0.7083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7763,
+        -14.351,
+        1.3602
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5594
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 19,
+      "t": 0.75,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7736,
+        -14.3342,
+        1.3613
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5548
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 20,
+      "t": 0.7917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7708,
+        -14.3165,
+        1.3625
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.55
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 21,
+      "t": 0.8333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7679,
+        -14.2981,
+        1.3638
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5449
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 22,
+      "t": 0.875,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7648,
+        -14.279,
+        1.3651
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5397
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 23,
+      "t": 0.9167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7617,
+        -14.2592,
+        1.3664
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5343
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 24,
+      "t": 0.9583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7584,
+        -14.2387,
+        1.3678
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5287
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 25,
+      "t": 1.0,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7551,
+        -14.2176,
+        1.3693
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.523
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 26,
+      "t": 1.0417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7516,
+        -14.1958,
+        1.3707
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.517
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 27,
+      "t": 1.0833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.748,
+        -14.1734,
+        1.3723
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5109
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 28,
+      "t": 1.125,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7444,
+        -14.1504,
+        1.3738
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.5047
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 29,
+      "t": 1.1667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7406,
+        -14.1269,
+        1.3754
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4982
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 30,
+      "t": 1.2083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7368,
+        -14.1028,
+        1.3771
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4917
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 31,
+      "t": 1.25,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7329,
+        -14.0782,
+        1.3788
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.485
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 32,
+      "t": 1.2917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7289,
+        -14.053,
+        1.3805
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4781
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 33,
+      "t": 1.3333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7248,
+        -14.0274,
+        1.3822
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4711
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 34,
+      "t": 1.375,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7207,
+        -14.0013,
+        1.384
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.464
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 35,
+      "t": 1.4167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7164,
+        -13.9748,
+        1.3858
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4568
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 36,
+      "t": 1.4583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7122,
+        -13.9478,
+        1.3876
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4494
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 37,
+      "t": 1.5,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7078,
+        -13.9205,
+        1.3895
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4419
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 38,
+      "t": 1.5417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.7034,
+        -13.8927,
+        1.3914
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4344
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 39,
+      "t": 1.5833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6989,
+        -13.8647,
+        1.3933
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4267
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 40,
+      "t": 1.625,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6944,
+        -13.8362,
+        1.3953
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.419
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 41,
+      "t": 1.6667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6898,
+        -13.8075,
+        1.3972
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4111
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 42,
+      "t": 1.7083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6852,
+        -13.7785,
+        1.3992
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.4032
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 43,
+      "t": 1.75,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6806,
+        -13.7492,
+        1.4012
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3952
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 44,
+      "t": 1.7917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6759,
+        -13.7197,
+        1.4032
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3872
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 45,
+      "t": 1.8333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6711,
+        -13.6899,
+        1.4052
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3791
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 46,
+      "t": 1.875,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6664,
+        -13.6599,
+        1.4073
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3709
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 47,
+      "t": 1.9167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6616,
+        -13.6298,
+        1.4093
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3627
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 48,
+      "t": 1.9583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6567,
+        -13.5995,
+        1.4114
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3544
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 49,
+      "t": 2.0,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6519,
+        -13.569,
+        1.4135
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3461
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 50,
+      "t": 2.0417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.647,
+        -13.5385,
+        1.4156
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3378
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 51,
+      "t": 2.0833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6421,
+        -13.5078,
+        1.4177
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3294
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 52,
+      "t": 2.125,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6373,
+        -13.477,
+        1.4197
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.321
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 53,
+      "t": 2.1667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6324,
+        -13.4462,
+        1.4218
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3126
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 54,
+      "t": 2.2083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6275,
+        -13.4154,
+        1.4239
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.3042
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 55,
+      "t": 2.25,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6225,
+        -13.3846,
+        1.4261
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2958
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 56,
+      "t": 2.2917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6176,
+        -13.3538,
+        1.4282
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2874
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 57,
+      "t": 2.3333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6127,
+        -13.323,
+        1.4303
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.279
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 58,
+      "t": 2.375,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.6079,
+        -13.2922,
+        1.4323
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2706
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 59,
+      "t": 2.4167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.603,
+        -13.2615,
+        1.4344
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2622
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 60,
+      "t": 2.4583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5981,
+        -13.231,
+        1.4365
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2539
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 61,
+      "t": 2.5,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5933,
+        -13.2005,
+        1.4386
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2456
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.001
+    },
+    {
+      "frame": 62,
+      "t": 2.5417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5884,
+        -13.1702,
+        1.4407
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2373
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.002
+    },
+    {
+      "frame": 63,
+      "t": 2.5833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5836,
+        -13.1401,
+        1.4427
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2291
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.005
+    },
+    {
+      "frame": 64,
+      "t": 2.625,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5789,
+        -13.1101,
+        1.4448
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2209
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.009
+    },
+    {
+      "frame": 65,
+      "t": 2.6667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5741,
+        -13.0803,
+        1.4468
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2128
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.014
+    },
+    {
+      "frame": 66,
+      "t": 2.7083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5694,
+        -13.0508,
+        1.4488
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.2048
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.022
+    },
+    {
+      "frame": 67,
+      "t": 2.75,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5648,
+        -13.0215,
+        1.4508
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1968
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.031
+    },
+    {
+      "frame": 68,
+      "t": 2.7917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5602,
+        -12.9925,
+        1.4528
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1889
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.039
+    },
+    {
+      "frame": 69,
+      "t": 2.8333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5556,
+        -12.9638,
+        1.4547
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.181
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.045
+    },
+    {
+      "frame": 70,
+      "t": 2.875,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5511,
+        -12.9353,
+        1.4567
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1733
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.047
+    },
+    {
+      "frame": 71,
+      "t": 2.9167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5466,
+        -12.9073,
+        1.4586
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1656
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.043
+    },
+    {
+      "frame": 72,
+      "t": 2.9583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5422,
+        -12.8795,
+        1.4605
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1581
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.035
+    },
+    {
+      "frame": 73,
+      "t": 3.0,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5378,
+        -12.8522,
+        1.4624
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1506
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.024
+    },
+    {
+      "frame": 74,
+      "t": 3.0417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5336,
+        -12.8252,
+        1.4642
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1432
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.013
+    },
+    {
+      "frame": 75,
+      "t": 3.0833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5293,
+        -12.7987,
+        1.466
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.136
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.004
+    },
+    {
+      "frame": 76,
+      "t": 3.125,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5252,
+        -12.7726,
+        1.4678
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1289
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.002
+    },
+    {
+      "frame": 77,
+      "t": 3.1667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5211,
+        -12.747,
+        1.4695
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1219
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.005
+    },
+    {
+      "frame": 78,
+      "t": 3.2083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5171,
+        -12.7218,
+        1.4712
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.115
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.006
+    },
+    {
+      "frame": 79,
+      "t": 3.25,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5132,
+        -12.6972,
+        1.4729
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1083
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.005
+    },
+    {
+      "frame": 80,
+      "t": 3.2917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5094,
+        -12.6731,
+        1.4746
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.1018
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.003
+    },
+    {
+      "frame": 81,
+      "t": 3.3333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.5056,
+        -12.6496,
+        1.4762
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0953
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.002
+    },
+    {
+      "frame": 82,
+      "t": 3.375,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.502,
+        -12.6266,
+        1.4777
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0891
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.001
+    },
+    {
+      "frame": 83,
+      "t": 3.4167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4984,
+        -12.6042,
+        1.4793
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.083
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.001
+    },
+    {
+      "frame": 84,
+      "t": 3.4583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4949,
+        -12.5824,
+        1.4807
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.077
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 85,
+      "t": 3.5,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4916,
+        -12.5613,
+        1.4822
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0713
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 86,
+      "t": 3.5417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4883,
+        -12.5408,
+        1.4836
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0657
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 87,
+      "t": 3.5833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4852,
+        -12.521,
+        1.4849
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0603
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 88,
+      "t": 3.625,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4821,
+        -12.5019,
+        1.4862
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0551
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 89,
+      "t": 3.6667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4792,
+        -12.4835,
+        1.4875
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.05
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 90,
+      "t": 3.7083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4764,
+        -12.4658,
+        1.4887
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0452
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 91,
+      "t": 3.75,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4737,
+        -12.449,
+        1.4898
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0406
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 92,
+      "t": 3.7917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4711,
+        -12.4329,
+        1.4909
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0362
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 93,
+      "t": 3.8333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4687,
+        -12.4176,
+        1.492
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0321
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 94,
+      "t": 3.875,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4664,
+        -12.4031,
+        1.493
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0281
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 95,
+      "t": 3.9167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4642,
+        -12.3895,
+        1.4939
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0244
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 96,
+      "t": 3.9583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4622,
+        -12.3768,
+        1.4948
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0209
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 97,
+      "t": 4.0,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4603,
+        -12.365,
+        1.4956
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0177
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 98,
+      "t": 4.0417,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4586,
+        -12.3541,
+        1.4963
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0147
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 99,
+      "t": 4.0833,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.457,
+        -12.3441,
+        1.497
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.012
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 100,
+      "t": 4.125,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4556,
+        -12.3351,
+        1.4976
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0096
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 101,
+      "t": 4.1667,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4543,
+        -12.327,
+        1.4982
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0074
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 102,
+      "t": 4.2083,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4532,
+        -12.32,
+        1.4986
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0054
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 103,
+      "t": 4.25,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4522,
+        -12.314,
+        1.499
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0038
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 104,
+      "t": 4.2917,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4514,
+        -12.309,
+        1.4994
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0025
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 105,
+      "t": 4.3333,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4508,
+        -12.3051,
+        1.4997
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0014
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 106,
+      "t": 4.375,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4504,
+        -12.3023,
+        1.4998
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0006
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 107,
+      "t": 4.4167,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.4501,
+        -12.3006,
+        1.5
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0002
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 108,
+      "t": 4.4583,
+      "shot": "shot_01_lightning_earth_strike",
+      "cut": false,
+      "pos_blender": [
+        -0.45,
+        -12.3,
+        1.5
+      ],
+      "target_blender": [
+        0.0,
+        2.0,
+        3.0
+      ],
+      "focal_mm": 35.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 109,
+      "t": 4.5,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": true,
+      "pos_blender": [
+        1.4,
+        -10.8,
+        1.05
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.3
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 110,
+      "t": 4.5417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3998,
+        -10.7994,
+        1.05
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2999
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 111,
+      "t": 4.5833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3992,
+        -10.7976,
+        1.0501
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2995
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 112,
+      "t": 4.625,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3982,
+        -10.7947,
+        1.0503
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2988
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 113,
+      "t": 4.6667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3969,
+        -10.7907,
+        1.0505
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2979
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 114,
+      "t": 4.7083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3952,
+        -10.7856,
+        1.0508
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2968
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 115,
+      "t": 4.75,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3931,
+        -10.7794,
+        1.0511
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2954
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 116,
+      "t": 4.7917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3907,
+        -10.7721,
+        1.0515
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2938
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 117,
+      "t": 4.8333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.388,
+        -10.7639,
+        1.052
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.292
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 118,
+      "t": 4.875,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3849,
+        -10.7546,
+        1.0525
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2899
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 119,
+      "t": 4.9167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3815,
+        -10.7444,
+        1.0531
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2876
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 120,
+      "t": 4.9583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3777,
+        -10.7332,
+        1.0537
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2852
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 121,
+      "t": 5.0,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3737,
+        -10.7211,
+        1.0544
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2825
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 122,
+      "t": 5.0417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3694,
+        -10.7081,
+        1.0551
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2796
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 123,
+      "t": 5.0833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3647,
+        -10.6942,
+        1.0559
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2765
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 124,
+      "t": 5.125,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3598,
+        -10.6795,
+        1.0567
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2732
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 125,
+      "t": 5.1667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3547,
+        -10.664,
+        1.0576
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2698
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 126,
+      "t": 5.2083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3492,
+        -10.6477,
+        1.0585
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2662
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 127,
+      "t": 5.25,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3435,
+        -10.6306,
+        1.0594
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2624
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 128,
+      "t": 5.2917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3376,
+        -10.6128,
+        1.0604
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2584
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 129,
+      "t": 5.3333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3314,
+        -10.5943,
+        1.0614
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2543
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 130,
+      "t": 5.375,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.325,
+        -10.575,
+        1.0625
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.25
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 131,
+      "t": 5.4167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3184,
+        -10.5551,
+        1.0636
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2456
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 132,
+      "t": 5.4583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3115,
+        -10.5346,
+        1.0647
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.241
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 133,
+      "t": 5.5,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.3045,
+        -10.5134,
+        1.0659
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2363
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 134,
+      "t": 5.5417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2972,
+        -10.4916,
+        1.0671
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2315
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 135,
+      "t": 5.5833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2898,
+        -10.4693,
+        1.0684
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2265
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 136,
+      "t": 5.625,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2822,
+        -10.4465,
+        1.0696
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2214
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 137,
+      "t": 5.6667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2744,
+        -10.4231,
+        1.0709
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2162
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 138,
+      "t": 5.7083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2664,
+        -10.3992,
+        1.0723
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2109
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 139,
+      "t": 5.75,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2583,
+        -10.3749,
+        1.0736
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2055
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 140,
+      "t": 5.7917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.25,
+        -10.3501,
+        1.075
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.2
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 141,
+      "t": 5.8333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2416,
+        -10.3249,
+        1.0764
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1944
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 142,
+      "t": 5.875,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2331,
+        -10.2993,
+        1.0778
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1887
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 143,
+      "t": 5.9167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2245,
+        -10.2734,
+        1.0793
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.183
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 144,
+      "t": 5.9583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2157,
+        -10.2471,
+        1.0807
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1771
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 145,
+      "t": 6.0,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.2068,
+        -10.2205,
+        1.0822
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1712
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.001
+    },
+    {
+      "frame": 146,
+      "t": 6.0417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1979,
+        -10.1936,
+        1.0837
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1652
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.001
+    },
+    {
+      "frame": 147,
+      "t": 6.0833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1888,
+        -10.1664,
+        1.0852
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1592
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.002
+    },
+    {
+      "frame": 148,
+      "t": 6.125,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1797,
+        -10.139,
+        1.0867
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1531
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.002
+    },
+    {
+      "frame": 149,
+      "t": 6.1667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1705,
+        -10.1114,
+        1.0883
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.147
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.001
+    },
+    {
+      "frame": 150,
+      "t": 6.2083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1612,
+        -10.0836,
+        1.0898
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1408
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.003
+    },
+    {
+      "frame": 151,
+      "t": 6.25,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1519,
+        -10.0556,
+        1.0914
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1346
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.011
+    },
+    {
+      "frame": 152,
+      "t": 6.2917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1425,
+        -10.0275,
+        1.0929
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1283
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.024
+    },
+    {
+      "frame": 153,
+      "t": 6.3333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1331,
+        -9.9993,
+        1.0945
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1221
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.038
+    },
+    {
+      "frame": 154,
+      "t": 6.375,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1237,
+        -9.971,
+        1.0961
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1158
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.049
+    },
+    {
+      "frame": 155,
+      "t": 6.4167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1142,
+        -9.9426,
+        1.0976
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1095
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.046
+    },
+    {
+      "frame": 156,
+      "t": 6.4583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.1047,
+        -9.9142,
+        1.0992
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.1032
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.022
+    },
+    {
+      "frame": 157,
+      "t": 6.5,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0953,
+        -9.8858,
+        1.1008
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0968
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.026
+    },
+    {
+      "frame": 158,
+      "t": 6.5417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0858,
+        -9.8574,
+        1.1024
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0905
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.088
+    },
+    {
+      "frame": 159,
+      "t": 6.5833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0763,
+        -9.829,
+        1.1039
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0842
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.148
+    },
+    {
+      "frame": 160,
+      "t": 6.625,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0669,
+        -9.8007,
+        1.1055
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0779
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.184
+    },
+    {
+      "frame": 161,
+      "t": 6.6667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0575,
+        -9.7725,
+        1.1071
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0717
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.18
+    },
+    {
+      "frame": 162,
+      "t": 6.7083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0481,
+        -9.7444,
+        1.1086
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0654
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.132
+    },
+    {
+      "frame": 163,
+      "t": 6.75,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0388,
+        -9.7164,
+        1.1102
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0592
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.054
+    },
+    {
+      "frame": 164,
+      "t": 6.7917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0295,
+        -9.6886,
+        1.1117
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.053
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.03
+    },
+    {
+      "frame": 165,
+      "t": 6.8333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0203,
+        -9.661,
+        1.1133
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0469
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.095
+    },
+    {
+      "frame": 166,
+      "t": 6.875,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0112,
+        -9.6336,
+        1.1148
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0408
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.125
+    },
+    {
+      "frame": 167,
+      "t": 6.9167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        1.0021,
+        -9.6064,
+        1.1163
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0348
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.12
+    },
+    {
+      "frame": 168,
+      "t": 6.9583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9932,
+        -9.5795,
+        1.1178
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0288
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.09
+    },
+    {
+      "frame": 169,
+      "t": 7.0,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9843,
+        -9.5529,
+        1.1193
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0229
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.051
+    },
+    {
+      "frame": 170,
+      "t": 7.0417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9755,
+        -9.5266,
+        1.1207
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.017
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.017
+    },
+    {
+      "frame": 171,
+      "t": 7.0833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9669,
+        -9.5007,
+        1.1222
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0113
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.004
+    },
+    {
+      "frame": 172,
+      "t": 7.125,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9584,
+        -9.4751,
+        1.1236
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0056
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.014
+    },
+    {
+      "frame": 173,
+      "t": 7.1667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.95,
+        -9.4499,
+        1.125
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        2.0
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.014
+    },
+    {
+      "frame": 174,
+      "t": 7.2083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9417,
+        -9.4251,
+        1.1264
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9945
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.01
+    },
+    {
+      "frame": 175,
+      "t": 7.25,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9336,
+        -9.4008,
+        1.1277
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9891
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.006
+    },
+    {
+      "frame": 176,
+      "t": 7.2917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9256,
+        -9.3769,
+        1.1291
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9838
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.003
+    },
+    {
+      "frame": 177,
+      "t": 7.3333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9178,
+        -9.3535,
+        1.1304
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9786
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.001
+    },
+    {
+      "frame": 178,
+      "t": 7.375,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9102,
+        -9.3307,
+        1.1316
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9735
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 179,
+      "t": 7.4167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.9028,
+        -9.3084,
+        1.1329
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9685
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 180,
+      "t": 7.4583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8955,
+        -9.2866,
+        1.1341
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9637
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 181,
+      "t": 7.5,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8885,
+        -9.2654,
+        1.1353
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.959
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 182,
+      "t": 7.5417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8816,
+        -9.2449,
+        1.1364
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9544
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 183,
+      "t": 7.5833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.875,
+        -9.225,
+        1.1375
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.95
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 184,
+      "t": 7.625,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8686,
+        -9.2057,
+        1.1386
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9457
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 185,
+      "t": 7.6667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8624,
+        -9.1872,
+        1.1396
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9416
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 186,
+      "t": 7.7083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8565,
+        -9.1694,
+        1.1406
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9376
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 187,
+      "t": 7.75,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8508,
+        -9.1523,
+        1.1415
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9338
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 188,
+      "t": 7.7917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8453,
+        -9.136,
+        1.1424
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9302
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 189,
+      "t": 7.8333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8402,
+        -9.1205,
+        1.1433
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9268
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 190,
+      "t": 7.875,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8353,
+        -9.1058,
+        1.1441
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9235
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 191,
+      "t": 7.9167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8306,
+        -9.0919,
+        1.1449
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9204
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 192,
+      "t": 7.9583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8263,
+        -9.0789,
+        1.1456
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9175
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 193,
+      "t": 8.0,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8223,
+        -9.0668,
+        1.1463
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9148
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 194,
+      "t": 8.0417,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8185,
+        -9.0556,
+        1.1469
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9124
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 195,
+      "t": 8.0833,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8151,
+        -9.0454,
+        1.1475
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9101
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 196,
+      "t": 8.125,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.812,
+        -9.0361,
+        1.148
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.908
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 197,
+      "t": 8.1667,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8093,
+        -9.0279,
+        1.1485
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9062
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 198,
+      "t": 8.2083,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8069,
+        -9.0206,
+        1.1489
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9046
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 199,
+      "t": 8.25,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8048,
+        -9.0144,
+        1.1492
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9032
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 200,
+      "t": 8.2917,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8031,
+        -9.0093,
+        1.1495
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9021
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 201,
+      "t": 8.3333,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8018,
+        -9.0053,
+        1.1497
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9012
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 202,
+      "t": 8.375,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8008,
+        -9.0024,
+        1.1499
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9005
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 203,
+      "t": 8.4167,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8002,
+        -9.0006,
+        1.15
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9001
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 204,
+      "t": 8.4583,
+      "shot": "shot_02_edun_ara_meteor_rain",
+      "cut": false,
+      "pos_blender": [
+        0.8,
+        -9.0,
+        1.15
+      ],
+      "target_blender": [
+        -0.2,
+        0.5,
+        1.9
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 205,
+      "t": 8.5,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": true,
+      "pos_blender": [
+        0.24,
+        -4.95,
+        0.58
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.88
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 206,
+      "t": 8.5417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.24,
+        -4.9499,
+        0.58
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.88
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 207,
+      "t": 8.5833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2399,
+        -4.9497,
+        0.5801
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8801
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 208,
+      "t": 8.625,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2398,
+        -4.9494,
+        0.5801
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8802
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 209,
+      "t": 8.6667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2396,
+        -4.949,
+        0.5802
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8804
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 210,
+      "t": 8.7083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2393,
+        -4.9484,
+        0.5803
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8806
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 211,
+      "t": 8.75,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.239,
+        -4.9477,
+        0.5805
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8809
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 212,
+      "t": 8.7917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2387,
+        -4.9469,
+        0.5807
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8812
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 213,
+      "t": 8.8333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2383,
+        -4.9459,
+        0.5809
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8815
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 214,
+      "t": 8.875,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2378,
+        -4.9449,
+        0.5811
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8819
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 215,
+      "t": 8.9167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2373,
+        -4.9437,
+        0.5813
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8823
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 216,
+      "t": 8.9583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2368,
+        -4.9424,
+        0.5816
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8828
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 217,
+      "t": 9.0,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2362,
+        -4.941,
+        0.5819
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8833
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 218,
+      "t": 9.0417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2356,
+        -4.9395,
+        0.5822
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8839
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 219,
+      "t": 9.0833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2349,
+        -4.9379,
+        0.5825
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8845
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 220,
+      "t": 9.125,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2342,
+        -4.9362,
+        0.5829
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8851
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 221,
+      "t": 9.1667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2334,
+        -4.9344,
+        0.5833
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8858
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 222,
+      "t": 9.2083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2326,
+        -4.9325,
+        0.5837
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8865
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 223,
+      "t": 9.25,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2318,
+        -4.9304,
+        0.5841
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8872
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 224,
+      "t": 9.2917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2309,
+        -4.9283,
+        0.5846
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.888
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 225,
+      "t": 9.3333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.23,
+        -4.9261,
+        0.585
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8888
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 226,
+      "t": 9.375,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.229,
+        -4.9238,
+        0.5855
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8896
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 227,
+      "t": 9.4167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.228,
+        -4.9214,
+        0.586
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8905
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 228,
+      "t": 9.4583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2269,
+        -4.919,
+        0.5865
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8914
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 229,
+      "t": 9.5,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2259,
+        -4.9164,
+        0.5871
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8924
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 230,
+      "t": 9.5417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2247,
+        -4.9138,
+        0.5876
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8934
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 231,
+      "t": 9.5833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2236,
+        -4.911,
+        0.5882
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8944
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 232,
+      "t": 9.625,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2224,
+        -4.9082,
+        0.5888
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8954
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 233,
+      "t": 9.6667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2212,
+        -4.9053,
+        0.5894
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8965
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 234,
+      "t": 9.7083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2199,
+        -4.9024,
+        0.59
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8975
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 235,
+      "t": 9.75,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2187,
+        -4.8993,
+        0.5907
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8987
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 236,
+      "t": 9.7917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2174,
+        -4.8962,
+        0.5913
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.8998
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 237,
+      "t": 9.8333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.216,
+        -4.8931,
+        0.592
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.901
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 238,
+      "t": 9.875,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2147,
+        -4.8898,
+        0.5927
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9022
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 239,
+      "t": 9.9167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2133,
+        -4.8865,
+        0.5934
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9034
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 240,
+      "t": 9.9583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2118,
+        -4.8831,
+        0.5941
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9046
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 241,
+      "t": 10.0,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2104,
+        -4.8797,
+        0.5948
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9059
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 242,
+      "t": 10.0417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2089,
+        -4.8762,
+        0.5955
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9072
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 243,
+      "t": 10.0833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2074,
+        -4.8726,
+        0.5963
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9085
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 244,
+      "t": 10.125,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2059,
+        -4.869,
+        0.597
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9098
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 245,
+      "t": 10.1667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2044,
+        -4.8653,
+        0.5978
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9112
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 246,
+      "t": 10.2083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2028,
+        -4.8616,
+        0.5986
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9126
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 247,
+      "t": 10.25,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.2012,
+        -4.8579,
+        0.5994
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9139
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 248,
+      "t": 10.2917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1996,
+        -4.854,
+        0.6002
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9154
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 249,
+      "t": 10.3333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.198,
+        -4.8502,
+        0.601
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9168
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 250,
+      "t": 10.375,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1963,
+        -4.8463,
+        0.6018
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9182
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 251,
+      "t": 10.4167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1947,
+        -4.8423,
+        0.6027
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9197
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 252,
+      "t": 10.4583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.193,
+        -4.8384,
+        0.6035
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9211
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 253,
+      "t": 10.5,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1913,
+        -4.8343,
+        0.6044
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9226
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 254,
+      "t": 10.5417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1896,
+        -4.8303,
+        0.6052
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9241
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 255,
+      "t": 10.5833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1879,
+        -4.8262,
+        0.6061
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9256
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 256,
+      "t": 10.625,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1861,
+        -4.8221,
+        0.6069
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9271
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 257,
+      "t": 10.6667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1844,
+        -4.8179,
+        0.6078
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9287
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 258,
+      "t": 10.7083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1826,
+        -4.8137,
+        0.6087
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9302
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 259,
+      "t": 10.75,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1809,
+        -4.8095,
+        0.6096
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9318
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 260,
+      "t": 10.7917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1791,
+        -4.8053,
+        0.6105
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9333
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 261,
+      "t": 10.8333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1773,
+        -4.801,
+        0.6114
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9349
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 262,
+      "t": 10.875,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1755,
+        -4.7968,
+        0.6123
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9365
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 263,
+      "t": 10.9167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1737,
+        -4.7925,
+        0.6132
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.938
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 264,
+      "t": 10.9583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1719,
+        -4.7882,
+        0.6141
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9396
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 265,
+      "t": 11.0,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1701,
+        -4.7839,
+        0.615
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9412
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 266,
+      "t": 11.0417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1682,
+        -4.7795,
+        0.6159
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9428
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 267,
+      "t": 11.0833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1664,
+        -4.7752,
+        0.6168
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9444
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 268,
+      "t": 11.125,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1646,
+        -4.7709,
+        0.6177
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.946
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 269,
+      "t": 11.1667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1627,
+        -4.7665,
+        0.6186
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9476
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 270,
+      "t": 11.2083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1609,
+        -4.7622,
+        0.6195
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9492
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 271,
+      "t": 11.25,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1591,
+        -4.7578,
+        0.6205
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9508
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 272,
+      "t": 11.2917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1573,
+        -4.7535,
+        0.6214
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9524
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 273,
+      "t": 11.3333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1554,
+        -4.7491,
+        0.6223
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.954
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 274,
+      "t": 11.375,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1536,
+        -4.7448,
+        0.6232
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9556
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 275,
+      "t": 11.4167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1518,
+        -4.7405,
+        0.6241
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9572
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 276,
+      "t": 11.4583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1499,
+        -4.7361,
+        0.625
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9588
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 277,
+      "t": 11.5,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1481,
+        -4.7318,
+        0.6259
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9604
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 278,
+      "t": 11.5417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1463,
+        -4.7275,
+        0.6268
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.962
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 279,
+      "t": 11.5833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1445,
+        -4.7232,
+        0.6277
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9635
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 280,
+      "t": 11.625,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1427,
+        -4.719,
+        0.6286
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9651
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 281,
+      "t": 11.6667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1409,
+        -4.7147,
+        0.6295
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9667
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 282,
+      "t": 11.7083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1391,
+        -4.7105,
+        0.6304
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9682
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.002
+    },
+    {
+      "frame": 283,
+      "t": 11.75,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1374,
+        -4.7063,
+        0.6313
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9698
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.005
+    },
+    {
+      "frame": 284,
+      "t": 11.7917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1356,
+        -4.7021,
+        0.6322
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9713
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.012
+    },
+    {
+      "frame": 285,
+      "t": 11.8333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1339,
+        -4.6979,
+        0.6331
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9729
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.021
+    },
+    {
+      "frame": 286,
+      "t": 11.875,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1321,
+        -4.6938,
+        0.6339
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9744
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.031
+    },
+    {
+      "frame": 287,
+      "t": 11.9167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1304,
+        -4.6897,
+        0.6348
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9759
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.037
+    },
+    {
+      "frame": 288,
+      "t": 11.9583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1287,
+        -4.6857,
+        0.6356
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9774
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.032
+    },
+    {
+      "frame": 289,
+      "t": 12.0,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.127,
+        -4.6816,
+        0.6365
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9789
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.009
+    },
+    {
+      "frame": 290,
+      "t": 12.0417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1253,
+        -4.6777,
+        0.6373
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9803
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.034
+    },
+    {
+      "frame": 291,
+      "t": 12.0833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1237,
+        -4.6737,
+        0.6382
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9818
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.091
+    },
+    {
+      "frame": 292,
+      "t": 12.125,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.122,
+        -4.6698,
+        0.639
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9832
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.149
+    },
+    {
+      "frame": 293,
+      "t": 12.1667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1204,
+        -4.666,
+        0.6398
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9846
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.189
+    },
+    {
+      "frame": 294,
+      "t": 12.2083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1188,
+        -4.6621,
+        0.6406
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9861
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.198
+    },
+    {
+      "frame": 295,
+      "t": 12.25,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1172,
+        -4.6584,
+        0.6414
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9874
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.172
+    },
+    {
+      "frame": 296,
+      "t": 12.2917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1156,
+        -4.6547,
+        0.6422
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9888
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.119
+    },
+    {
+      "frame": 297,
+      "t": 12.3333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1141,
+        -4.651,
+        0.643
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9902
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.056
+    },
+    {
+      "frame": 298,
+      "t": 12.375,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1126,
+        -4.6474,
+        0.6437
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9915
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.001
+    },
+    {
+      "frame": 299,
+      "t": 12.4167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1111,
+        -4.6438,
+        0.6445
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9928
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.034
+    },
+    {
+      "frame": 300,
+      "t": 12.4583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1096,
+        -4.6403,
+        0.6452
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9941
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.048
+    },
+    {
+      "frame": 301,
+      "t": 12.5,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1082,
+        -4.6369,
+        0.6459
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9954
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.045
+    },
+    {
+      "frame": 302,
+      "t": 12.5417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1067,
+        -4.6335,
+        0.6466
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9966
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.033
+    },
+    {
+      "frame": 303,
+      "t": 12.5833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1053,
+        -4.6302,
+        0.6473
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.9978
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.021
+    },
+    {
+      "frame": 304,
+      "t": 12.625,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.104,
+        -4.6269,
+        0.648
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        0.999
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.01
+    },
+    {
+      "frame": 305,
+      "t": 12.6667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1026,
+        -4.6238,
+        0.6487
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0002
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.004
+    },
+    {
+      "frame": 306,
+      "t": 12.7083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1013,
+        -4.6207,
+        0.6493
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0013
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.001
+    },
+    {
+      "frame": 307,
+      "t": 12.75,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.1001,
+        -4.6176,
+        0.65
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0025
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 308,
+      "t": 12.7917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0988,
+        -4.6147,
+        0.6506
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0035
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 309,
+      "t": 12.8333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0976,
+        -4.6118,
+        0.6512
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0046
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 310,
+      "t": 12.875,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0964,
+        -4.609,
+        0.6518
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0056
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 311,
+      "t": 12.9167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0953,
+        -4.6062,
+        0.6524
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0066
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 312,
+      "t": 12.9583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0941,
+        -4.6036,
+        0.6529
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0076
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 313,
+      "t": 13.0,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0931,
+        -4.601,
+        0.6535
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0086
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 314,
+      "t": 13.0417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.092,
+        -4.5986,
+        0.654
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0095
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 315,
+      "t": 13.0833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.091,
+        -4.5962,
+        0.6545
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0104
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 316,
+      "t": 13.125,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.09,
+        -4.5939,
+        0.655
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0112
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 317,
+      "t": 13.1667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0891,
+        -4.5917,
+        0.6554
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.012
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 318,
+      "t": 13.2083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0882,
+        -4.5896,
+        0.6559
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0128
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 319,
+      "t": 13.25,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0874,
+        -4.5875,
+        0.6563
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0135
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 320,
+      "t": 13.2917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0866,
+        -4.5856,
+        0.6567
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0142
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 321,
+      "t": 13.3333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0858,
+        -4.5838,
+        0.6571
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0149
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 322,
+      "t": 13.375,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0851,
+        -4.5821,
+        0.6575
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0155
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 323,
+      "t": 13.4167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0844,
+        -4.5805,
+        0.6578
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0161
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 324,
+      "t": 13.4583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0838,
+        -4.579,
+        0.6581
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0167
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 325,
+      "t": 13.5,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0832,
+        -4.5776,
+        0.6584
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0172
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 326,
+      "t": 13.5417,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0827,
+        -4.5763,
+        0.6587
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0177
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 327,
+      "t": 13.5833,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0822,
+        -4.5751,
+        0.6589
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0181
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 328,
+      "t": 13.625,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0817,
+        -4.5741,
+        0.6591
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0185
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 329,
+      "t": 13.6667,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0813,
+        -4.5731,
+        0.6593
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0188
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 330,
+      "t": 13.7083,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.081,
+        -4.5723,
+        0.6595
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0191
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 331,
+      "t": 13.75,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0807,
+        -4.5716,
+        0.6597
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0194
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 332,
+      "t": 13.7917,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0804,
+        -4.571,
+        0.6598
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0196
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 333,
+      "t": 13.8333,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0802,
+        -4.5706,
+        0.6599
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0198
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 334,
+      "t": 13.875,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.0801,
+        -4.5703,
+        0.6599
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.0199
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    },
+    {
+      "frame": 335,
+      "t": 13.9167,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.08,
+        -4.5701,
+        0.66
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.02
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": -0.0
+    },
+    {
+      "frame": 336,
+      "t": 13.9583,
+      "shot": "shot_03_flaming_edun_sango_shadow",
+      "cut": false,
+      "pos_blender": [
+        0.08,
+        -4.57,
+        0.66
+      ],
+      "target_blender": [
+        0.02,
+        1.4,
+        1.02
+      ],
+      "focal_mm": 38.0,
+      "roll_deg": 0.0
+    }
+  ]
+}
