@@ -192,3 +192,51 @@ def load_soldado_eso(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="Es
         scale=scale,
         hide_fur_for_distant=hide_fur_for_distant,
     )
+
+
+def load_oranmiyan(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="Oranmiyan"):
+    """Carrega Ọ̀rànmíyàn (pai de Ṣàngó — Príncipe Guerreiro de Ilé-Ifẹ̀)."""
+    return _append_character_from_blend(
+        ASSETS_3D / "oranmiyan_ile_ife.blend",
+        rig_prefix="Oranmiyan_Rig",
+        tag=tag,
+        location=location,
+        rot_z_deg=rot_z_deg,
+        scale=scale,
+    )
+
+
+def load_rei_elempe(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="ReiElempe"):
+    """Carrega Rei Elempe (soberano dos Nupe / Tapa)."""
+    return _append_character_from_blend(
+        ASSETS_3D / "rei_elempe_nupe.blend",
+        rig_prefix="ReiElempe_Rig",
+        tag=tag,
+        location=location,
+        rot_z_deg=rot_z_deg,
+        scale=scale,
+    )
+
+
+def load_torosi(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="Torosi"):
+    """Carrega Princesa Torôsi (filha de Elempe e mãe de Ṣàngó)."""
+    return _append_character_from_blend(
+        ASSETS_3D / "torosi_nupe.blend",
+        rig_prefix="Torosi_Rig",
+        tag=tag,
+        location=location,
+        rot_z_deg=rot_z_deg,
+        scale=scale,
+    )
+
+
+def load_sacerdote_nupe(location=(0.0, 0.0, 0.0), rot_z_deg=0.0, scale=1.0, tag="SacerdoteNupe"):
+    """Carrega Sacerdote Ancestral Nupe (cerimônia no túmulo de Torôsi)."""
+    return _append_character_from_blend(
+        ASSETS_3D / "sacerdote_nupe.blend",
+        rig_prefix="SacerdoteNupe_Rig",
+        tag=tag,
+        location=location,
+        rot_z_deg=rot_z_deg,
+        scale=scale,
+    )
