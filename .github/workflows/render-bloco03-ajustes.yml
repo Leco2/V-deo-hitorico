@@ -1,0 +1,246 @@
+name: Render Cirúrgico — Ajustes Bloco 03 (Coroa Adé + Mapa + Fogo Mantaflow VDB + Batalha Real)
+
+on:
+  push:
+    tags:
+      - "render-bloco03-fix-*"
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Qualidade Cycles (final = 1280x720 HD)"
+        required: true
+        type: choice
+        default: "final"
+        options:
+          - final
+          - video-low
+      samples:
+        description: "Amostras Cycles por pixel"
+        required: true
+        default: "22"
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "5.2.2"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz"
+  DEFAULT_QUALITY: ${{ inputs.quality || 'final' }}
+  DEFAULT_SAMPLES: ${{ inputs.samples || '22' }}
+  MANTAFLOW_CACHE_KEY: "mantaflow-fire-vdb-res64-f72-v1"
+
+jobs:
+  prepare-cache:
+    name: "1. Preparar cache (Blender 5.2.2 + Poly Haven 2K + Peles + Mantaflow OpenVDB)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+      - if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+      - uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+      - if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+      - uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+      - if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+      - uses: actions/cache@v4
+        id: cache-vdb
+        with:
+          path: assets_3d/vdb_fire
+          key: ${{ env.MANTAFLOW_CACHE_KEY }}
+      - if: steps.cache-vdb.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1
+          /tmp/blender/blender --factory-startup -b -P blender/bake_mantaflow_fire_vdb.py -- --out-dir assets_3d/vdb_fire --res 64 --frames 72
+
+  plan-ajustes:
+    name: "2. Planejar somente os 5 trechos corrigidos do Bloco 03 (22 blocos)"
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          segments = [
+              # (seg_id, script, camera, start_frame, end_frame, n_chunks, samples_override)
+              ("cena09_p1", "blender/render_cena09_trono_ajaka.py",  "scenes/cena09_trono_ajaka/camera.json",  1,   216, 10, 0),
+              ("cena09_p3", "blender/render_cena09_trono_ajaka.py",  "scenes/cena09_trono_ajaka/camera.json",  457, 792, 14, 0),
+              ("cena10_p2", "blender/render_cena10_olowu_exilio.py", "scenes/cena10_olowu_exilio/camera.json", 289, 504, 10, 0),
+              ("cena12_p1", "blender/render_cena12_cerco_fogo.py",   "scenes/cena12_cerco_fogo/camera.json",   1,   240, 12, 0),
+              ("cena12_p3", "blender/render_cena12_cerco_fogo.py",   "scenes/cena12_cerco_fogo/camera.json",   505, 696, 10, 0),
+          ]
+          chunks = []
+          for seg_id, script, cam_path, s_all, e_all, n_chunks, smp_ovr in segments:
+              total = e_all - s_all + 1
+              base, rem = divmod(total, n_chunks)
+              cur = s_all
+              for i in range(n_chunks):
+                  cnt = base + (1 if i < rem else 0)
+                  s, e = cur, cur + cnt - 1
+                  cur = e + 1
+                  chunks.append({
+                      "seg": seg_id,
+                      "script": script,
+                      "camera": cam_path,
+                      "chunk_id": f"{seg_id}_chunk_{i:02d}",
+                      "start": s,
+                      "end": e,
+                      "count": cnt,
+                      "fps": 24,
+                      "samples_override": smp_ovr,
+                  })
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps(chunks)}\n")
+          print(f"Total blocos cirúrgicos Bloco 03: {len(chunks)}")
+          PY
+
+  render-chunk:
+    name: "3. Cycles ${{ matrix.item.chunk_id }} (f${{ matrix.item.start }}-${{ matrix.item.end }})"
+    needs: [prepare-cache, plan-ajustes]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.plan-ajustes.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+      - if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+      - uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+      - if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+      - uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+      - if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+      - uses: actions/cache@v4
+        id: cache-vdb
+        with:
+          path: assets_3d/vdb_fire
+          key: ${{ env.MANTAFLOW_CACHE_KEY }}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1 ffmpeg
+      - if: steps.cache-vdb.outputs.cache-hit != 'true'
+        run: /tmp/blender/blender --factory-startup -b -P blender/bake_mantaflow_fire_vdb.py -- --out-dir assets_3d/vdb_fire --res 64 --frames 72
+      - name: Renderizar bloco Cycles (com até 3 tentativas isoladas)
+        run: |
+          mkdir -p frames_part chunks_out
+          SMP="${{ env.DEFAULT_SAMPLES }}"
+          if [[ "${{ matrix.item.samples_override }}" != "0" ]]; then
+            SMP="${{ matrix.item.samples_override }}"
+          fi
+          for attempt in 1 2 3; do
+            if /tmp/blender/blender --factory-startup -b -P "${{ matrix.item.script }}" -- \
+              --camera "${{ matrix.item.camera }}" \
+              --out-dir frames_part \
+              --quality "${{ env.DEFAULT_QUALITY }}" \
+              --samples "$SMP" \
+              --start-frame "${{ matrix.item.start }}" \
+              --end-frame "${{ matrix.item.end }}"; then
+              ffmpeg -y -loglevel error \
+                -framerate "${{ matrix.item.fps }}" \
+                -start_number "${{ matrix.item.start }}" \
+                -i "frames_part/frame_%06d.png" \
+                -frames:v "${{ matrix.item.count }}" \
+                -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium \
+                -g "${{ matrix.item.fps }}" \
+                -video_track_timescale "$(( ${{ matrix.item.fps }} * 1000 ))" \
+                -movflags +faststart \
+                "chunks_out/${{ matrix.item.chunk_id }}.mp4"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.item.chunk_id }}
+          path: chunks_out/${{ matrix.item.chunk_id }}.mp4
+          retention-days: 7
+
+  assemble-ajustes:
+    name: "4. Costurar 5 trechos corrigidos + Publicar Release"
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: all_chunks
+          merge-multiple: true
+      - name: Costurar os 5 trechos cirúrgicos sem re-encodar
+        run: |
+          python3 - <<'PY'
+          import glob, os, subprocess
+          os.makedirs("assembled", exist_ok=True)
+          for seg in ("cena09_p1", "cena09_p3", "cena10_p2", "cena12_p1", "cena12_p3"):
+              files = sorted(glob.glob(f"all_chunks/{seg}_chunk_*.mp4"))
+              assert files, f"Nenhum chunk encontrado para {seg}!"
+              lst = f"list_{seg}.txt"
+              with open(lst, "w", encoding="utf-8") as fh:
+                  for f in files:
+                      fh.write(f"file '{os.path.abspath(f)}'\n")
+              out_mp4 = f"assembled/{seg}_fix.mp4"
+              subprocess.run(
+                  ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", out_mp4],
+                  check=True,
+              )
+              print(f"OK {seg}: {len(files)} chunks -> {out_mp4}", flush=True)
+          PY
+      - name: Publicar os 5 trechos cirúrgicos na GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != render-bloco03-fix-* ]]; then
+            TAG="bloco03-fix-manual-${{ github.run_number }}"
+          fi
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            assembled/cena09_p1_fix.mp4 \
+            assembled/cena09_p3_fix.mp4 \
+            assembled/cena10_p2_fix.mp4 \
+            assembled/cena12_p1_fix.mp4 \
+            assembled/cena12_p3_fix.mp4 \
+            --title "Ajustes Cirúrgicos Bloco 03 — Coroa Adé + Mapa + Fogo Mantaflow VDB + Batalha Real ($TAG)" \
+            --notes "5 trechos cirúrgicos renderizados em Cycles HD 24fps com fogo físico real Mantaflow OpenVDB Blackbody, batalha com chuva de flechas/lanças e guerreiros agachados, Coroa Adé com ìbòjú e Tabuleiro Estratégico de Reinos."

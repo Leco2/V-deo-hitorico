@@ -803,3 +803,77 @@ def apply_estilo_md_compositor(scene, vignette_strength=0.19):
         pass
 
     nt.links.new(cur, out_in)
+
+
+def make_oyo_palace_mural_wall_material(name="OyoPalaceWarriorMural2K", uv_scale=(3.0, 1.0, 1.0), darken=0.85):
+    """
+    Muro sagrado real de Ọ̀yọ́ em barro marrom-laterita com pinturas desgastadas em caulim branco (*efun*)
+    de guerreiros Ẹṣọ́, cavaleiros, machados duplos (*Oṣé Ṣàngó*) e chevrons geométricos, combinados com
+    o mapa de normais 2K real do reboco `red_plaster_weathered` do Poly Haven!
+    """
+    mat = bpy.data.materials.new(name)
+    if hasattr(mat, "use_nodes"):
+        mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = find_node(nt.nodes, "BSDF_PRINCIPLED")
+    set_input(bsdf, "Roughness", 0.88)
+    set_input(bsdf, "Specular IOR Level", 0.14)
+
+    tex_dir = Path(__file__).resolve().parent.parent / "assets_3d" / "textures_oyo"
+    diff_p = tex_dir / "oyo_palace_mural_diff.png"
+    bump_p = tex_dir / "oyo_palace_mural_bump.png"
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = uv_scale
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    if diff_p.exists():
+        td = nt.nodes.new("ShaderNodeTexImage")
+        td.image = _load_image(diff_p, "sRGB")
+        nt.links.new(mp.outputs["Vector"], td.inputs["Vector"])
+        if darken < 0.99:
+            mx = nt.nodes.new("ShaderNodeMix")
+            mx.data_type = "RGBA"
+            mx.blend_type = "MULTIPLY"
+            mx.inputs["Factor"].default_value = 1.0
+            mx.inputs[7].default_value = (darken, darken * 0.95, darken * 0.90, 1.0)
+            nt.links.new(td.outputs["Color"], mx.inputs[6])
+            nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
+        else:
+            nt.links.new(td.outputs["Color"], bsdf.inputs["Base Color"])
+    else:
+        bsdf.inputs["Base Color"].default_value = (0.28, 0.14, 0.08, 1.0)
+
+    # Normal real 2K de reboco desgastado + baixo-relevo dos guerreiros!
+    prev_norm = None
+    manifest_p = PH_ROOT / "textures" / "red_plaster_weathered" / "manifest.json"
+    if manifest_p.exists():
+        maps = json.loads(manifest_p.read_text(encoding="utf-8"))
+        if maps.get("nor_gl"):
+            mp_n = nt.nodes.new("ShaderNodeMapping")
+            mp_n.inputs["Scale"].default_value = (uv_scale[0] * 1.6, uv_scale[1] * 1.6, 1.0)
+            nt.links.new(tc.outputs["UV"], mp_n.inputs["Vector"])
+            tn = nt.nodes.new("ShaderNodeTexImage")
+            tn.image = _load_image(PH_ROOT / maps["nor_gl"], "Non-Color")
+            nt.links.new(mp_n.outputs["Vector"], tn.inputs["Vector"])
+            nm = nt.nodes.new("ShaderNodeNormalMap")
+            nm.inputs["Strength"].default_value = 1.35
+            nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+            prev_norm = nm.outputs["Normal"]
+
+    if bump_p.exists():
+        tb = nt.nodes.new("ShaderNodeTexImage")
+        tb.image = _load_image(bump_p, "Non-Color")
+        nt.links.new(mp.outputs["Vector"], tb.inputs["Vector"])
+        bmp = nt.nodes.new("ShaderNodeBump")
+        bmp.inputs["Strength"].default_value = 0.55
+        bmp.inputs["Distance"].default_value = 0.015
+        nt.links.new(tb.outputs["Color"], bmp.inputs["Height"])
+        if prev_norm is not None:
+            nt.links.new(prev_norm, bmp.inputs["Normal"])
+        nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+    elif prev_norm is not None:
+        nt.links.new(prev_norm, bsdf.inputs["Normal"])
+
+    return mat

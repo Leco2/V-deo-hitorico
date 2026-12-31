@@ -178,13 +178,82 @@ def _create_single_cowrie_bmesh(bm, center, rot_euler, scale=1.0):
 
 
 # =============================================================================
-# 1. COROA ANCESTRAL DE Ọ̀YỌ́ (*ADÉ*) SOBRE ALTAR DE BARRO E IROKO (CENA 09 P1)
+# 1. COROA ANCESTRAL DE Ọ̀YỌ́ (*ADÉ*) 100% 3D NO BLENDER (TECIDO + MICRO-CONTAS + ÌBÒJÚ + ÒKÍN)
 # =============================================================================
+def _make_glass_bead_mat(name, base_rgb, dark_rgb, roughness=0.26):
+    """Shader realista de conta antiga de coral/vidro (brilho sutil orgânico + AO nas frestas, ZERO madeira lisa!)."""
+    mat, nt, bsdf, _ = _new_mat(name)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    n = nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value = 95.0
+    n.inputs["Detail"].default_value = 6.0
+    nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.25
+    ramp.color_ramp.elements[0].color = (*dark_rgb, 1.0)
+    ramp.color_ramp.elements[1].position = 0.78
+    ramp.color_ramp.elements[1].color = (*base_rgb, 1.0)
+    nt.links.new(n.outputs["Fac"], ramp.inputs["Fac"])
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 2
+    ao.inputs["Distance"].default_value = 0.014
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    mx.blend_type = "MULTIPLY"
+    mx.inputs["Factor"].default_value = 0.78
+    nt.links.new(ramp.outputs["Color"], mx.inputs[6])
+    nt.links.new(ao.outputs["AO"], mx.inputs[7])
+    nt.links.new(mx.outputs[2], bsdf.inputs["Base Color"])
+
+    set_input(bsdf, "Roughness", roughness)
+    set_input(bsdf, "Specular IOR Level", 0.52)
+    set_input(bsdf, "Coat Weight", 0.25)
+    set_input(bsdf, "Coat Roughness", 0.24)
+    return mat
+
+
+def _build_sculpted_okin_bird_3d(bm, base_z):
+    """Esculpe em 3D o pássaro real Yorùbá (*Òkín*) pousado no topo da Coroa Adé (corpo, pescoço, bico, asas, cauda e pés)."""
+    for sx in (-0.0085, 0.0085):
+        r_leg = bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.0026, radius2=0.0022, depth=0.024)
+        bmesh.ops.translate(bm, vec=(sx, 0.0, base_z + 0.012), verts=r_leg["verts"])
+    r_body = bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=1.0)
+    rot_b = Euler((math.radians(-22.0), 0.0, 0.0), "XYZ").to_matrix()
+    for v in r_body["verts"]:
+        v.co = rot_b @ Vector((v.co.x * 0.018, v.co.y * 0.032, v.co.z * 0.019)) + Vector((0.0, 0.002, base_z + 0.036))
+    r_neck = bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.010, radius2=0.0072, depth=0.028)
+    rot_n = Euler((math.radians(18.0), 0.0, 0.0), "XYZ").to_matrix()
+    bmesh.ops.rotate(bm, verts=r_neck["verts"], cent=(0, 0, 0), matrix=rot_n)
+    bmesh.ops.translate(bm, vec=(0.0, -0.022, base_z + 0.058), verts=r_neck["verts"])
+    r_head = bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=10, radius=0.0115)
+    for v in r_head["verts"]:
+        v.co = Vector((v.co.x * 0.88, v.co.y * 1.12, v.co.z * 0.95)) + Vector((0.0, -0.028, base_z + 0.074))
+    r_beak = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.0046, radius2=0.0008, depth=0.026)
+    rot_bk = Euler((math.radians(102.0), 0.0, 0.0), "XYZ").to_matrix()
+    bmesh.ops.rotate(bm, verts=r_beak["verts"], cent=(0, 0, 0), matrix=rot_bk)
+    bmesh.ops.translate(bm, vec=(0.0, -0.047, base_z + 0.071), verts=r_beak["verts"])
+    for sx in (-1.0, 1.0):
+        r_w = bmesh.ops.create_uvsphere(bm, u_segments=12, v_segments=8, radius=1.0)
+        rot_w = Euler((math.radians(-26.0), math.radians(sx * 10.0), math.radians(sx * -8.0)), "XYZ").to_matrix()
+        for v in r_w["verts"]:
+            v.co = rot_w @ Vector((v.co.x * 0.007, v.co.y * 0.028, v.co.z * 0.013)) + Vector((sx * 0.016, 0.006, base_z + 0.038))
+    for ti in (-1, 0, 1):
+        r_tl = bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.0065, radius2=0.0025, depth=0.046)
+        rot_t = Euler((math.radians(-52.0), math.radians(ti * 10.0), math.radians(ti * 14.0)), "XYZ").to_matrix()
+        bmesh.ops.rotate(bm, verts=r_tl["verts"], cent=(0, 0, 0), matrix=rot_t)
+        bmesh.ops.translate(bm, vec=(ti * 0.006, 0.040, base_z + 0.056), verts=r_tl["verts"])
+
+
 def build_royal_ade_crown_altar(location=(0.0, 0.0, 0.0)):
     """
-    Coroa cônica real histórica Yorùbá (*Adé*) com franja de contas de coral e búzios,
-    estrutura tecida de algodão/couro, aros de latão envelhecido e pássaro simbólico (Òkín)
-    no topo — pousada sobre um altar rústico de barro laterítico e tábua de madeira Iroko.
+    Coroa Real Yorùbá (*Adé*) 100% 3D no Blender Cycles:
+    - Suporte interno escuro elevado (0,22 m) para que as 68 longas franjas de contas (*ìbòjú*) caiam
+      verticalmente da aba até repousarem e se espalharem sobre a tábua de madeira Iroko;
+    - Base de tecido escuro bordado (`hessian_380` 2K) coberta por >4.500 micro-contas orgânicas de coral,
+      índigo, ocre e marfim com variação manual (ZERO cone liso de madeira pintada!);
+    - Anel de 28 búzios naturais esculpidos na aba + pássaro ancestral *Òkín* esculpido em bronze no topo!
     """
     root = bpy.data.objects.new("OyoRoyalCrownAltarRoot", None)
     bpy.context.scene.collection.objects.link(root)
@@ -194,30 +263,33 @@ def build_royal_ade_crown_altar(location=(0.0, 0.0, 0.0)):
     mud_mat = (
         make_ph_pbr_material(
             "red_plaster_weathered", name="CrownAltarMud2K",
-            uv_scale=(1.5, 1.5, 1.0), tint_rgb=(0.68, 0.34, 0.18),
-            tint_fac=0.55, rough_add=0.14, normal_strength=1.45, disp_scale=0.0,
+            uv_scale=(1.5, 1.5, 1.0), tint_rgb=(0.56, 0.28, 0.16),
+            tint_fac=0.58, rough_add=0.16, normal_strength=1.55, disp_scale=0.0,
         )
         if polyhaven_ready() else _new_mat("MFB")[0]
     )
     cloth_mat = (
         make_ph_pbr_material(
-            "hessian_380", name="CrownCoreCloth2K",
-            uv_scale=(6.0, 6.0, 6.0), tint_rgb=(0.24, 0.045, 0.025),
-            tint_fac=0.78, rough_add=0.12, normal_strength=1.25, disp_scale=0.0,
+            "hessian_380", name="CrownDarkClothSub2K",
+            uv_scale=(10.0, 10.0, 10.0), tint_rgb=(0.045, 0.032, 0.025),
+            tint_fac=0.88, rough_add=0.18, normal_strength=1.65, disp_scale=0.0,
         )
         if polyhaven_ready() else _new_mat("CFB")[0]
     )
-    brass_mat = make_scratched_metal_ph_material("CrownAgedBrass2K", brass=True) if polyhaven_ready() else _new_mat("BFB")[0]
-    coral_mat = make_aged_coral_bead_mat("CrownCoralBeads")
-    cowrie_mat = make_cowrie_shell_mat("CrownCowrieBeads")
+    brass_mat = make_scratched_metal_ph_material("CrownOkinBronze2K", brass=True) if polyhaven_ready() else _new_mat("BFB")[0]
+    coral_mat = _make_glass_bead_mat("CrownCoralMicroBead", (0.36, 0.058, 0.026), (0.14, 0.018, 0.008), roughness=0.25)
+    indigo_mat = _make_glass_bead_mat("CrownIndigoMicroBead", (0.045, 0.080, 0.145), (0.014, 0.024, 0.048), roughness=0.24)
+    ochre_mat = _make_glass_bead_mat("CrownOchreMicroBead", (0.48, 0.30, 0.095), (0.20, 0.12, 0.032), roughness=0.28)
+    cream_mat = _make_glass_bead_mat("CrownCreamMicroBead", (0.64, 0.54, 0.38), (0.28, 0.22, 0.14), roughness=0.28)
+    cowrie_mat = make_cowrie_shell_mat("CrownCowrieRimMat")
 
-    # Pedestal/altar de barro compactado (0,85 m alt.) com deslocamento de superfície
+    # Pedestal/altar de barro compactado (0,80 m alt.)
     bm_alt = bmesh.new()
     bmesh.ops.create_cube(bm_alt, size=1.0)
     bmesh.ops.subdivide_edges(bm_alt, edges=bm_alt.edges, cuts=6, use_grid_fill=True)
     rng = random.Random(901)
     for v in bm_alt.verts:
-        v.co = Vector((v.co.x * 1.15, v.co.y * 0.85, (v.co.z + 0.5) * 0.82))
+        v.co = Vector((v.co.x * 1.35, v.co.y * 0.90, (v.co.z + 0.5) * 0.80))
         if v.co.z > 0.05:
             v.co.x += rng.uniform(-0.012, 0.012)
             v.co.y += rng.uniform(-0.012, 0.012)
@@ -233,30 +305,39 @@ def build_royal_ade_crown_altar(location=(0.0, 0.0, 0.0)):
     alt_obj.parent = root
     alt_obj.data.materials.append(mud_mat)
 
-    # Prancha pesada de madeira Iroko esculpida no topo do altar (z = 0.82..0.88)
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.855))
+    # Prancha grossa envelhecida de madeira Iroko (topo em z = 0.870)
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.0, 0.0, 0.835))
     plank = bpy.context.active_object
     plank.name = "CrownAltarIrokoPlank"
-    plank.scale = (0.78, 0.58, 0.068)
+    plank.scale = (1.15, 0.72, 0.070)
     bpy.ops.object.transform_apply(scale=True)
     _apply_cubic_uv(plank.data, tile_m=0.45)
     plank.parent = root
     plank.data.materials.append(wood_mat)
+    table_z = 0.870
 
-    # Corpo cônico real da Coroa Adé (base z = 0.89, altura 0,34 m, raio 0,115 -> 0,024 m)
-    z0 = 0.888
+    # Suporte interno escuro de madeira sob a coroa (eleva a coroa 22 cm para a longa franja ìbòjú cair!)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=0.072, depth=0.225, location=(0.0, 0.0, table_z + 0.112))
+    stand = bpy.context.active_object
+    stand.name = "CrownInnerDarkStand"
+    stand.parent = root
+    stand.data.materials.append(cloth_mat)
+
+    # Corpo cônico real de tecido/couro escuro bordado (base z0 = 1.09, altura 0,305 m, raio 0,114 -> 0,022 m)
+    z0 = table_z + 0.220
+    crown_h = 0.305
     bm_c = bmesh.new()
     rings = []
-    n_rings, n_segs = 14, 40
+    n_rings, n_segs = 18, 44
     for ir in range(n_rings + 1):
         f = ir / float(n_rings)
-        z = z0 + f * 0.33
-        # Perfil cônico curvo tradicional Yorùbá
-        rad = 0.112 * (1.0 - 0.78 * (f ** 1.25)) + 0.008 * math.sin(f * math.pi)
+        z = z0 + f * crown_h
+        rad = 0.114 * (1.0 - 0.80 * (f ** 1.18)) + 0.007 * math.sin(f * math.pi)
         row = []
         for s in range(n_segs):
             a = (s / float(n_segs)) * math.pi * 2.0
-            row.append(bm_c.verts.new((math.cos(a) * rad, math.sin(a) * rad, z)))
+            wob = 0.0014 * math.sin(a * 5.0 + f * 9.0)
+            row.append(bm_c.verts.new((math.cos(a) * (rad + wob), math.sin(a) * (rad + wob), z)))
         rings.append(row)
     for ir in range(n_rings):
         for s in range(n_segs):
@@ -264,122 +345,136 @@ def build_royal_ade_crown_altar(location=(0.0, 0.0, 0.0)):
             bm_c.faces.new((rings[ir][s], rings[ir][sn], rings[ir + 1][sn], rings[ir + 1][s]))
     bm_c.faces.new(rings[-1])
     bmesh.ops.recalc_face_normals(bm_c, faces=bm_c.faces)
-    m_c = bpy.data.meshes.new("RoyalAdeCoreMesh")
+    m_c = bpy.data.meshes.new("RoyalAdeClothCoreMesh")
     bm_c.to_mesh(m_c)
     bm_c.free()
-    _apply_cubic_uv(m_c, tile_m=0.25)
+    _apply_cubic_uv(m_c, tile_m=0.18)
     for p in m_c.polygons:
         p.use_smooth = True
-    core_obj = bpy.data.objects.new("RoyalAdeCore", m_c)
+    core_obj = bpy.data.objects.new("RoyalAdeClothCore", m_c)
     bpy.context.scene.collection.objects.link(core_obj)
     core_obj.parent = root
     core_obj.data.materials.append(cloth_mat)
 
-    # 3 aros de latão forjado + faixa de contas de coral 3D + franjas frontais (Ìbòjú) + búzios reais!
-    for ri, (fz, r_ring) in enumerate(((0.03, 0.114), (0.38, 0.088), (0.76, 0.048))):
-        bpy.ops.mesh.primitive_torus_add(
-            major_radius=r_ring, minor_radius=0.0075, major_segments=40, minor_segments=12,
-            location=(0.0, 0.0, z0 + fz * 0.33),
-        )
-        ring_o = bpy.context.active_object
-        ring_o.name = f"RoyalAdeBrassBand_{ri}"
-        ring_o.parent = root
-        ring_o.data.materials.append(brass_mat)
-        for p in ring_o.data.polygons:
-            p.use_smooth = True
+    # 38 fileiras DENSAS de micro-contas orgânicas (~4.500 contas 3D reais!) em motivos tradicionais Yorùbá
+    bm_coral = bmesh.new()
+    bm_indigo = bmesh.new()
+    bm_ochre = bmesh.new()
+    bm_cream = bmesh.new()
+    rng_b = random.Random(915)
 
-    # 22 fileiras DENSAS de contas reais (coral + anil + marfim) cobrindo 100% do cone (ZERO espaço vazio de brinquedo!)
-    indigo_bead_mat, nt_ib, bsdf_ib, _ = _new_mat("CrownIndigoBeads")
-    bsdf_ib.inputs["Base Color"].default_value = (0.025, 0.042, 0.072, 1.0)
-    set_input(bsdf_ib, "Roughness", 0.44)
-    set_input(bsdf_ib, "Specular IOR Level", 0.34)
-
-    bm_red = bmesh.new()
-    bm_ind = bmesh.new()
-    rng_b = random.Random(905)
-    for ir in range(1, 24):
-        f = ir / 24.0
-        z = z0 + 0.012 + f * 0.312
-        rad = 0.114 * (1.0 - 0.78 * (f ** 1.25)) + 0.008 * math.sin(f * math.pi) + 0.0045
-        cnt = max(16, int(rad * 460))
+    for ir in range(1, 39):
+        f = ir / 39.0
+        z = z0 + 0.014 + f * (crown_h - 0.020)
+        rad = 0.114 * (1.0 - 0.80 * (f ** 1.18)) + 0.007 * math.sin(f * math.pi) + 0.0028
+        cnt = max(22, int(rad * 760))
         for s in range(cnt):
             a = (s / float(cnt)) * math.pi * 2.0 + (ir % 2) * (math.pi / cnt)
-            # Padrão geométrico artesanal Yorùbá (faixas anil + chevrons de coral + leve variação manual)
-            is_ind = (ir in (5, 6, 13, 14, 20)) or ((s + ir) % 9 == 0)
-            bm_t = bm_ind if is_ind else bm_red
-            br = 0.0068 * rng_b.uniform(0.92, 1.08)
+            ang_deg = (math.degrees(a) % 90.0) - 45.0
+            in_medallion = (0.18 < f < 0.62) and (abs(ang_deg) < 24.0)
+            dist_med = math.hypot((ang_deg / 24.0), (f - 0.40) / 0.22)
+            if in_medallion and 0.78 < dist_med < 0.98:
+                bm_t = bm_cream
+            elif in_medallion and dist_med <= 0.78:
+                is_eye = (0.42 < f < 0.48) and (8.0 < abs(ang_deg) < 16.0)
+                bm_t = bm_cream if is_eye else (bm_indigo if (ir + s) % 3 != 0 else bm_coral)
+            else:
+                zig = int((s * 0.35) + ir * 0.8) % 8
+                if zig in (0, 1, 2):
+                    bm_t = bm_coral
+                elif zig in (3, 4):
+                    bm_t = bm_indigo
+                elif zig in (5, 6):
+                    bm_t = bm_ochre
+                else:
+                    bm_t = bm_cream
+
+            br = 0.0033 * rng_b.uniform(0.84, 1.18)
+            jitter_r = rng_b.uniform(-0.0007, 0.0010)
+            jitter_z = rng_b.uniform(-0.0008, 0.0008)
             ret = bmesh.ops.create_icosphere(bm_t, subdivisions=1, radius=br)
             bmesh.ops.translate(
                 bm_t,
-                vec=(math.cos(a) * rad, math.sin(a) * rad, z + rng_b.uniform(-0.0008, 0.0008)),
+                vec=(math.cos(a) * (rad + jitter_r), math.sin(a) * (rad + jitter_r), z + jitter_z),
                 verts=ret["verts"],
             )
-    # Franjas densas pendentes (Ìbòjú) caindo sobre a prancha de Iroko
-    for fi in range(36):
-        a = (fi / 36.0) * math.pi * 2.0
-        for bi in range(7):
-            r_fr = 0.116 + bi * 0.0105
-            z_fr = max(z0 + 0.0055, z0 + 0.016 - bi * 0.0032)
-            bm_t = bm_ind if (bi == 3) else bm_red
-            ret = bmesh.ops.create_icosphere(bm_t, subdivisions=1, radius=0.0052)
-            bmesh.ops.translate(bm_t, vec=(math.cos(a) * r_fr, math.sin(a) * r_fr, z_fr), verts=ret["verts"])
 
-    for suf, bm_cur, mat_cur in (("Coral", bm_red, coral_mat), ("Indigo", bm_ind, indigo_bead_mat)):
-        mb = bpy.data.meshes.new(f"RoyalAde{suf}BeadsMesh")
+    # 108 LONGAS FRANJAS PENDENTES (*ÌBÒJÚ*) — fios verticais densos e contínuos caindo até a mesa de madeira!
+    n_strands = 108
+    for fi in range(n_strands):
+        a = (fi / float(n_strands)) * math.pi * 2.0 + rng_b.uniform(-0.010, 0.010)
+        strand_len_extra = rng_b.uniform(0.06, 0.16)
+        curl_dir = rng_b.uniform(-0.42, 0.42)
+        pal_cycle = [bm_cream, bm_coral, bm_indigo, bm_ochre, bm_coral, bm_cream]
+        bm_strand = pal_cycle[fi % len(pal_cycle)]
+        n_beads_v = 48
+        for bi in range(n_beads_v):
+            t_b = bi / float(n_beads_v - 1)
+            z_raw = (z0 + 0.002) - t_b * (0.225 + strand_len_extra)
+            if z_raw >= table_z + 0.004:
+                r_cur = 0.117 + 0.0035 * math.sin(t_b * 5.0 + fi)
+                ang_cur = a + 0.010 * math.sin(t_b * 4.0 + fi * 0.7)
+                z_cur = z_raw
+            else:
+                spill = (table_z + 0.004) - z_raw
+                r_cur = 0.118 + spill * 0.92
+                ang_cur = a + curl_dir * (spill * 2.8)
+                z_cur = table_z + 0.0045 + 0.0012 * math.sin(fi * 1.7 + bi)
+            bm_t = bm_cream if (bi % 9 == 0) else bm_strand
+            br = 0.0032 * rng_b.uniform(0.90, 1.10)
+            ret = bmesh.ops.create_icosphere(bm_t, subdivisions=1, radius=br)
+            bmesh.ops.translate(bm_t, vec=(math.cos(ang_cur) * r_cur, math.sin(ang_cur) * r_cur, z_cur), verts=ret["verts"])
+
+    for suf, bm_cur, mat_cur in (
+        ("Coral", bm_coral, coral_mat),
+        ("Indigo", bm_indigo, indigo_mat),
+        ("Ochre", bm_ochre, ochre_mat),
+        ("Cream", bm_cream, cream_mat),
+    ):
+        mb = bpy.data.meshes.new(f"RoyalAde{suf}MicroBeadsMesh")
         bm_cur.to_mesh(mb)
         bm_cur.free()
         for p in mb.polygons:
             p.use_smooth = True
-        bo = bpy.data.objects.new(f"RoyalAde{suf}Beads", mb)
+        bo = bpy.data.objects.new(f"RoyalAde{suf}MicroBeads", mb)
         bpy.context.scene.collection.objects.link(bo)
         bo.parent = root
         bo.data.materials.append(mat_cur)
 
-    # Tachas/medalhões de latão envelhecido ao redor do corpo da coroa (igual à coroa real histórica!)
-    for bi in range(10):
-        a = (bi / 10.0) * math.pi * 2.0
-        for fz, r_m in ((0.30, 0.098), (0.62, 0.068)):
-            bpy.ops.mesh.primitive_uv_sphere_add(
-                segments=12, ring_count=8, radius=0.011,
-                location=(math.cos(a) * r_m, math.sin(a) * r_m, z0 + fz * 0.33),
-            )
-            st_o = bpy.context.active_object
-            st_o.name = f"RoyalAdeStud_{bi}_{int(fz*100)}"
-            st_o.scale = (0.75, 0.75, 0.75)
-            st_o.parent = root
-            st_o.data.materials.append(brass_mat)
-            for p in st_o.data.polygons:
-                p.use_smooth = True
-
-    # Anel de 16 búzios reais ao redor da base da coroa + 2 búzios soltos sobre o altar
+    # Anel denso de 28 búzios naturais esculpidos com a fenda dentada voltada para fora!
     bm_cw = bmesh.new()
-    for ci in range(16):
-        a = (ci / 16.0) * math.pi * 2.0
+    for ci in range(28):
+        a = (ci / 28.0) * math.pi * 2.0
         _create_single_cowrie_bmesh(
             bm_cw,
-            center=(math.cos(a) * 0.116, math.sin(a) * 0.116, z0 + 0.045),
-            rot_euler=(math.radians(90.0), 0.0, a + math.radians(90.0)),
-            scale=0.95,
+            center=(math.cos(a) * 0.119, math.sin(a) * 0.119, z0 + 0.008),
+            rot_euler=(math.radians(-82.0), math.radians(rng.uniform(-6, 6)), a + math.radians(90.0)),
+            scale=0.88,
         )
-    # Emblema de latão esculpido no topo (pássaro ancestral estilizado / finial)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=18, ring_count=12, radius=0.024, location=(0.0, 0.0, z0 + 0.348))
-    finial = bpy.context.active_object
-    finial.name = "RoyalAdeFinial"
-    finial.scale = (0.85, 1.35, 1.15)
-    finial.parent = root
-    finial.data.materials.append(brass_mat)
-    for p in finial.data.polygons:
-        p.use_smooth = True
-
-    m_cw = bpy.data.meshes.new("RoyalAdeCowriesMesh")
+    m_cw = bpy.data.meshes.new("RoyalAdeCowrieRimMesh")
     bm_cw.to_mesh(m_cw)
     bm_cw.free()
     for p in m_cw.polygons:
         p.use_smooth = True
-    cw_obj = bpy.data.objects.new("RoyalAdeCowries", m_cw)
+    cw_obj = bpy.data.objects.new("RoyalAdeCowrieRim", m_cw)
     bpy.context.scene.collection.objects.link(cw_obj)
     cw_obj.parent = root
     cw_obj.data.materials.append(cowrie_mat)
+
+    # Pássaro real *Òkín* esculpido em 3D (bronze oxidado) no topo da coroa!
+    bm_bird = bmesh.new()
+    _build_sculpted_okin_bird_3d(bm_bird, base_z=z0 + crown_h - 0.004)
+    bmesh.ops.recalc_face_normals(bm_bird, faces=bm_bird.faces)
+    m_bird = bpy.data.meshes.new("RoyalAdeOkinBirdMesh")
+    bm_bird.to_mesh(m_bird)
+    bm_bird.free()
+    _apply_cubic_uv(m_bird, tile_m=0.08)
+    for p in m_bird.polygons:
+        p.use_smooth = True
+    bird_obj = bpy.data.objects.new("RoyalAdeOkinBird", m_bird)
+    bpy.context.scene.collection.objects.link(bird_obj)
+    bird_obj.parent = root
+    bird_obj.data.materials.append(brass_mat)
 
     return root
 

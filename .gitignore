@@ -7,8 +7,12 @@ fichas/*/.tmp_*/
 assets_3d/mpfb2/
 assets_3d/mpfb2_skins/
 assets_3d/polyhaven/
+assets_3d/vdb_fire/
 *.blend1
 blender/__pycache__/
+scripts/__pycache__/
+waveletNoiseTile.bin
+*_raw_backup.jpg
 *.part.mp4
 .DS_Store
 Thumbs.db

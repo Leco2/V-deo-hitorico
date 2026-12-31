@@ -64,7 +64,9 @@ def configure_cycles(scene, quality="still-low", width=None, height=None, sample
     scene.cycles.device = "CPU"
     scene.cycles.samples = int(samples if samples is not None else preset["samples"])
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.025
+    scene.cycles.adaptive_threshold = 0.015
+    scene.cycles.pixel_filter_type = "BLACKMAN_HARRIS"
+    scene.cycles.filter_width = 1.08
     scene.cycles.use_denoising = True
     try:
         scene.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -72,6 +74,7 @@ def configure_cycles(scene, quality="still-low", width=None, height=None, sample
         pass
     try:
         scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        scene.cycles.denoising_prefilter = "ACCURATE"
     except Exception:
         pass
 

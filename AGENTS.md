@@ -18,9 +18,9 @@ Antes de escrever, projetar, modificar ou renderizar qualquer nova cena, ficha v
 2. **Duração real das cenas calculada pela leitura pausada (`~2,4 palavras/segundo`):**
    - Sempre contar as palavras exatas de cada parágrafo do roteiro e dimensionar a duração de cada cena/plano por `palavras / 2,4` (com folga limpa para respiração narrativa e eventuais entradas do apresentador em câmera, sem nunca acelerar a voz nem faltar imagem).
 3. **Realismo Visual Cinematográfico (ZERO aspecto "plástico / jogo antigo"):**
-   - **Cavalos e pessoas 3D (REGRA RÍGIDA DE CÂMERA — DE COSTAS E LONGE):**
+   - **Cavalos e pessoas 3D (REGRA RÍGIDA DE CÂMERA E SOMBRA — DE COSTAS, LONGE E SEMPRE NAS SOMBRAS/CONTRALUZ):**
      - **NUNCA filmar personagens 3D (malhas do Blender) de frente nem perto da câmera!**
-     - Sempre enquadrar personagens 3D **DE COSTAS (ou 3/4 traseiro / *over-the-shoulder*)** e **MAIS LONGE da câmera** (plano amplo/distante, envoltos em contraluz, poeira e neblina volumétrica), destacando capas, tranças, coroa, lanças, escudos e o cenário épico à frente.
+     - Sempre enquadrar personagens e cavaleiros 3D **DE COSTAS (ou 3/4 traseiro / *over-the-shoulder*)**, **MAIS LONGE da câmera** e **SEMPRE NAS SOMBRAS / EM CONTRALUZ** (silhueta escura cinematográfica projetando sombras longas no solo, mesmo mantendo suas texturas PBR 2K de pele/couro aplicadas), envoltos em poeira e neblina volumétrica!
      - Reservar closes frontais de rosto **exclusivamente** para retratos/key-arts hiper-realistas 2.5D já com o **color grading envelhecido `estilo.md`** (pátina ocre-âmbar antiga, grão 35 mm, zero cor digital saturada).
      - Para cavalos 3D: sempre textura real de pelo/couro com UV cúbico métrico + **3 escalas de relevo**, sempre em perfil ou distância atmosférica (nunca cavalo parado de frente para a câmera nem câmera girando ao redor).
    - **Raios e faíscas:** Proibido linhas brancas grossas ou traços sólidos parecendo desenho 2D — usar ramificações fractais finíssimas com brilho volumétrico real (glare/bloom) e clarão iluminando nuvens volumétricas reais no céu.
