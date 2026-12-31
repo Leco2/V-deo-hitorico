@@ -1,0 +1,10617 @@
+{
+  "scene": "cena14_veneno_vitoria",
+  "version": "v2_b04_subtle_arc_36deg",
+  "fps": 24,
+  "total_frames": 624,
+  "duration_s": 26.0,
+  "frames": [
+    {
+      "frame": 1,
+      "t": 0.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4103,
+        -8.6182,
+        2.05
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 2,
+      "t": 0.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4102,
+        -8.6182,
+        2.05
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 3,
+      "t": 0.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4098,
+        -8.6183,
+        2.05
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 4,
+      "t": 0.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4091,
+        -8.6183,
+        2.0499
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 5,
+      "t": 0.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4082,
+        -8.6184,
+        2.0499
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 6,
+      "t": 0.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.407,
+        -8.6184,
+        2.0498
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 7,
+      "t": 0.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4055,
+        -8.6185,
+        2.0498
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 8,
+      "t": 0.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4038,
+        -8.6186,
+        2.0497
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 9,
+      "t": 0.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.4018,
+        -8.6187,
+        2.0496
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 10,
+      "t": 0.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3996,
+        -8.6188,
+        2.0495
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 11,
+      "t": 0.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3971,
+        -8.619,
+        2.0493
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 12,
+      "t": 0.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3943,
+        -8.6191,
+        2.0492
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 13,
+      "t": 0.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3913,
+        -8.6193,
+        2.0491
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 14,
+      "t": 0.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3881,
+        -8.6194,
+        2.0489
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 15,
+      "t": 0.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3846,
+        -8.6196,
+        2.0487
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 16,
+      "t": 0.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3808,
+        -8.6198,
+        2.0485
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 17,
+      "t": 0.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3768,
+        -8.62,
+        2.0483
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 18,
+      "t": 0.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3726,
+        -8.6202,
+        2.0481
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 19,
+      "t": 0.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3681,
+        -8.6204,
+        2.0479
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 20,
+      "t": 0.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3633,
+        -8.6207,
+        2.0477
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 21,
+      "t": 0.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3584,
+        -8.6209,
+        2.0474
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 22,
+      "t": 0.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3532,
+        -8.6212,
+        2.0472
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 23,
+      "t": 0.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3477,
+        -8.6214,
+        2.0469
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 24,
+      "t": 0.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3421,
+        -8.6217,
+        2.0466
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 25,
+      "t": 1.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3362,
+        -8.6219,
+        2.0463
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 26,
+      "t": 1.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.33,
+        -8.6222,
+        2.046
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 27,
+      "t": 1.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3237,
+        -8.6225,
+        2.0457
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 28,
+      "t": 1.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3171,
+        -8.6228,
+        2.0454
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 29,
+      "t": 1.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3103,
+        -8.6231,
+        2.0451
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 30,
+      "t": 1.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.3032,
+        -8.6234,
+        2.0447
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 31,
+      "t": 1.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.296,
+        -8.6237,
+        2.0443
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 32,
+      "t": 1.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2885,
+        -8.6239,
+        2.044
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 33,
+      "t": 1.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2808,
+        -8.6242,
+        2.0436
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 34,
+      "t": 1.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2729,
+        -8.6245,
+        2.0432
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 35,
+      "t": 1.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2647,
+        -8.6248,
+        2.0428
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 36,
+      "t": 1.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2564,
+        -8.6251,
+        2.0424
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 37,
+      "t": 1.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2478,
+        -8.6254,
+        2.042
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 38,
+      "t": 1.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2391,
+        -8.6257,
+        2.0415
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 39,
+      "t": 1.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2301,
+        -8.626,
+        2.0411
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 40,
+      "t": 1.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2209,
+        -8.6263,
+        2.0406
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 41,
+      "t": 1.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2115,
+        -8.6265,
+        2.0402
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 42,
+      "t": 1.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.2019,
+        -8.6268,
+        2.0397
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 43,
+      "t": 1.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1921,
+        -8.6271,
+        2.0392
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 44,
+      "t": 1.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1822,
+        -8.6273,
+        2.0387
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 45,
+      "t": 1.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.172,
+        -8.6276,
+        2.0382
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 46,
+      "t": 1.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1616,
+        -8.6278,
+        2.0377
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 47,
+      "t": 1.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.151,
+        -8.628,
+        2.0372
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 48,
+      "t": 1.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1403,
+        -8.6282,
+        2.0366
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 49,
+      "t": 2.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1293,
+        -8.6284,
+        2.0361
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 50,
+      "t": 2.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1182,
+        -8.6286,
+        2.0355
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 51,
+      "t": 2.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.1068,
+        -8.6288,
+        2.035
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 52,
+      "t": 2.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0953,
+        -8.6289,
+        2.0344
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 53,
+      "t": 2.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0836,
+        -8.6291,
+        2.0338
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 54,
+      "t": 2.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0717,
+        -8.6292,
+        2.0332
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 55,
+      "t": 2.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0597,
+        -8.6293,
+        2.0326
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 56,
+      "t": 2.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0475,
+        -8.6294,
+        2.032
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 57,
+      "t": 2.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.035,
+        -8.6295,
+        2.0314
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 58,
+      "t": 2.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0225,
+        -8.6295,
+        2.0307
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 59,
+      "t": 2.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -2.0097,
+        -8.6296,
+        2.0301
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 60,
+      "t": 2.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9968,
+        -8.6296,
+        2.0295
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 61,
+      "t": 2.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9837,
+        -8.6296,
+        2.0288
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 62,
+      "t": 2.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9704,
+        -8.6295,
+        2.0282
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 63,
+      "t": 2.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.957,
+        -8.6295,
+        2.0275
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 64,
+      "t": 2.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9434,
+        -8.6294,
+        2.0268
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 65,
+      "t": 2.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9297,
+        -8.6293,
+        2.0261
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 66,
+      "t": 2.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9158,
+        -8.6291,
+        2.0254
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 67,
+      "t": 2.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.9017,
+        -8.629,
+        2.0247
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 68,
+      "t": 2.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.8875,
+        -8.6288,
+        2.024
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 69,
+      "t": 2.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.8731,
+        -8.6285,
+        2.0233
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 70,
+      "t": 2.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.8586,
+        -8.6283,
+        2.0226
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 71,
+      "t": 2.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.8439,
+        -8.628,
+        2.0218
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 72,
+      "t": 2.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.8291,
+        -8.6277,
+        2.0211
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 73,
+      "t": 3.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.8142,
+        -8.6273,
+        2.0203
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 74,
+      "t": 3.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.799,
+        -8.6269,
+        2.0196
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 75,
+      "t": 3.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.7838,
+        -8.6265,
+        2.0188
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 76,
+      "t": 3.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.7684,
+        -8.626,
+        2.018
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 77,
+      "t": 3.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.7529,
+        -8.6255,
+        2.0172
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 78,
+      "t": 3.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.7372,
+        -8.625,
+        2.0164
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 79,
+      "t": 3.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.7214,
+        -8.6244,
+        2.0157
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 80,
+      "t": 3.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.7055,
+        -8.6238,
+        2.0148
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 81,
+      "t": 3.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.6894,
+        -8.6232,
+        2.014
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 82,
+      "t": 3.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.6732,
+        -8.6225,
+        2.0132
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 83,
+      "t": 3.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.6569,
+        -8.6218,
+        2.0124
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 84,
+      "t": 3.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.6405,
+        -8.621,
+        2.0116
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 85,
+      "t": 3.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.6239,
+        -8.6202,
+        2.0107
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 86,
+      "t": 3.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.6072,
+        -8.6193,
+        2.0099
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 87,
+      "t": 3.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.5904,
+        -8.6184,
+        2.009
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 88,
+      "t": 3.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.5735,
+        -8.6174,
+        2.0082
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 89,
+      "t": 3.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.5565,
+        -8.6164,
+        2.0073
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 90,
+      "t": 3.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.5393,
+        -8.6154,
+        2.0064
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 91,
+      "t": 3.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.5221,
+        -8.6143,
+        2.0056
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 92,
+      "t": 3.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.5047,
+        -8.6132,
+        2.0047
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 93,
+      "t": 3.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.4872,
+        -8.612,
+        2.0038
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 94,
+      "t": 3.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.4697,
+        -8.6107,
+        2.0029
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 95,
+      "t": 3.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.452,
+        -8.6094,
+        2.002
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 96,
+      "t": 3.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.4342,
+        -8.6081,
+        2.0011
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 97,
+      "t": 4.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.4163,
+        -8.6067,
+        2.0002
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 98,
+      "t": 4.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.3983,
+        -8.6053,
+        1.9993
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 99,
+      "t": 4.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.3802,
+        -8.6038,
+        1.9983
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 100,
+      "t": 4.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.3621,
+        -8.6022,
+        1.9974
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 101,
+      "t": 4.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.3438,
+        -8.6006,
+        1.9965
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 102,
+      "t": 4.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.3254,
+        -8.599,
+        1.9955
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 103,
+      "t": 4.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.307,
+        -8.5973,
+        1.9946
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 104,
+      "t": 4.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.2885,
+        -8.5955,
+        1.9936
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 105,
+      "t": 4.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.2699,
+        -8.5937,
+        1.9927
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 106,
+      "t": 4.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.2512,
+        -8.5918,
+        1.9917
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 107,
+      "t": 4.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.2324,
+        -8.5898,
+        1.9907
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 108,
+      "t": 4.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.2135,
+        -8.5878,
+        1.9898
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 109,
+      "t": 4.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.1946,
+        -8.5858,
+        1.9888
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 110,
+      "t": 4.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.1756,
+        -8.5837,
+        1.9878
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 111,
+      "t": 4.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.1565,
+        -8.5815,
+        1.9868
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 112,
+      "t": 4.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.1374,
+        -8.5793,
+        1.9858
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 113,
+      "t": 4.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.1181,
+        -8.577,
+        1.9849
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 114,
+      "t": 4.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.0989,
+        -8.5746,
+        1.9839
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 115,
+      "t": 4.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.0795,
+        -8.5722,
+        1.9829
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 116,
+      "t": 4.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.0601,
+        -8.5697,
+        1.9818
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 117,
+      "t": 4.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.0406,
+        -8.5672,
+        1.9808
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 118,
+      "t": 4.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.0211,
+        -8.5646,
+        1.9798
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 119,
+      "t": 4.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -1.0015,
+        -8.5619,
+        1.9788
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 120,
+      "t": 4.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.9819,
+        -8.5592,
+        1.9778
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 121,
+      "t": 5.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.9622,
+        -8.5564,
+        1.9767
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 122,
+      "t": 5.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.9424,
+        -8.5536,
+        1.9757
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 123,
+      "t": 5.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.9226,
+        -8.5507,
+        1.9747
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 124,
+      "t": 5.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.9028,
+        -8.5477,
+        1.9736
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 125,
+      "t": 5.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.8829,
+        -8.5446,
+        1.9726
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 126,
+      "t": 5.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.8629,
+        -8.5415,
+        1.9716
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 127,
+      "t": 5.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.8429,
+        -8.5384,
+        1.9705
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 128,
+      "t": 5.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.8229,
+        -8.5351,
+        1.9695
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 129,
+      "t": 5.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.8029,
+        -8.5318,
+        1.9684
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 130,
+      "t": 5.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.7828,
+        -8.5285,
+        1.9673
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 131,
+      "t": 5.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.7626,
+        -8.525,
+        1.9663
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 132,
+      "t": 5.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.7425,
+        -8.5216,
+        1.9652
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 133,
+      "t": 5.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.7223,
+        -8.518,
+        1.9641
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 134,
+      "t": 5.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.702,
+        -8.5144,
+        1.9631
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 135,
+      "t": 5.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.6818,
+        -8.5107,
+        1.962
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 136,
+      "t": 5.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.6615,
+        -8.5069,
+        1.9609
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 137,
+      "t": 5.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.6412,
+        -8.5031,
+        1.9598
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 138,
+      "t": 5.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.6209,
+        -8.4992,
+        1.9588
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 139,
+      "t": 5.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.6006,
+        -8.4953,
+        1.9577
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 140,
+      "t": 5.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.5802,
+        -8.4912,
+        1.9566
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 141,
+      "t": 5.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.5598,
+        -8.4872,
+        1.9555
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 142,
+      "t": 5.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.5394,
+        -8.483,
+        1.9544
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 143,
+      "t": 5.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.519,
+        -8.4788,
+        1.9533
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 144,
+      "t": 5.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.4986,
+        -8.4745,
+        1.9522
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 145,
+      "t": 6.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.4782,
+        -8.4702,
+        1.9511
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 146,
+      "t": 6.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.4578,
+        -8.4658,
+        1.95
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 147,
+      "t": 6.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.4373,
+        -8.4613,
+        1.9489
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 148,
+      "t": 6.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.4169,
+        -8.4568,
+        1.9478
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 149,
+      "t": 6.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.3965,
+        -8.4522,
+        1.9467
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 150,
+      "t": 6.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.376,
+        -8.4475,
+        1.9456
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 151,
+      "t": 6.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.3556,
+        -8.4428,
+        1.9445
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 152,
+      "t": 6.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.3351,
+        -8.438,
+        1.9434
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 153,
+      "t": 6.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.3147,
+        -8.4331,
+        1.9423
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 154,
+      "t": 6.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.2943,
+        -8.4282,
+        1.9412
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 155,
+      "t": 6.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.2739,
+        -8.4232,
+        1.9401
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 156,
+      "t": 6.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.2535,
+        -8.4182,
+        1.939
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 157,
+      "t": 6.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.2331,
+        -8.4131,
+        1.9379
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 158,
+      "t": 6.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.2127,
+        -8.4079,
+        1.9367
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 159,
+      "t": 6.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.1923,
+        -8.4027,
+        1.9356
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 160,
+      "t": 6.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.172,
+        -8.3974,
+        1.9345
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 161,
+      "t": 6.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.1517,
+        -8.392,
+        1.9334
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 162,
+      "t": 6.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.1314,
+        -8.3866,
+        1.9323
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 163,
+      "t": 6.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.1111,
+        -8.3811,
+        1.9312
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 164,
+      "t": 6.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.0908,
+        -8.3756,
+        1.93
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 165,
+      "t": 6.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.0706,
+        -8.37,
+        1.9289
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 166,
+      "t": 6.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.0504,
+        -8.3644,
+        1.9278
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 167,
+      "t": 6.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.0302,
+        -8.3587,
+        1.9267
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 168,
+      "t": 6.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        -0.0101,
+        -8.3529,
+        1.9256
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 169,
+      "t": 7.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.0101,
+        -8.3471,
+        1.9244
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 170,
+      "t": 7.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.0301,
+        -8.3412,
+        1.9233
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 171,
+      "t": 7.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.0502,
+        -8.3353,
+        1.9222
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 172,
+      "t": 7.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.0702,
+        -8.3293,
+        1.9211
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 173,
+      "t": 7.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.0902,
+        -8.3232,
+        1.92
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 174,
+      "t": 7.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.1101,
+        -8.3171,
+        1.9188
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 175,
+      "t": 7.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.13,
+        -8.311,
+        1.9177
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 176,
+      "t": 7.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.1498,
+        -8.3048,
+        1.9166
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 177,
+      "t": 7.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.1696,
+        -8.2985,
+        1.9155
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 178,
+      "t": 7.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.1894,
+        -8.2922,
+        1.9144
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 179,
+      "t": 7.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.2091,
+        -8.2859,
+        1.9133
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 180,
+      "t": 7.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.2288,
+        -8.2795,
+        1.9121
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 181,
+      "t": 7.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.2484,
+        -8.273,
+        1.911
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 182,
+      "t": 7.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.2679,
+        -8.2665,
+        1.9099
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 183,
+      "t": 7.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.2874,
+        -8.26,
+        1.9088
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 184,
+      "t": 7.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.3069,
+        -8.2534,
+        1.9077
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 185,
+      "t": 7.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.3263,
+        -8.2467,
+        1.9066
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 186,
+      "t": 7.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.3456,
+        -8.24,
+        1.9055
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 187,
+      "t": 7.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.3649,
+        -8.2333,
+        1.9044
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 188,
+      "t": 7.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.3841,
+        -8.2265,
+        1.9033
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 189,
+      "t": 7.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.4033,
+        -8.2197,
+        1.9022
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 190,
+      "t": 7.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.4224,
+        -8.2128,
+        1.9011
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 191,
+      "t": 7.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.4414,
+        -8.2059,
+        1.9
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 192,
+      "t": 7.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.4604,
+        -8.199,
+        1.8989
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 193,
+      "t": 8.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.4793,
+        -8.192,
+        1.8978
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 194,
+      "t": 8.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.4981,
+        -8.185,
+        1.8967
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 195,
+      "t": 8.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.5168,
+        -8.1779,
+        1.8956
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 196,
+      "t": 8.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.5355,
+        -8.1708,
+        1.8945
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 197,
+      "t": 8.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.5541,
+        -8.1637,
+        1.8934
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 198,
+      "t": 8.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.5727,
+        -8.1565,
+        1.8923
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 199,
+      "t": 8.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.5911,
+        -8.1493,
+        1.8912
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 200,
+      "t": 8.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.6095,
+        -8.1421,
+        1.8902
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 201,
+      "t": 8.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.6278,
+        -8.1348,
+        1.8891
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 202,
+      "t": 8.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.6461,
+        -8.1275,
+        1.888
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 203,
+      "t": 8.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.6642,
+        -8.1202,
+        1.8869
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 204,
+      "t": 8.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.6823,
+        -8.1129,
+        1.8859
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 205,
+      "t": 8.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.7003,
+        -8.1055,
+        1.8848
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 206,
+      "t": 8.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.7182,
+        -8.0981,
+        1.8837
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 207,
+      "t": 8.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.736,
+        -8.0906,
+        1.8827
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 208,
+      "t": 8.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.7537,
+        -8.0832,
+        1.8816
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 209,
+      "t": 8.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.7714,
+        -8.0757,
+        1.8805
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 210,
+      "t": 8.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.7889,
+        -8.0682,
+        1.8795
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 211,
+      "t": 8.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.8064,
+        -8.0607,
+        1.8784
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 212,
+      "t": 8.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.8238,
+        -8.0532,
+        1.8774
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 213,
+      "t": 8.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.8411,
+        -8.0456,
+        1.8764
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 214,
+      "t": 8.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.8583,
+        -8.038,
+        1.8753
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 215,
+      "t": 8.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.8754,
+        -8.0304,
+        1.8743
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 216,
+      "t": 8.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.8924,
+        -8.0228,
+        1.8733
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 217,
+      "t": 9.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.9093,
+        -8.0152,
+        1.8722
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 218,
+      "t": 9.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.9261,
+        -8.0076,
+        1.8712
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 219,
+      "t": 9.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.9428,
+        -7.9999,
+        1.8702
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 220,
+      "t": 9.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.9594,
+        -7.9922,
+        1.8692
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 221,
+      "t": 9.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.9759,
+        -7.9846,
+        1.8682
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 222,
+      "t": 9.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        0.9923,
+        -7.9769,
+        1.8671
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 223,
+      "t": 9.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.0087,
+        -7.9692,
+        1.8661
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 224,
+      "t": 9.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.0249,
+        -7.9615,
+        1.8651
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 225,
+      "t": 9.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.041,
+        -7.9538,
+        1.8642
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 226,
+      "t": 9.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.057,
+        -7.9461,
+        1.8632
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 227,
+      "t": 9.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.0729,
+        -7.9384,
+        1.8622
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 228,
+      "t": 9.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.0887,
+        -7.9308,
+        1.8612
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 229,
+      "t": 9.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.1043,
+        -7.9231,
+        1.8602
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 230,
+      "t": 9.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.1199,
+        -7.9154,
+        1.8593
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 231,
+      "t": 9.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.1354,
+        -7.9077,
+        1.8583
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 232,
+      "t": 9.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.1507,
+        -7.9,
+        1.8573
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 233,
+      "t": 9.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.166,
+        -7.8923,
+        1.8564
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 234,
+      "t": 9.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.1811,
+        -7.8846,
+        1.8554
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 235,
+      "t": 9.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.1961,
+        -7.877,
+        1.8545
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 236,
+      "t": 9.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.211,
+        -7.8693,
+        1.8535
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 237,
+      "t": 9.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.2258,
+        -7.8617,
+        1.8526
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 238,
+      "t": 9.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.2405,
+        -7.854,
+        1.8517
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 239,
+      "t": 9.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.255,
+        -7.8464,
+        1.8507
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 240,
+      "t": 9.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.2695,
+        -7.8388,
+        1.8498
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 241,
+      "t": 10.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.2838,
+        -7.8312,
+        1.8489
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 242,
+      "t": 10.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.298,
+        -7.8236,
+        1.848
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 243,
+      "t": 10.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.3121,
+        -7.8161,
+        1.8471
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 244,
+      "t": 10.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.326,
+        -7.8086,
+        1.8462
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 245,
+      "t": 10.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.3399,
+        -7.8011,
+        1.8453
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 246,
+      "t": 10.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.3536,
+        -7.7936,
+        1.8444
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 247,
+      "t": 10.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.3672,
+        -7.7861,
+        1.8436
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 248,
+      "t": 10.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.3807,
+        -7.7787,
+        1.8427
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 249,
+      "t": 10.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.394,
+        -7.7713,
+        1.8418
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 250,
+      "t": 10.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4072,
+        -7.7639,
+        1.841
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 251,
+      "t": 10.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4203,
+        -7.7565,
+        1.8401
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 252,
+      "t": 10.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4333,
+        -7.7492,
+        1.8393
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 253,
+      "t": 10.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4462,
+        -7.7419,
+        1.8384
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 254,
+      "t": 10.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4589,
+        -7.7347,
+        1.8376
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 255,
+      "t": 10.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4715,
+        -7.7275,
+        1.8368
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 256,
+      "t": 10.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4839,
+        -7.7203,
+        1.836
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 257,
+      "t": 10.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.4963,
+        -7.7131,
+        1.8352
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 258,
+      "t": 10.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5085,
+        -7.706,
+        1.8343
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 259,
+      "t": 10.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5206,
+        -7.699,
+        1.8336
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 260,
+      "t": 10.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5325,
+        -7.6919,
+        1.8328
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 261,
+      "t": 10.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5443,
+        -7.685,
+        1.832
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 262,
+      "t": 10.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.556,
+        -7.678,
+        1.8312
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 263,
+      "t": 10.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5675,
+        -7.6711,
+        1.8304
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 264,
+      "t": 10.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5789,
+        -7.6643,
+        1.8297
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 265,
+      "t": 11.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.5902,
+        -7.6575,
+        1.8289
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 266,
+      "t": 11.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6013,
+        -7.6508,
+        1.8282
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 267,
+      "t": 11.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6124,
+        -7.6441,
+        1.8274
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 268,
+      "t": 11.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6232,
+        -7.6375,
+        1.8267
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 269,
+      "t": 11.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6339,
+        -7.6309,
+        1.826
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 270,
+      "t": 11.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6445,
+        -7.6243,
+        1.8253
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 271,
+      "t": 11.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.655,
+        -7.6179,
+        1.8246
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 272,
+      "t": 11.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6653,
+        -7.6115,
+        1.8239
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 273,
+      "t": 11.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6755,
+        -7.6051,
+        1.8232
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 274,
+      "t": 11.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6855,
+        -7.5988,
+        1.8225
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 275,
+      "t": 11.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.6954,
+        -7.5926,
+        1.8218
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 276,
+      "t": 11.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7052,
+        -7.5864,
+        1.8212
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 277,
+      "t": 11.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7148,
+        -7.5804,
+        1.8205
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 278,
+      "t": 11.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7243,
+        -7.5743,
+        1.8199
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 279,
+      "t": 11.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7336,
+        -7.5684,
+        1.8193
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 280,
+      "t": 11.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7428,
+        -7.5625,
+        1.8186
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 281,
+      "t": 11.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7518,
+        -7.5566,
+        1.818
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 282,
+      "t": 11.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7607,
+        -7.5509,
+        1.8174
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 283,
+      "t": 11.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7695,
+        -7.5452,
+        1.8168
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 284,
+      "t": 11.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7781,
+        -7.5396,
+        1.8162
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 285,
+      "t": 11.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7865,
+        -7.5341,
+        1.8156
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 286,
+      "t": 11.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.7948,
+        -7.5286,
+        1.815
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 287,
+      "t": 11.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.803,
+        -7.5233,
+        1.8145
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 288,
+      "t": 11.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.811,
+        -7.518,
+        1.8139
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 289,
+      "t": 12.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8189,
+        -7.5128,
+        1.8134
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 290,
+      "t": 12.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8266,
+        -7.5077,
+        1.8128
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 291,
+      "t": 12.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8342,
+        -7.5026,
+        1.8123
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 292,
+      "t": 12.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8416,
+        -7.4977,
+        1.8118
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 293,
+      "t": 12.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8488,
+        -7.4928,
+        1.8113
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 294,
+      "t": 12.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8559,
+        -7.488,
+        1.8108
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 295,
+      "t": 12.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8629,
+        -7.4833,
+        1.8103
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 296,
+      "t": 12.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8697,
+        -7.4787,
+        1.8098
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 297,
+      "t": 12.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8764,
+        -7.4742,
+        1.8094
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 298,
+      "t": 12.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8829,
+        -7.4698,
+        1.8089
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 299,
+      "t": 12.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8892,
+        -7.4654,
+        1.8085
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 300,
+      "t": 12.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.8954,
+        -7.4612,
+        1.808
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 301,
+      "t": 12.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9014,
+        -7.4571,
+        1.8076
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 302,
+      "t": 12.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9073,
+        -7.453,
+        1.8072
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 303,
+      "t": 12.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.913,
+        -7.4491,
+        1.8068
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 304,
+      "t": 12.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9186,
+        -7.4453,
+        1.8064
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 305,
+      "t": 12.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.924,
+        -7.4415,
+        1.806
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 306,
+      "t": 12.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9292,
+        -7.4379,
+        1.8057
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 307,
+      "t": 12.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9343,
+        -7.4344,
+        1.8053
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 308,
+      "t": 12.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9392,
+        -7.4309,
+        1.8049
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 309,
+      "t": 12.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.944,
+        -7.4276,
+        1.8046
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 310,
+      "t": 12.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9486,
+        -7.4244,
+        1.8043
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 311,
+      "t": 12.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.953,
+        -7.4213,
+        1.804
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 312,
+      "t": 12.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9573,
+        -7.4183,
+        1.8037
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 313,
+      "t": 13.0,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9614,
+        -7.4154,
+        1.8034
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 314,
+      "t": 13.0417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9653,
+        -7.4126,
+        1.8031
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 315,
+      "t": 13.0833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9691,
+        -7.41,
+        1.8028
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 316,
+      "t": 13.125,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9727,
+        -7.4074,
+        1.8026
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 317,
+      "t": 13.1667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9762,
+        -7.405,
+        1.8023
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 318,
+      "t": 13.2083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9794,
+        -7.4027,
+        1.8021
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 319,
+      "t": 13.25,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9826,
+        -7.4005,
+        1.8019
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 320,
+      "t": 13.2917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9855,
+        -7.3984,
+        1.8017
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 321,
+      "t": 13.3333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9882,
+        -7.3964,
+        1.8015
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 322,
+      "t": 13.375,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9908,
+        -7.3946,
+        1.8013
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 323,
+      "t": 13.4167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9933,
+        -7.3928,
+        1.8011
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 324,
+      "t": 13.4583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9955,
+        -7.3912,
+        1.8009
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 325,
+      "t": 13.5,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9976,
+        -7.3898,
+        1.8008
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 326,
+      "t": 13.5417,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        1.9995,
+        -7.3884,
+        1.8007
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 327,
+      "t": 13.5833,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0012,
+        -7.3872,
+        1.8005
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 328,
+      "t": 13.625,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0027,
+        -7.3861,
+        1.8004
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 329,
+      "t": 13.6667,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0041,
+        -7.3851,
+        1.8003
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 330,
+      "t": 13.7083,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0053,
+        -7.3842,
+        1.8002
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 331,
+      "t": 13.75,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0063,
+        -7.3835,
+        1.8002
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 332,
+      "t": 13.7917,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0071,
+        -7.3829,
+        1.8001
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 333,
+      "t": 13.8333,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0078,
+        -7.3825,
+        1.8001
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 334,
+      "t": 13.875,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0082,
+        -7.3821,
+        1.8
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 335,
+      "t": 13.9167,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0085,
+        -7.3819,
+        1.8
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 336,
+      "t": 13.9583,
+      "shot": "shot_01_arco_suave_trono_sango",
+      "cut": false,
+      "pos_blender": [
+        2.0086,
+        -7.3819,
+        1.8
+      ],
+      "target_blender": [
+        0.0,
+        2.8,
+        1.55
+      ],
+      "focal_mm": 38.0
+    },
+    {
+      "frame": 337,
+      "t": 14.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": true,
+      "pos_blender": [
+        31.5,
+        -9.5,
+        1.65
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 338,
+      "t": 14.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5,
+        -9.4998,
+        1.65
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 339,
+      "t": 14.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5001,
+        -9.4992,
+        1.65
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 340,
+      "t": 14.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5003,
+        -9.4983,
+        1.65
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 341,
+      "t": 14.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5006,
+        -9.497,
+        1.6501
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 342,
+      "t": 14.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5009,
+        -9.4953,
+        1.6501
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 343,
+      "t": 14.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5013,
+        -9.4933,
+        1.6502
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 344,
+      "t": 14.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5018,
+        -9.4909,
+        1.6502
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 345,
+      "t": 14.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5023,
+        -9.4881,
+        1.6503
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 346,
+      "t": 14.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5029,
+        -9.485,
+        1.6503
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 347,
+      "t": 14.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5036,
+        -9.4815,
+        1.6504
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 348,
+      "t": 14.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5043,
+        -9.4777,
+        1.6505
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 349,
+      "t": 14.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5051,
+        -9.4735,
+        1.6506
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 350,
+      "t": 14.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.506,
+        -9.469,
+        1.6507
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 351,
+      "t": 14.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5069,
+        -9.4641,
+        1.6508
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 352,
+      "t": 14.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5079,
+        -9.4589,
+        1.6509
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 353,
+      "t": 14.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.509,
+        -9.4533,
+        1.6511
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 354,
+      "t": 14.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5101,
+        -9.4474,
+        1.6512
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 355,
+      "t": 14.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5113,
+        -9.4412,
+        1.6514
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 356,
+      "t": 14.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5126,
+        -9.4346,
+        1.6515
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 357,
+      "t": 14.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5139,
+        -9.4278,
+        1.6517
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 358,
+      "t": 14.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5153,
+        -9.4206,
+        1.6518
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 359,
+      "t": 14.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5167,
+        -9.413,
+        1.652
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 360,
+      "t": 14.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5182,
+        -9.4052,
+        1.6522
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 361,
+      "t": 15.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5198,
+        -9.397,
+        1.6524
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 362,
+      "t": 15.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5214,
+        -9.3885,
+        1.6526
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 363,
+      "t": 15.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5231,
+        -9.3797,
+        1.6528
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 364,
+      "t": 15.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5249,
+        -9.3706,
+        1.653
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 365,
+      "t": 15.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5267,
+        -9.3612,
+        1.6532
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 366,
+      "t": 15.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5286,
+        -9.3515,
+        1.6534
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 367,
+      "t": 15.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5305,
+        -9.3414,
+        1.6537
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 368,
+      "t": 15.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5325,
+        -9.3311,
+        1.6539
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 369,
+      "t": 15.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5345,
+        -9.3205,
+        1.6541
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 370,
+      "t": 15.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5366,
+        -9.3096,
+        1.6544
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 371,
+      "t": 15.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5388,
+        -9.2984,
+        1.6547
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 372,
+      "t": 15.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.541,
+        -9.2869,
+        1.6549
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 373,
+      "t": 15.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5433,
+        -9.2751,
+        1.6552
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 374,
+      "t": 15.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5456,
+        -9.263,
+        1.6555
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 375,
+      "t": 15.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.548,
+        -9.2507,
+        1.6558
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 376,
+      "t": 15.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5504,
+        -9.238,
+        1.656
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 377,
+      "t": 15.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5529,
+        -9.2251,
+        1.6563
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 378,
+      "t": 15.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5554,
+        -9.212,
+        1.6566
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 379,
+      "t": 15.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.558,
+        -9.1985,
+        1.657
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 380,
+      "t": 15.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5606,
+        -9.1848,
+        1.6573
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 381,
+      "t": 15.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5633,
+        -9.1708,
+        1.6576
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 382,
+      "t": 15.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.566,
+        -9.1566,
+        1.6579
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 383,
+      "t": 15.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5688,
+        -9.1421,
+        1.6583
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 384,
+      "t": 15.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5717,
+        -9.1273,
+        1.6586
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 385,
+      "t": 16.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5746,
+        -9.1123,
+        1.6589
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 386,
+      "t": 16.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5775,
+        -9.097,
+        1.6593
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 387,
+      "t": 16.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5805,
+        -9.0815,
+        1.6597
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 388,
+      "t": 16.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5835,
+        -9.0658,
+        1.66
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 389,
+      "t": 16.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5866,
+        -9.0497,
+        1.6604
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 390,
+      "t": 16.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5897,
+        -9.0335,
+        1.6608
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 391,
+      "t": 16.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5929,
+        -9.017,
+        1.6611
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 392,
+      "t": 16.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5961,
+        -9.0003,
+        1.6615
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 393,
+      "t": 16.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.5994,
+        -8.9833,
+        1.6619
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 394,
+      "t": 16.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6027,
+        -8.9661,
+        1.6623
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 395,
+      "t": 16.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.606,
+        -8.9487,
+        1.6627
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 396,
+      "t": 16.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6094,
+        -8.9311,
+        1.6631
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 397,
+      "t": 16.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6128,
+        -8.9132,
+        1.6635
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 398,
+      "t": 16.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6163,
+        -8.8951,
+        1.664
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 399,
+      "t": 16.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6198,
+        -8.8768,
+        1.6644
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 400,
+      "t": 16.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6234,
+        -8.8583,
+        1.6648
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 401,
+      "t": 16.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.627,
+        -8.8396,
+        1.6652
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 402,
+      "t": 16.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6306,
+        -8.8206,
+        1.6657
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 403,
+      "t": 16.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6343,
+        -8.8015,
+        1.6661
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 404,
+      "t": 16.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6381,
+        -8.7821,
+        1.6666
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 405,
+      "t": 16.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6418,
+        -8.7626,
+        1.667
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 406,
+      "t": 16.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6456,
+        -8.7428,
+        1.6675
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 407,
+      "t": 16.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6494,
+        -8.7229,
+        1.6679
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 408,
+      "t": 16.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6533,
+        -8.7027,
+        1.6684
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 409,
+      "t": 17.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6572,
+        -8.6824,
+        1.6689
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 410,
+      "t": 17.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6612,
+        -8.6619,
+        1.6693
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 411,
+      "t": 17.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6652,
+        -8.6412,
+        1.6698
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 412,
+      "t": 17.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6692,
+        -8.6203,
+        1.6703
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 413,
+      "t": 17.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6732,
+        -8.5992,
+        1.6708
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 414,
+      "t": 17.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6773,
+        -8.5779,
+        1.6713
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 415,
+      "t": 17.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6814,
+        -8.5565,
+        1.6718
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 416,
+      "t": 17.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6856,
+        -8.5349,
+        1.6723
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 417,
+      "t": 17.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6898,
+        -8.5131,
+        1.6728
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 418,
+      "t": 17.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.694,
+        -8.4912,
+        1.6733
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 419,
+      "t": 17.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.6983,
+        -8.4691,
+        1.6738
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 420,
+      "t": 17.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7025,
+        -8.4468,
+        1.6743
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 421,
+      "t": 17.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7068,
+        -8.4244,
+        1.6748
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 422,
+      "t": 17.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7112,
+        -8.4018,
+        1.6753
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 423,
+      "t": 17.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7156,
+        -8.3791,
+        1.6759
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 424,
+      "t": 17.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.72,
+        -8.3562,
+        1.6764
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 425,
+      "t": 17.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7244,
+        -8.3332,
+        1.6769
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 426,
+      "t": 17.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7289,
+        -8.31,
+        1.6775
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 427,
+      "t": 17.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7333,
+        -8.2866,
+        1.678
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 428,
+      "t": 17.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7379,
+        -8.2632,
+        1.6785
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 429,
+      "t": 17.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7424,
+        -8.2396,
+        1.6791
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 430,
+      "t": 17.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.747,
+        -8.2158,
+        1.6796
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 431,
+      "t": 17.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7516,
+        -8.1919,
+        1.6802
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 432,
+      "t": 17.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7562,
+        -8.1679,
+        1.6807
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 433,
+      "t": 18.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7608,
+        -8.1438,
+        1.6813
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 434,
+      "t": 18.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7655,
+        -8.1195,
+        1.6819
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 435,
+      "t": 18.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7702,
+        -8.0951,
+        1.6824
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 436,
+      "t": 18.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7749,
+        -8.0706,
+        1.683
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 437,
+      "t": 18.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7796,
+        -8.046,
+        1.6836
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 438,
+      "t": 18.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7844,
+        -8.0213,
+        1.6841
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 439,
+      "t": 18.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7891,
+        -7.9964,
+        1.6847
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 440,
+      "t": 18.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7939,
+        -7.9715,
+        1.6853
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 441,
+      "t": 18.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.7988,
+        -7.9464,
+        1.6859
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 442,
+      "t": 18.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8036,
+        -7.9212,
+        1.6864
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 443,
+      "t": 18.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8085,
+        -7.896,
+        1.687
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 444,
+      "t": 18.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8133,
+        -7.8706,
+        1.6876
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 445,
+      "t": 18.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8182,
+        -7.8451,
+        1.6882
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 446,
+      "t": 18.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8232,
+        -7.8196,
+        1.6888
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 447,
+      "t": 18.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8281,
+        -7.7939,
+        1.6894
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 448,
+      "t": 18.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.833,
+        -7.7682,
+        1.69
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 449,
+      "t": 18.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.838,
+        -7.7423,
+        1.6906
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 450,
+      "t": 18.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.843,
+        -7.7164,
+        1.6912
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 451,
+      "t": 18.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.848,
+        -7.6904,
+        1.6918
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 452,
+      "t": 18.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.853,
+        -7.6644,
+        1.6924
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 453,
+      "t": 18.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.858,
+        -7.6382,
+        1.693
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 454,
+      "t": 18.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8631,
+        -7.612,
+        1.6936
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 455,
+      "t": 18.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8681,
+        -7.5857,
+        1.6942
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 456,
+      "t": 18.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8732,
+        -7.5594,
+        1.6948
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 457,
+      "t": 19.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8783,
+        -7.533,
+        1.6954
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 458,
+      "t": 19.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8834,
+        -7.5065,
+        1.696
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 459,
+      "t": 19.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8885,
+        -7.4799,
+        1.6966
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 460,
+      "t": 19.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8936,
+        -7.4534,
+        1.6972
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 461,
+      "t": 19.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.8987,
+        -7.4267,
+        1.6978
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 462,
+      "t": 19.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9038,
+        -7.4,
+        1.6985
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 463,
+      "t": 19.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.909,
+        -7.3733,
+        1.6991
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 464,
+      "t": 19.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9141,
+        -7.3465,
+        1.6997
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 465,
+      "t": 19.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9193,
+        -7.3196,
+        1.7003
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 466,
+      "t": 19.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9245,
+        -7.2927,
+        1.7009
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 467,
+      "t": 19.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9297,
+        -7.2658,
+        1.7016
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 468,
+      "t": 19.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9348,
+        -7.2389,
+        1.7022
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 469,
+      "t": 19.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.94,
+        -7.2119,
+        1.7028
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 470,
+      "t": 19.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9452,
+        -7.1849,
+        1.7034
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 471,
+      "t": 19.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9504,
+        -7.1578,
+        1.7041
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 472,
+      "t": 19.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9556,
+        -7.1307,
+        1.7047
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 473,
+      "t": 19.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9608,
+        -7.1036,
+        1.7053
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 474,
+      "t": 19.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9661,
+        -7.0765,
+        1.7059
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 475,
+      "t": 19.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9713,
+        -7.0494,
+        1.7066
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 476,
+      "t": 19.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9765,
+        -7.0223,
+        1.7072
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 477,
+      "t": 19.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9817,
+        -6.9951,
+        1.7078
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 478,
+      "t": 19.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9869,
+        -6.9679,
+        1.7084
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 479,
+      "t": 19.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9922,
+        -6.9408,
+        1.7091
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 480,
+      "t": 19.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        31.9974,
+        -6.9136,
+        1.7097
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 481,
+      "t": 20.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0026,
+        -6.8864,
+        1.7103
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 482,
+      "t": 20.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0078,
+        -6.8592,
+        1.7109
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 483,
+      "t": 20.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0131,
+        -6.8321,
+        1.7116
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 484,
+      "t": 20.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0183,
+        -6.8049,
+        1.7122
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 485,
+      "t": 20.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0235,
+        -6.7777,
+        1.7128
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 486,
+      "t": 20.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0287,
+        -6.7506,
+        1.7134
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 487,
+      "t": 20.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0339,
+        -6.7235,
+        1.7141
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 488,
+      "t": 20.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0392,
+        -6.6964,
+        1.7147
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 489,
+      "t": 20.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0444,
+        -6.6693,
+        1.7153
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 490,
+      "t": 20.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0496,
+        -6.6422,
+        1.7159
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 491,
+      "t": 20.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0548,
+        -6.6151,
+        1.7166
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 492,
+      "t": 20.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.06,
+        -6.5881,
+        1.7172
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 493,
+      "t": 20.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0652,
+        -6.5611,
+        1.7178
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 494,
+      "t": 20.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0703,
+        -6.5342,
+        1.7184
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 495,
+      "t": 20.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0755,
+        -6.5073,
+        1.7191
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 496,
+      "t": 20.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0807,
+        -6.4804,
+        1.7197
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 497,
+      "t": 20.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0859,
+        -6.4535,
+        1.7203
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 498,
+      "t": 20.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.091,
+        -6.4267,
+        1.7209
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 499,
+      "t": 20.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.0962,
+        -6.4,
+        1.7215
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 500,
+      "t": 20.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1013,
+        -6.3733,
+        1.7222
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 501,
+      "t": 20.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1064,
+        -6.3466,
+        1.7228
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 502,
+      "t": 20.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1115,
+        -6.3201,
+        1.7234
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 503,
+      "t": 20.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1166,
+        -6.2935,
+        1.724
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 504,
+      "t": 20.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1217,
+        -6.267,
+        1.7246
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 505,
+      "t": 21.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1268,
+        -6.2406,
+        1.7252
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 506,
+      "t": 21.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1319,
+        -6.2143,
+        1.7258
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 507,
+      "t": 21.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1369,
+        -6.188,
+        1.7264
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 508,
+      "t": 21.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.142,
+        -6.1618,
+        1.727
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 509,
+      "t": 21.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.147,
+        -6.1356,
+        1.7276
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 510,
+      "t": 21.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.152,
+        -6.1096,
+        1.7282
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 511,
+      "t": 21.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.157,
+        -6.0836,
+        1.7288
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 512,
+      "t": 21.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.162,
+        -6.0577,
+        1.7294
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 513,
+      "t": 21.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.167,
+        -6.0318,
+        1.73
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 514,
+      "t": 21.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1719,
+        -6.0061,
+        1.7306
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 515,
+      "t": 21.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1768,
+        -5.9804,
+        1.7312
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 516,
+      "t": 21.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1818,
+        -5.9549,
+        1.7318
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 517,
+      "t": 21.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1867,
+        -5.9294,
+        1.7324
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 518,
+      "t": 21.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1915,
+        -5.904,
+        1.733
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 519,
+      "t": 21.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.1964,
+        -5.8788,
+        1.7336
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 520,
+      "t": 21.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2012,
+        -5.8536,
+        1.7341
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 521,
+      "t": 21.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2061,
+        -5.8285,
+        1.7347
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 522,
+      "t": 21.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2109,
+        -5.8036,
+        1.7353
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 523,
+      "t": 21.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2156,
+        -5.7787,
+        1.7359
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 524,
+      "t": 21.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2204,
+        -5.754,
+        1.7364
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 525,
+      "t": 21.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2251,
+        -5.7294,
+        1.737
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 526,
+      "t": 21.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2298,
+        -5.7049,
+        1.7376
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 527,
+      "t": 21.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2345,
+        -5.6805,
+        1.7381
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 528,
+      "t": 21.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2392,
+        -5.6562,
+        1.7387
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 529,
+      "t": 22.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2438,
+        -5.6321,
+        1.7393
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 530,
+      "t": 22.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2484,
+        -5.6081,
+        1.7398
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 531,
+      "t": 22.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.253,
+        -5.5842,
+        1.7404
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 532,
+      "t": 22.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2576,
+        -5.5604,
+        1.7409
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 533,
+      "t": 22.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2621,
+        -5.5368,
+        1.7415
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 534,
+      "t": 22.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2667,
+        -5.5134,
+        1.742
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 535,
+      "t": 22.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2711,
+        -5.49,
+        1.7425
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 536,
+      "t": 22.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2756,
+        -5.4668,
+        1.7431
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 537,
+      "t": 22.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.28,
+        -5.4438,
+        1.7436
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 538,
+      "t": 22.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2844,
+        -5.4209,
+        1.7441
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 539,
+      "t": 22.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2888,
+        -5.3982,
+        1.7447
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 540,
+      "t": 22.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2932,
+        -5.3756,
+        1.7452
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 541,
+      "t": 22.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.2975,
+        -5.3532,
+        1.7457
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 542,
+      "t": 22.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3017,
+        -5.3309,
+        1.7462
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 543,
+      "t": 22.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.306,
+        -5.3088,
+        1.7467
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 544,
+      "t": 22.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3102,
+        -5.2869,
+        1.7472
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 545,
+      "t": 22.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3144,
+        -5.2651,
+        1.7477
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 546,
+      "t": 22.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3186,
+        -5.2435,
+        1.7482
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 547,
+      "t": 22.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3227,
+        -5.2221,
+        1.7487
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 548,
+      "t": 22.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3268,
+        -5.2008,
+        1.7492
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 549,
+      "t": 22.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3308,
+        -5.1797,
+        1.7497
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 550,
+      "t": 22.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3348,
+        -5.1588,
+        1.7502
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 551,
+      "t": 22.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3388,
+        -5.1381,
+        1.7507
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 552,
+      "t": 22.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3428,
+        -5.1176,
+        1.7511
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 553,
+      "t": 23.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3467,
+        -5.0973,
+        1.7516
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 554,
+      "t": 23.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3506,
+        -5.0771,
+        1.7521
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 555,
+      "t": 23.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3544,
+        -5.0572,
+        1.7525
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 556,
+      "t": 23.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3582,
+        -5.0374,
+        1.753
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 557,
+      "t": 23.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3619,
+        -5.0179,
+        1.7534
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 558,
+      "t": 23.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3657,
+        -4.9985,
+        1.7539
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 559,
+      "t": 23.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3694,
+        -4.9794,
+        1.7543
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 560,
+      "t": 23.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.373,
+        -4.9604,
+        1.7548
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 561,
+      "t": 23.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3766,
+        -4.9417,
+        1.7552
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 562,
+      "t": 23.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3802,
+        -4.9232,
+        1.7556
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 563,
+      "t": 23.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3837,
+        -4.9049,
+        1.756
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 564,
+      "t": 23.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3872,
+        -4.8868,
+        1.7565
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 565,
+      "t": 23.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3906,
+        -4.8689,
+        1.7569
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 566,
+      "t": 23.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.394,
+        -4.8513,
+        1.7573
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 567,
+      "t": 23.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.3973,
+        -4.8339,
+        1.7577
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 568,
+      "t": 23.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4006,
+        -4.8167,
+        1.7581
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 569,
+      "t": 23.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4039,
+        -4.7997,
+        1.7585
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 570,
+      "t": 23.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4071,
+        -4.783,
+        1.7589
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 571,
+      "t": 23.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4103,
+        -4.7665,
+        1.7592
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 572,
+      "t": 23.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4134,
+        -4.7503,
+        1.7596
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 573,
+      "t": 23.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4165,
+        -4.7342,
+        1.76
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 574,
+      "t": 23.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4195,
+        -4.7185,
+        1.7603
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 575,
+      "t": 23.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4225,
+        -4.703,
+        1.7607
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 576,
+      "t": 23.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4254,
+        -4.6877,
+        1.7611
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 577,
+      "t": 24.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4283,
+        -4.6727,
+        1.7614
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 578,
+      "t": 24.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4312,
+        -4.6579,
+        1.7617
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 579,
+      "t": 24.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.434,
+        -4.6434,
+        1.7621
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 580,
+      "t": 24.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4367,
+        -4.6292,
+        1.7624
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 581,
+      "t": 24.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4394,
+        -4.6152,
+        1.7627
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 582,
+      "t": 24.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.442,
+        -4.6015,
+        1.763
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 583,
+      "t": 24.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4446,
+        -4.588,
+        1.7634
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 584,
+      "t": 24.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4471,
+        -4.5749,
+        1.7637
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 585,
+      "t": 24.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4496,
+        -4.562,
+        1.764
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 586,
+      "t": 24.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.452,
+        -4.5493,
+        1.7642
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 587,
+      "t": 24.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4544,
+        -4.537,
+        1.7645
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 588,
+      "t": 24.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4567,
+        -4.5249,
+        1.7648
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 589,
+      "t": 24.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.459,
+        -4.5131,
+        1.7651
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 590,
+      "t": 24.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4612,
+        -4.5016,
+        1.7653
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 591,
+      "t": 24.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4634,
+        -4.4904,
+        1.7656
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 592,
+      "t": 24.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4655,
+        -4.4795,
+        1.7659
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 593,
+      "t": 24.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4675,
+        -4.4689,
+        1.7661
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 594,
+      "t": 24.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4695,
+        -4.4586,
+        1.7663
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 595,
+      "t": 24.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4714,
+        -4.4485,
+        1.7666
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 596,
+      "t": 24.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4733,
+        -4.4388,
+        1.7668
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 597,
+      "t": 24.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4751,
+        -4.4294,
+        1.767
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 598,
+      "t": 24.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4769,
+        -4.4203,
+        1.7672
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 599,
+      "t": 24.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4786,
+        -4.4115,
+        1.7674
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 600,
+      "t": 24.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4802,
+        -4.403,
+        1.7676
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 601,
+      "t": 25.0,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4818,
+        -4.3948,
+        1.7678
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 602,
+      "t": 25.0417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4833,
+        -4.387,
+        1.768
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 603,
+      "t": 25.0833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4847,
+        -4.3794,
+        1.7682
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 604,
+      "t": 25.125,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4861,
+        -4.3722,
+        1.7683
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 605,
+      "t": 25.1667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4874,
+        -4.3654,
+        1.7685
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 606,
+      "t": 25.2083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4887,
+        -4.3588,
+        1.7686
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 607,
+      "t": 25.25,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4899,
+        -4.3526,
+        1.7688
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 608,
+      "t": 25.2917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.491,
+        -4.3467,
+        1.7689
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 609,
+      "t": 25.3333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4921,
+        -4.3411,
+        1.7691
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 610,
+      "t": 25.375,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4931,
+        -4.3359,
+        1.7692
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 611,
+      "t": 25.4167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.494,
+        -4.331,
+        1.7693
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 612,
+      "t": 25.4583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4949,
+        -4.3265,
+        1.7694
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 613,
+      "t": 25.5,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4957,
+        -4.3223,
+        1.7695
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 614,
+      "t": 25.5417,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4964,
+        -4.3185,
+        1.7696
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 615,
+      "t": 25.5833,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4971,
+        -4.315,
+        1.7697
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 616,
+      "t": 25.625,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4977,
+        -4.3119,
+        1.7697
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 617,
+      "t": 25.6667,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4982,
+        -4.3091,
+        1.7698
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 618,
+      "t": 25.7083,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4987,
+        -4.3067,
+        1.7698
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 619,
+      "t": 25.75,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4991,
+        -4.3047,
+        1.7699
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 620,
+      "t": 25.7917,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4994,
+        -4.303,
+        1.7699
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 621,
+      "t": 25.8333,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4997,
+        -4.3017,
+        1.77
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 622,
+      "t": 25.875,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.4999,
+        -4.3008,
+        1.77
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 623,
+      "t": 25.9167,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.5,
+        -4.3002,
+        1.77
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    },
+    {
+      "frame": 624,
+      "t": 25.9583,
+      "shot": "shot_02_corredor_pilares_desconfianca",
+      "cut": false,
+      "pos_blender": [
+        32.5,
+        -4.3,
+        1.77
+      ],
+      "target_blender": [
+        32.0,
+        8.5,
+        1.55
+      ],
+      "focal_mm": 40.0
+    }
+  ]
+}

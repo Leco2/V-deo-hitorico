@@ -1,0 +1,251 @@
+name: Render Completo — Bloco 04 (O Veneno da Vitória — Timi, Gbonka e a Armadilha Política • 146 s)
+
+on:
+  push:
+    tags:
+      - "render-bloco04-*"
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Qualidade Cycles (final = 1280x720 HD)"
+        required: true
+        type: choice
+        default: "final"
+        options:
+          - final
+          - video-low
+      samples:
+        description: "Amostras Cycles por pixel"
+        required: true
+        default: "22"
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "5.2.2"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.2/blender-5.2.2-linux-x64.tar.xz"
+  DEFAULT_QUALITY: ${{ inputs.quality || 'final' }}
+  DEFAULT_SAMPLES: ${{ inputs.samples || '22' }}
+  MANTAFLOW_CACHE_KEY: "mantaflow-fire-vdb-res64-f72-v1"
+
+jobs:
+  prepare-cache:
+    name: "1. Preparar cache (Blender 5.2.2 + Poly Haven 2K + Peles + Mantaflow OpenVDB)"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+      - if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+      - uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+      - if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+      - uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+      - if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+      - uses: actions/cache@v4
+        id: cache-vdb
+        with:
+          path: assets_3d/vdb_fire
+          key: ${{ env.MANTAFLOW_CACHE_KEY }}
+      - if: steps.cache-vdb.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1
+          /tmp/blender/blender --factory-startup -b -P blender/bake_mantaflow_fire_vdb.py -- --out-dir assets_3d/vdb_fire --res 64 --frames 72
+
+  plan-bloco04:
+    name: "2. Planejar blocos das 5 cenas do Bloco 04 (146 s = 3.504 frames)"
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 - <<'PY'
+          import json, os
+          scenes = [
+              ("cena14", "blender/render_cena14_veneno_vitoria.py",      "scenes/cena14_veneno_vitoria/camera.json", 16),
+              ("cena15", "blender/render_cena15_timi_gbonka.py",         "scenes/cena15_timi_gbonka/camera.json",    12),
+              ("cena16", "blender/render_cena16_armadilha_marcha.py",    "scenes/cena16_armadilha_marcha/camera.json", 20),
+              ("cena17", "blender/render_cena17_duelo_mercado.py",       "scenes/cena17_duelo_mercado/camera.json",  12),
+              ("cena18", "blender/render_cena18_prova_fogo_rejeicao.py", "scenes/cena18_prova_fogo/camera.json",     24),
+          ]
+          chunks = []
+          for sc_id, script, cam_path, n_chunks in scenes:
+              cam = json.load(open(cam_path, encoding="utf-8"))
+              total, fps = int(cam["total_frames"]), int(cam["fps"])
+              base, rem = divmod(total, n_chunks)
+              cur = 1
+              for i in range(n_chunks):
+                  cnt = base + (1 if i < rem else 0)
+                  s, e = cur, cur + cnt - 1
+                  cur = e + 1
+                  chunks.append({
+                      "scene": sc_id, "script": script, "camera": cam_path,
+                      "chunk_id": f"{sc_id}_chunk_{i:02d}", "start": s, "end": e, "count": cnt, "fps": fps,
+                  })
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"matrix={json.dumps(chunks)}\n")
+          print(f"Total blocos Bloco 04: {len(chunks)}")
+          PY
+
+  render-chunk:
+    name: "3. Cycles ${{ matrix.item.chunk_id }} (f${{ matrix.item.start }}-${{ matrix.item.end }})"
+    needs: [prepare-cache, plan-bloco04]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        item: ${{ fromJson(needs.plan-bloco04.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: cache-blender
+        with:
+          path: /tmp/blender
+          key: blender-linux-${{ env.BLENDER_VERSION }}
+      - if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/blender
+          curl -fL "${{ env.BLENDER_URL }}" -o /tmp/blender.tar.xz
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          rm -f /tmp/blender.tar.xz
+      - uses: actions/cache@v4
+        id: cache-ph
+        with:
+          path: assets_3d/polyhaven
+          key: polyhaven-oyo-2k-v1
+      - if: steps.cache-ph.outputs.cache-hit != 'true'
+        run: python3 scripts/download-polyhaven-oyo.py
+      - uses: actions/cache@v4
+        id: cache-skins
+        with:
+          path: assets_3d/mpfb2_skins
+          key: mpfb2-human-skins-v1
+      - if: steps.cache-skins.outputs.cache-hit != 'true'
+        run: python3 scripts/download-human-skins.py
+      - uses: actions/cache@v4
+        id: cache-vdb
+        with:
+          path: assets_3d/vdb_fire
+          key: ${{ env.MANTAFLOW_CACHE_KEY }}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libgl1 libglu1-mesa libxkbcommon0 libxkbcommon-x11-0 libxi6 libxrender1 libxfixes3 libxxf86vm1 libsm6 libice6 libx11-6 libxcursor1 libxrandr2 libxinerama1 libwayland-client0 libwayland-egl1 libwayland-cursor0 libfontconfig1 ffmpeg
+      - if: steps.cache-vdb.outputs.cache-hit != 'true'
+        run: /tmp/blender/blender --factory-startup -b -P blender/bake_mantaflow_fire_vdb.py -- --out-dir assets_3d/vdb_fire --res 64 --frames 72
+      - name: Renderizar bloco Cycles (com até 3 tentativas isoladas)
+        run: |
+          mkdir -p frames_part chunks_out
+          for attempt in 1 2 3; do
+            if /tmp/blender/blender --factory-startup -b -P "${{ matrix.item.script }}" -- \
+              --camera "${{ matrix.item.camera }}" \
+              --out-dir frames_part \
+              --quality "${{ env.DEFAULT_QUALITY }}" \
+              --samples "${{ env.DEFAULT_SAMPLES }}" \
+              --start-frame "${{ matrix.item.start }}" \
+              --end-frame "${{ matrix.item.end }}"; then
+              ffmpeg -y -loglevel error \
+                -framerate "${{ matrix.item.fps }}" \
+                -start_number "${{ matrix.item.start }}" \
+                -i "frames_part/frame_%06d.png" \
+                -frames:v "${{ matrix.item.count }}" \
+                -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium \
+                -g "${{ matrix.item.fps }}" \
+                -video_track_timescale "$(( ${{ matrix.item.fps }} * 1000 ))" \
+                -movflags +faststart \
+                "chunks_out/${{ matrix.item.chunk_id }}.mp4"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.item.chunk_id }}
+          path: chunks_out/${{ matrix.item.chunk_id }}.mp4
+          retention-days: 7
+
+  assemble-bloco04:
+    name: "4. Montar Bloco 04 Limpo (146 s) + 3 Stems 48 kHz + Release"
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 -c "import numpy" || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-numpy)
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: all_chunks
+          merge-multiple: true
+      - name: Costurar as 5 cenas do Bloco 04 sem re-encodar
+        run: |
+          python3 - <<'PY'
+          import glob, os, subprocess
+          os.makedirs("assembled", exist_ok=True)
+          for sc in ("cena14", "cena15", "cena16", "cena17", "cena18"):
+              files = sorted(glob.glob(f"all_chunks/{sc}_chunk_*.mp4"))
+              assert files, f"Nenhum chunk encontrado para {sc}!"
+              lst = f"list_{sc}.txt"
+              with open(lst, "w", encoding="utf-8") as fh:
+                  for f in files:
+                      fh.write(f"file '{os.path.abspath(f)}'\n")
+              out_mp4 = f"assembled/{sc}.mp4"
+              subprocess.run(
+                  ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", "-movflags", "+faststart", out_mp4],
+                  check=True,
+              )
+              print(f"OK {sc}: {len(files)} chunks -> {out_mp4}", flush=True)
+          PY
+      - name: Gerar 3 Stems 48 kHz + Master Limpo (146 s)
+        run: |
+          python3 scripts/build_bloco04_sound_and_master.py \
+            --cena14 assembled/cena14.mp4 \
+            --cena15 assembled/cena15.mp4 \
+            --cena16 assembled/cena16.mp4 \
+            --cena17 assembled/cena17.mp4 \
+            --cena18 assembled/cena18.mp4 \
+            --out assembled/bloco04_veneno_vitoria_timi_gbonka_master_limpo.mp4 \
+            --stem-dir assembled/stems
+      - name: Publicar Master Limpo + Stems na GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != render-bloco04-* ]]; then
+            TAG="bloco04-manual-${{ github.run_number }}"
+          fi
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            assembled/bloco04_veneno_vitoria_timi_gbonka_master_limpo.mp4 \
+            assembled/stems/bloco04_trilha_musica.wav \
+            assembled/stems/bloco04_sfx_ambiente.wav \
+            assembled/stems/bloco04_mix_sem_narracao.wav \
+            assembled/cena14.mp4 \
+            assembled/cena15.mp4 \
+            assembled/cena16.mp4 \
+            assembled/cena17.mp4 \
+            assembled/cena18.mp4 \
+            --title "Bloco 04 Completo (Master Limpo + Stems) — O Veneno da Vitória: Timi, Gbonka e a Armadilha Política ($TAG)" \
+            --notes "Bloco 04 completo (146 s @ 24 fps, 1280x720 HD Cycles): muros sagrados pintados em branco efun e marrom, fogo físico real Mantaflow OpenVDB Blackbody na Prova de Fogo de Gbonka, duelo real no mercado, personagens 3D sempre de costas/sombras, retratos envelhecidos estilo.md de Timi e Gbonka, e 3 stems WAV 48 kHz separados."
