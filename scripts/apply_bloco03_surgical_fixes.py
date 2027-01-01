@@ -19,12 +19,11 @@ def run(cmd):
 def extract_frames_clip(src: Path, dst: Path, start_frame: int, num_frames: int, fps: int = 24):
     """Extrai trecho exato em quadros (0-indexed: start_frame até start_frame+num_frames-1) em H.264 compatível."""
     end_frame_excl = start_frame + num_frames
-    vf = f"select='between(n,{start_frame},{end_frame_excl - 1})',setpts=PTS-STARTPTS"
+    vf = f"trim=start_frame={start_frame}:end_frame={end_frame_excl},setpts=PTS-STARTPTS"
     run([
         "ffmpeg", "-y", "-loglevel", "error",
         "-i", str(src),
         "-vf", vf,
-        "-vsync", "vfr",
         "-r", str(fps),
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium",
         "-g", str(fps),
